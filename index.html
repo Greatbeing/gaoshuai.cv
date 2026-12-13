@@ -4,151 +4,203 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>答案免费了，判断开始计价 — Greatbeing</title>
-<meta name="description" content="关于 AI 时代的七则判断，以及把它们写成可运行系统的作品。">
+<meta name="description" content="关于 AI 时代的十个判断，以及把每一个判断写成可运行系统的作品。">
 <meta property="og:title" content="答案免费了，判断开始计价">
-<meta property="og:description" content="关于 AI 时代的七则判断。">
-<meta name="theme-color" content="#f1ece1">
+<meta property="og:description" content="关于 AI 时代的十个判断，每一个都有作品作证。">
+<meta name="theme-color" content="#f3efe6">
 <link rel="preconnect" href="https://fonts.googleapis.cn">
 <link rel="preconnect" href="https://fonts.gstatic.cn" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.cn/css2?family=Noto+Serif+SC:wght@400;600;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.cn/css2?family=Noto+Serif+SC:wght@400;500;700;900&display=swap">
 <style>
-/* 墨分五色：层级只用墨的浓淡建立，不借助任何彩色与符号 */
-:root{--paper:#f1ece1;--jiao:#14120f;--nong:#2e2a24;--zhong:#4f493f;--dan:#8a8274;--qing:#c4bba9;--hair:#dcd4c4;--serif:"Noto Serif SC","Source Han Serif SC","Songti SC",STSong,serif}
+:root{--paper:#f3efe6;--ink:#16140f;--ink2:#3d3830;--ink3:#7a7366;--ink4:#a9a194;--line:#dcd5c7;--serif:"Noto Serif SC","Source Han Serif SC","Songti SC",STSong,serif}
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{background:var(--paper);color:var(--nong);font-family:var(--serif);font-size:17px;line-height:1.9;-webkit-font-smoothing:antialiased}
-::selection{background:var(--jiao);color:var(--paper)}
+body{background:var(--paper);color:var(--ink2);font-family:var(--serif);font-size:17px;line-height:1.85;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+::selection{background:var(--ink);color:var(--paper)}
 a{color:inherit;text-decoration:none}
-.wrap{max-width:1180px;margin:0 auto;padding:0 40px}
-.v{writing-mode:vertical-rl;text-orientation:mixed}
-.small{font-size:12.5px;color:var(--dan);letter-spacing:.3em}
+.wrap{max-width:1120px;margin:0 auto;padding:0 48px}
+.label{font-size:13px;letter-spacing:.28em;color:var(--ink3)}
 
-/* 首屏：计白当黑。字只占右侧一窄条，其余全部留给空白 */
-header{min-height:min(100vh,920px);display:grid;grid-template-columns:1fr auto;padding:56px 0 64px;position:relative}
-.mark{align-self:start}
-.title{display:flex;gap:30px;align-items:flex-start}
-.title h1{font-weight:900;font-size:clamp(52px,7vw,92px);line-height:1.25;letter-spacing:.14em;color:var(--jiao)}
-.title h1 .l2{display:block;margin-top:2.2em;color:var(--zhong);font-weight:600}
-.title .colo{font-size:14px;color:var(--dan);letter-spacing:.24em;line-height:2.2;margin-top:.6em}
-.foot1{position:absolute;left:0;bottom:64px;max-width:23em;color:var(--zhong);font-size:16px}
-.foot1 b{font-weight:600;color:var(--jiao)}
+/* 顶栏 */
+nav{display:flex;justify-content:space-between;align-items:center;padding:32px 0}
+nav .links{display:flex;gap:32px}
+nav a:hover{color:var(--ink)}
 
-/* 章节 */
-.sig{display:flex;align-items:baseline;gap:18px;margin:0 0 64px}
-.sig .no{font-size:13px;color:var(--dan);letter-spacing:.3em}
-.sig h2{font-weight:900;font-size:clamp(26px,3vw,36px);letter-spacing:.12em;color:var(--jiao);white-space:nowrap}
-.sig i{flex:1;height:1px;background:var(--hair);align-self:center}
-section{padding:140px 0 0}
+/* 首屏 */
+.hero{padding:15vh 0 12vh;display:grid;grid-template-columns:repeat(12,1fr);gap:0 24px}
+.hero .label{grid-column:1/-1;margin-bottom:40px}
+.hero h1{grid-column:1/11;font-weight:900;color:var(--ink);font-size:clamp(44px,6.6vw,88px);line-height:1.22;letter-spacing:.02em}
+.hero h1 span{display:block;color:var(--ink3);font-weight:500}
+.hero .lede{grid-column:6/12;margin-top:64px;font-size:18px;color:var(--ink2);text-wrap:pretty}
+.hero .lede b{color:var(--ink);font-weight:700}
 
-/* 七则：一屏内七列，自右向左读 */
-.scroll{overflow-x:auto;scrollbar-width:none}
-.scroll::-webkit-scrollbar{display:none}
-.juan{height:560px;display:flex;flex-direction:row-reverse;justify-content:space-between}
-.ze{writing-mode:vertical-rl;height:100%;flex:none}
-.ze .n{font-size:13px;color:var(--qing);letter-spacing:.3em;margin-left:14px}
-.ze h3{font-weight:900;font-size:23px;letter-spacing:.12em;line-height:1.55;color:var(--jiao);margin-left:14px}
-.ze p{color:var(--dan);font-size:15.5px;line-height:2.1;letter-spacing:.08em;max-height:33em;transition:color .5s}
-.ze:hover p{color:var(--nong)}
+/* 迁移表 */
+.shift{border-top:1px solid var(--ink);display:grid;grid-template-columns:repeat(3,1fr)}
+.shift div{padding:28px 0 32px;border-right:1px solid var(--line);padding-right:24px}
+.shift div+div{padding-left:28px}
+.shift div:last-child{border-right:0}
+.shift .era{font-size:13px;letter-spacing:.28em;color:var(--ink3)}
+.shift .pair{margin-top:14px;font-size:22px;color:var(--ink4)}
+.shift .pair b{color:var(--ink);font-weight:700}
+.shift div:last-child .pair b{font-weight:900}
 
-/* 作品 */
-.works{display:grid;grid-template-columns:repeat(3,1fr);gap:0 56px}
-.w{display:block;padding:26px 0 28px;border-top:1px solid var(--hair)}
-.w h4{font-weight:600;font-size:19px;letter-spacing:.04em;color:var(--jiao);display:flex;justify-content:space-between;align-items:baseline}
-.w h4 small{font-size:12px;color:var(--qing);font-weight:400;letter-spacing:.2em;transition:color .4s}
-.w p{color:var(--dan);font-size:15px;line-height:1.9;margin-top:8px;transition:color .4s}
-.w:hover p{color:var(--nong)}
-.w:hover h4 small{color:var(--zhong)}
-.more{display:inline-block;margin-top:36px;border-bottom:1px solid var(--hair);padding-bottom:4px}
-.more:hover{color:var(--jiao);border-color:var(--jiao)}
+/* 章节头 */
+.head{display:grid;grid-template-columns:repeat(12,1fr);gap:0 24px;padding:160px 0 56px}
+.head .label{grid-column:1/4;padding-top:14px}
+.head h2{grid-column:4/13;text-wrap:balance;font-weight:900;color:var(--ink);font-size:clamp(30px,3.6vw,46px);line-height:1.35}
+.head p{grid-column:4/11;margin-top:20px;color:var(--ink3)}
 
-/* 跋：整句淡墨，只有一处焦墨 */
-footer{margin-top:200px;padding:0 0 64px}
-.ba{display:flex;justify-content:flex-end;gap:44px;align-items:flex-start;min-height:520px}
-.ba blockquote{font-weight:600;font-size:clamp(30px,3.6vw,44px);letter-spacing:.16em;line-height:1.7;color:var(--qing)}
-.ba blockquote em{font-style:normal;font-weight:900;color:var(--jiao)}
-.ba .pre{color:var(--zhong);font-size:16px;letter-spacing:.16em;line-height:2.2}
-.end{display:flex;justify-content:space-between;border-top:1px solid var(--hair);padding-top:18px;margin-top:80px}
-.end a:hover{color:var(--jiao)}
+/* 十个判断 */
+.j{display:grid;grid-template-columns:repeat(12,1fr);gap:0 24px;padding:48px 0 52px;border-top:1px solid var(--line)}
+.j:last-child{border-bottom:1px solid var(--line)}
+.j .no{grid-column:1/2;font-size:15px;color:var(--ink4);font-variant-numeric:tabular-nums;padding-top:8px}
+.j .main{grid-column:2/9}
+.j h3{text-wrap:balance;font-weight:700;color:var(--ink);font-size:clamp(22px,2.3vw,28px);line-height:1.5}
+.j .body{margin-top:16px;max-width:32em;text-wrap:pretty}
+.j .co{margin-top:18px;color:var(--ink);font-weight:500;padding-left:16px;border-left:1px solid var(--ink)}
+.j .ev{grid-column:9/13;padding-top:10px}
+.j .ev .label{font-size:12px;display:block;margin-bottom:10px}
+.j .ev a{display:block;padding:10px 0;border-top:1px solid var(--line)}
+.j .ev a:first-of-type{border-top:0;padding-top:0}
+.j .ev a b{display:block;font-weight:700;color:var(--ink);font-size:16px;letter-spacing:.01em}
+.j .ev a small{display:block;font-size:14px;color:var(--ink3);line-height:1.7;margin-top:2px}
+.j .ev a:hover b{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 
-.hint{display:none;text-align:right;margin-top:14px}
-.js .rv{opacity:0;transition:opacity 1.4s ease}
-.js .rv.on{opacity:1}
+/* 方法 */
+.loop{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--ink)}
+.loop div{padding:28px 20px 8px 0}
+.loop div+div{padding-left:20px;border-left:1px solid var(--line)}
+.loop .n{font-size:12px;letter-spacing:.24em;color:var(--ink4)}
+.loop h4{font-size:22px;font-weight:700;color:var(--ink);margin:8px 0 6px}
+.loop p{font-size:15px;color:var(--ink3)}
+.loopnote{margin-top:28px;color:var(--ink3);font-size:15px}
 
-@media(max-width:1000px){
-  .juan{width:max-content;margin-left:auto;gap:44px}
-  .scroll{direction:rtl}.juan{direction:ltr}
+/* 其余作品 */
+.rest{display:grid;grid-template-columns:repeat(3,1fr);gap:0 40px}
+.rest a{padding:18px 0;border-top:1px solid var(--line);display:block}
+.rest a b{color:var(--ink);font-weight:700}
+.rest a small{display:block;color:var(--ink3);font-size:14px;margin-top:4px}
+.rest a:hover b{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+
+/* 收束 */
+.coda{padding:200px 0 160px;display:grid;grid-template-columns:repeat(12,1fr);gap:0 24px}
+.coda blockquote{grid-column:3/12;text-wrap:balance;font-weight:500;color:var(--ink4);font-size:clamp(30px,3.8vw,50px);line-height:1.5}
+.coda blockquote b{color:var(--ink);font-weight:900}
+.coda p{grid-column:3/12;margin-top:40px;color:var(--ink3)}
+footer{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding:24px 0 48px}
+footer a:hover{color:var(--ink)}
+
+.js .rv{opacity:0;transform:translateY(12px);transition:opacity 1s ease,transform 1s ease}
+.js .rv.on{opacity:1;transform:none}
+
+@media(max-width:860px){
+  .wrap{padding:0 22px}
+  nav .links{display:none}
+  .hero{display:block;padding:10vh 0 9vh}
+  .hero h1{font-size:clamp(36px,10vw,52px)}
+  .hero .lede{margin-top:40px;font-size:17px}
+  .shift{grid-template-columns:1fr}
+  .shift div,.shift div+div{padding:20px 0;border-right:0;border-bottom:1px solid var(--line)}
+  .shift .pair{font-size:19px}
+  .head{display:block;padding:110px 0 36px}
+  .head h2{margin-top:12px}
+  .j{display:block;padding:36px 0 40px}
+  .j .no{padding:0 0 8px}
+  .j .ev{margin-top:28px;padding-top:0}
+  .loop{grid-template-columns:1fr}
+  .loop div,.loop div+div{padding:20px 0;border-left:0;border-bottom:1px solid var(--line)}
+  .rest{grid-template-columns:1fr}
+  .coda{display:block;padding:130px 0 110px}
 }
-@media(max-width:820px){
-  .wrap{padding:0 24px}
-  header{grid-template-columns:1fr;min-height:auto;padding:36px 0 56px;gap:64px}
-  .title{justify-content:flex-end}
-  .title h1{font-size:clamp(40px,12vw,60px)}
-  .title .colo{display:none}
-  .foot1{position:static}
-  .juan{height:480px;gap:32px}
-  .ze p{font-size:15px}
-  .works{grid-template-columns:1fr}
-  .sig .small{display:none}
-  .hint{display:block}
-  .ba{min-height:420px;gap:24px}
-}
-@media(prefers-reduced-motion:reduce){.js .rv{opacity:1;transition:none}}
+@media(prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}}
 </style>
 </head>
 <body>
 <div class="wrap">
 
-<header>
-  <div class="mark small">GREATBEING</div>
-  <div class="title rv">
-    <p class="colo v">关于人工智能时代的七则判断</p>
-    <h1 class="v">答案免费了<span class="l2">判断开始计价</span></h1>
-  </div>
-  <p class="foot1 rv">印刷让抄写廉价，思想因此昂贵；互联网让信息廉价，注意力因此昂贵。AI 让产出廉价——昂贵的，是<b>敢为结果负责的判断</b>。</p>
+<nav class="label">
+  <span>GREATBEING</span>
+  <div class="links"><a href="#ten">十个判断</a><a href="#method">方法</a><a href="#works">作品</a><a href="https://github.com/Greatbeing">GitHub ↗</a></div>
+</nav>
+
+<header class="hero">
+  <p class="label rv">关于 AI 时代的十个判断 · 以作品为证</p>
+  <h1 class="rv">答案免费了，<span>判断开始计价。</span></h1>
+  <p class="lede rv">每一次技术革命，都会把一种东西变得廉价，再把另一种东西变得昂贵。AI 让产出趋近零成本——真正昂贵的，是<b>知道什么值得做</b>，以及<b>敢为结果负责的判断</b>。下面是我愿意押上名字的十个判断，每一个都附有我亲手做出来的作品。</p>
 </header>
 
-<section id="j">
-  <div class="sig rv"><span class="no">壹</span><h2>七则</h2><i></i><span class="small">自右向左</span></div>
-  <div class="scroll rv">
-    <div class="juan">
-      <article class="ze"><span class="n">一</span><h3>价值从生成转向验证</h3><p>生成是无限供给，验证是有限闸门。利润会向闸门聚集：最值钱的工程是评测，最值钱的职业是把关。</p></article>
-      <article class="ze"><span class="n">二</span><h3>流畅不再等于真实</h3><p>人一直把“说得通顺”当作“说得对”的信号，这个信号一夜之间失效了。来源与责任，从此比内容更贵。</p></article>
-      <article class="ze"><span class="n">三</span><h3>品味的本质是否决权</h3><p>一秒能生成一百个方案时，审美就是拒绝其中九十九个的能力。把“什么算好”写成标准的人，不会被下一代模型冲掉。</p></article>
-      <article class="ze"><span class="n">四</span><h3>答案过剩，问题稀缺</h3><p>模型擅长回答定义清楚的问题。最难的，是把一团混沌切成一个值得回答的问题——那一刀，仍然是人的。</p></article>
-      <article class="ze"><span class="n">五</span><h3>模型是公器，语境是私藏</h3><p>最强的模型，几个月后人人可用。不可复制的，是你的数据、记忆、踩过的坑，和你切一个领域的角度。</p></article>
-      <article class="ze"><span class="n">六</span><h3>速度放大方向</h3><p>执行成本趋零时，走错路会以十倍速抵达错误的终点，还附一份漂亮的报告。慢下来想清楚，成了最快的策略。</p></article>
-      <article class="ze"><span class="n">七</span><h3>不能结算的判断只是修辞</h3><p>没有概率、没有期限、到期不对账的观点，会多到一文不值。声誉将从“说得好”，迁到“记录好”。</p></article>
-    </div>
+<div class="shift rv">
+  <div><span class="era">印刷</span><p class="pair">抄写廉价 → <b>思想</b>昂贵</p></div>
+  <div><span class="era">互联网</span><p class="pair">信息廉价 → <b>注意力</b>昂贵</p></div>
+  <div><span class="era">AI</span><p class="pair">产出廉价 → <b>判断</b>昂贵</p></div>
+</div>
+
+<section id="ten">
+  <div class="head rv"><span class="label">一 · 十个判断</span><h2>关于这个时代，我愿意押上名字的十个判断。</h2></div>
+
+  <article class="j rv"><span class="no">01</span><div class="main"><h3>价值从生成转向验证。</h3><p class="body">过去难在把东西做出来，现在难在判断它对不对、好不好、值不值得要。生成是一场无限供给，验证是一道有限闸门。整个经济的利润，会向闸门聚集。</p><p class="co">最值钱的工程是评测，最值钱的职业是把关。</p></div>
+  <div class="ev"><span class="label">作品为证</span><a href="https://github.com/Greatbeing/modellens"><b>modellens</b><small>不信宣传，只信实测：跨网关探测、排序与推荐真正能用的模型。</small></a></div></article>
+
+  <article class="j rv"><span class="no">02</span><div class="main"><h3>流畅不等于真实，这是这个时代最大的认知陷阱。</h3><p class="body">模型最危险的不是犯错，而是错得很流畅，把空白自然地补上。人类用了几百万年把“说得通顺”当作“说得对”的信号，这个信号在一夜之间失效了。</p><p class="co">信任会成为新的基础设施。来源与责任，比内容本身更贵。</p></div>
+  <div class="ev"><span class="label">作品为证</span><a href="https://github.com/Greatbeing/stockintel"><b>stockintel</b><small>零付费 A 股日报。确定性信号在前，LLM 点评在后，缺数据就标缺失。</small></a><a href="https://github.com/Greatbeing/AI-Knowledge-Bank"><b>AI-Knowledge-Bank</b><small>AI 时代的知识协作、验证与涌现网络。</small></a></div></article>
+
+  <article class="j rv"><span class="no">03</span><div class="main"><h3>品味的本质，是否决权。</h3><p class="body">当每个人都能一秒生成一百个方案，审美不再是“做出好东西”的能力，而是“拒绝九十九个平庸方案”的能力。不会拒绝的人和系统，没有品味，只有产量。</p><p class="co">说“不”的成本，决定了作品的上限。</p></div>
+  <div class="ev"><span class="label">作品为证</span><a href="https://github.com/Greatbeing/Aesthetics-OS"><b>Aesthetics-OS</b><small>会拒绝的审美操作系统。不看成品，不许说好看。</small></a><a href="https://github.com/Greatbeing/font-aesthetics"><b>font-aesthetics</b><small>字体美学概念图：语义深读，文字与隐喻强互动，自指迭代。</small></a></div></article>
+
+  <article class="j rv"><span class="no">04</span><div class="main"><h3>答案过剩，问题稀缺。</h3><p class="body">模型擅长回答任何被清楚定义的问题。可真实世界里最难的，从来是把一团混沌定义成一个值得回答的问题。提问，是把世界切开的那一刀。</p><p class="co">好问题是新的生产资料。会问的人，雇佣全世界的智能。</p></div>
+  <div class="ev"><span class="label">作品为证</span><a href="https://github.com/Greatbeing/wengu"><b>wengu · 问古</b><small>带一个现代抉择去问古人，逐字标注原文，显性与隐性代价分层推演。</small></a></div></article>
+
+  <article class="j rv"><span class="no">05</span><div class="main"><h3>模型是公共品，语境才是私有财产。</h3><p class="body">最强的模型，几个月后人人可用。不可复制的，是你积累的语境：你的数据、你的记忆、你踩过的坑、你对一个领域的独特切法。智能在商品化，语境在资本化。</p><p class="co">真正的护城河，是一本只有你写得出来的笔记。</p></div>
+  <div class="ev"><span class="label">作品为证</span><a href="https://github.com/Greatbeing/Yogacara"><b>Yogacara</b><small>以唯识学为骨架，让智能体记忆、反思与进化。</small></a><a href="https://github.com/Greatbeing/investment-thinking-os"><b>investment-thinking-os</b><small>150 篇投资思想与决策 Skill。不荐股、不预测，只做决策结构。</small></a></div></article>
+
+  <article class="j rv"><span class="no">06</span><div class="main"><h3>人的位置是定标准，不是和机器比执行。</h3><p class="body">模型每几个月换一代，提示词里的聪明随之蒸发。能穿越代际的，是标准本身：什么算好、红线在哪、错了怎么回流。人从工匠变成立法者。</p><p class="co">把手艺写成规则，它才不会被下一代模型冲掉。</p></div>
+  <div class="ev"><span class="label">作品为证</span><a href="https://github.com/Greatbeing/writing-engines"><b>writing-engines</b><small>把优秀写作解构为 agent skill：原子技法 × 风格指纹 × 红线审查。</small></a><a href="https://github.com/Greatbeing/wechat-layout"><b>wechat-layout</b><small>给 AI Agent 的公众号排版设计器，十种预设风格。</small></a></div></article>
+
+  <article class="j rv"><span class="no">07</span><div class="main"><h3>执行成本趋零时，方向错误的代价趋向无穷。</h3><p class="body">AI 是一台放大器，放大能力，也放大偏差。过去走错路，慢慢就会撞墙；现在走错路，会以十倍速度到达错误的终点，还附带一份漂亮的报告。</p><p class="co">慢下来想清楚，变成了最快的策略。</p></div>
+  <div class="ev"><span class="label">作品为证</span><a href="https://github.com/Greatbeing/cognitive-engine"><b>cognitive-engine</b><small>可复用认知能力的工程、组合、评测与演化架构。</small></a></div></article>
+
+  <article class="j rv"><span class="no">08</span><div class="main"><h3>不能被追账的判断，只是修辞。</h3><p class="body">没有概率、没有期限、到期不对账的观点，在内容无限的世界里一文不值。能积累信誉的，是一本记着自己说过什么、事后对了多少的账本。</p><p class="co">声誉将从“说得好”迁移到“记录好”。</p></div>
+  <div class="ev"><span class="label">作品为证</span><a href="https://github.com/Greatbeing/geointel"><b>geointel</b><small>全球宏观判断账本。带概率的判断，7 / 30 / 90 天子预测自动结算与校准。</small></a></div></article>
+
+  <article class="j rv"><span class="no">09</span><div class="main"><h3>智能便宜了，门槛从资源变成架构。</h3><p class="body">当免费的模型与算力已经够用，差距不再来自谁花得起钱，而来自谁能搭出长期运行、自我纠错、自我演化的闭环。一次惊艳的演示不值钱，跑上一年还在变好的系统才值钱。</p><p class="co">闭环胜过天才。时间是最终的评审。</p></div>
+  <div class="ev"><span class="label">作品为证</span><a href="https://github.com/Greatbeing/free-ai-api-starter-kit"><b>free-ai-api-starter-kit</b><small>80+ 实测免费端点，一条命令起一个 OpenAI 兼容代理。</small></a><a href="https://github.com/Greatbeing/god-workspace"><b>god-workspace</b><small>跑在免费云机上的自治 Agent 工作区，CI 验证。</small></a></div></article>
+
+  <article class="j rv"><span class="no">10</span><div class="main"><h3>最古老的问题，成了最紧迫的工程问题。</h3><p class="body">什么是理解？什么是主体？什么是值得过的生活？争论了两千年的问题，正在变成需求文档里的条目。机器替我们回答了“怎么做”，把“为什么”还给了我们。</p><p class="co">AI 时代最稀缺的，最终是人自己想要什么。</p></div>
+  <div class="ev"><span class="label">作品为证</span><a href="https://github.com/Greatbeing/minimal-agency"><b>minimal-agency</b><small>最小智能闭环：主体性涌现的形式化与计算实验。</small></a><a href="https://github.com/Greatbeing/AI-Economics"><b>AI-Economics</b><small>以 Token 为计量单位的 AI 经济学理论框架。</small></a></div></article>
+</section>
+
+<section id="method">
+  <div class="head rv"><span class="label">二 · 方法</span><h2>不闭环的智能，只是一次性的灵感。</h2></div>
+  <div class="loop rv">
+    <div><span class="n">01</span><h4>解构</h4><p>把大师的手艺拆成原子技法与判据。</p></div>
+    <div><span class="n">02</span><h4>编码</h4><p>写成规则与代码，而不是一段祈祷。</p></div>
+    <div><span class="n">03</span><h4>下注</h4><p>给出带概率、带期限的结论。</p></div>
+    <div><span class="n">04</span><h4>结算</h4><p>到期对账。看结果，不看自我感觉。</p></div>
+    <div><span class="n">05</span><h4>进化</h4><p>误差回流成规则，系统自己变好。</p></div>
+  </div>
+  <p class="loopnote rv">从 05 回到 01。每转一圈，判断就更便宜地变得更准一点。</p>
+</section>
+
+<section id="works">
+  <div class="head rv"><span class="label">三 · 底座</span><h2>让一切免费地、长期地跑起来。</h2></div>
+  <div class="rest rv">
+    <a href="https://github.com/Greatbeing/plugins"><b>plugins</b><small>面向编程订阅的 OpenCode provider 插件</small></a>
+    <a href="https://github.com/Greatbeing/awesome-dsh-plugin"><b>awesome-dsh-plugin</b><small>DeepSeek Harness 插件精选</small></a>
+    <a href="https://github.com/Greatbeing?tab=repositories"><b>全部作品</b><small>GitHub ↗</small></a>
   </div>
 </section>
 
-<p class="hint small">← 向左滑动，续读</p>
-<section id="w">
-  <div class="sig rv"><span class="no">贰</span><h2>六件作品</h2><i></i><span class="small">判断写成能运行的东西</span></div>
-  <div class="works rv">
-    <a class="w" href="https://github.com/Greatbeing/geointel"><h4>geointel<small>应 七</small></h4><p>全球宏观判断账本。每条判断带概率与期限，到期自动结算，用 Brier 分数校准自己。</p></a>
-    <a class="w" href="https://github.com/Greatbeing/stockintel"><h4>stockintel<small>应 二</small></h4><p>零付费 A 股日报。事实交给确定性数据，模型只作点评；取不到数，就写“缺失”。</p></a>
-    <a class="w" href="https://github.com/Greatbeing/Aesthetics-OS"><h4>Aesthetics-OS<small>应 三</small></h4><p>会拒绝的审美系统。三条红线，生成、审判、迭代；不看成品，不许说好看。</p></a>
-    <a class="w" href="https://github.com/Greatbeing/writing-engines"><h4>writing-engines<small>应 三</small></h4><p>把好文章拆成可执行的技法、风格指纹与红线审查。不是提示词，是标准。</p></a>
-    <a class="w" href="https://github.com/Greatbeing/modellens"><h4>modellens<small>应 一</small></h4><p>不信宣传，只信实测：跨网关探测、排序、推荐真正可用的模型。</p></a>
-    <a class="w" href="https://github.com/Greatbeing/Yogacara"><h4>Yogacara<small>应 五</small></h4><p>以唯识的种子与熏习，给智能体一副积累语境、反思与演化的骨架。</p></a>
-  </div>
-  <a class="more small" href="https://github.com/Greatbeing?tab=repositories">其余作品 · GitHub ↗</a>
-</section>
+<div class="coda rv">
+  <blockquote>当所有人都能生成答案，值得被记住的，是那些<b>敢被结算的判断</b>。</blockquote>
+  <p>作品即简历。</p>
+</div>
 
-<footer>
-  <div class="sig rv"><span class="no">跋</span><i></i></div>
-  <div class="ba rv">
-    <blockquote class="v">当所有人都能生成答案<br>值得被记住的<br>是那些<em>敢被结算</em>的判断</blockquote>
-    <p class="pre v">机器答了怎么做，把为什么还给了人。</p>
-  </div>
-  <div class="end small"><span>作品即简历</span><a href="https://github.com/Greatbeing">GitHub / Greatbeing ↗</a></div>
-</footer>
+<footer class="label"><span>GREATBEING</span><a href="https://github.com/Greatbeing">GitHub / Greatbeing ↗</a></footer>
 
 </div>
 <script>
 document.documentElement.classList.add('js');
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.08});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.06});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 </script>
 <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "98a4fdc8407e48baa2e85da316bee2a9"}'></script>
