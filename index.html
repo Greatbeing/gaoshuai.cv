@@ -3,80 +3,190 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>高帅 Alpha Gao</title>
-<meta name="description" content="高帅 Alpha Gao —— 亚洲基础设施投资银行高级投资官，中国科学院大学金融工程博士生。">
+<title>判断的工程 — Greatbeing</title>
+<meta name="description" content="AI 时代，答案变得廉价，判断变得昂贵。这里是一组把判断、审美与心智做成可运行、可证伪、可进化系统的作品。">
+<meta name="theme-color" content="#0d0c0a">
 <style>
-  :root { --ink:#211c16; --muted:#6f6558; --paper:#faf7f0; --line:#e6ddd0; --accent:#a33327; }
-  * { margin:0; padding:0; box-sizing:border-box; }
-  body { background:var(--paper); color:var(--ink); font-family:"Songti SC","STSong","Noto Serif SC",serif; line-height:1.9; -webkit-font-smoothing:antialiased; }
-  main { max-width:640px; margin:0 auto; padding:72px 24px 56px; }
-  .rule { width:44px; height:3px; background:var(--accent); margin-bottom:28px; }
-  h1 { font-size:40px; line-height:1.3; letter-spacing:.06em; font-weight:600; }
-  h1 span { display:block; font-size:17px; letter-spacing:.28em; color:var(--muted); font-weight:400; margin-top:8px; }
-  .role { margin-top:22px; font-size:17px; color:var(--muted); line-height:2; }
-  section { margin-top:52px; }
-  h2 { font-size:13px; letter-spacing:.35em; color:var(--muted); font-weight:400; margin-bottom:18px; }
-  .bio { font-size:17px; }
-  .work { list-style:none; }
-  .work li { padding:16px 0; border-top:1px solid var(--line); }
-  .work li:last-child { border-bottom:1px solid var(--line); }
-  .work a { color:var(--ink); text-decoration:none; font-size:17px; }
-  .work a:hover { color:var(--accent); }
-  .work .en { color:var(--muted); font-size:14px; margin-left:8px; letter-spacing:.05em; }
-  .work p { font-size:15px; color:var(--muted); margin-top:4px; line-height:1.8; }
-  .links { display:flex; flex-wrap:wrap; gap:10px 22px; }
-  .links a { color:var(--ink); text-decoration:none; font-size:16px; border-bottom:1px solid var(--line); padding-bottom:2px; }
-  .links a:hover { color:var(--accent); border-bottom-color:var(--accent); }
-  footer { margin-top:64px; padding-top:20px; border-top:1px solid var(--line); font-size:13px; color:var(--muted); line-height:1.8; }
-  @media (max-width:520px) { main { padding:52px 20px 44px; } h1 { font-size:32px; } }
+:root{--bg:#0d0c0a;--ink:#ece6da;--mute:#8c8477;--faint:#2a2722;--line:#1f1d19;--red:#c8432f;--gold:#b89a5e}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:"Noto Serif SC","Songti SC","STSong","SimSun",serif;line-height:1.9;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--red);color:#fff}
+a{color:inherit;text-decoration:none}
+.mono{font-family:ui-monospace,"SF Mono","JetBrains Mono",Consolas,monospace;letter-spacing:.08em}
+.wrap{max-width:1120px;margin:0 auto;padding:0 32px}
+#field{position:fixed;inset:0;z-index:0;opacity:.55;pointer-events:none}
+main{position:relative;z-index:1}
+nav{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;padding:22px 32px;font-size:12px;color:var(--mute);mix-blend-mode:difference}
+nav a{margin-left:26px}nav a:hover{color:var(--ink)}
+/* hero */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding-top:80px}
+.kicker{font-size:12px;color:var(--red);margin-bottom:40px}
+.hero h1{font-size:clamp(44px,8.4vw,112px);line-height:1.08;font-weight:600;letter-spacing:-.01em}
+.hero h1 em{font-style:normal;color:transparent;-webkit-text-stroke:1px var(--ink)}
+.hero .sub{margin-top:44px;max-width:620px;font-size:19px;color:var(--mute)}
+.hero .sub b{color:var(--ink);font-weight:500}
+.scroll{margin-top:72px;font-size:11px;color:var(--mute);display:flex;align-items:center;gap:14px}
+.scroll i{display:block;width:64px;height:1px;background:var(--mute);transform-origin:left;animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scaleX(.2)}50%{transform:scaleX(1)}}
+/* sections */
+section{padding:140px 0;border-top:1px solid var(--line)}
+.label{display:flex;gap:18px;align-items:baseline;font-size:12px;color:var(--mute);margin-bottom:64px}
+.label span{color:var(--red)}
+h2{font-size:clamp(30px,4.4vw,56px);line-height:1.25;font-weight:600;max-width:880px;margin-bottom:72px}
+/* theses */
+.theses{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.thesis{background:var(--bg);padding:48px 44px 52px;transition:background .5s}
+.thesis:hover{background:#13120f}
+.thesis .n{font-size:12px;color:var(--gold)}
+.thesis h3{font-size:26px;line-height:1.45;font-weight:600;margin:22px 0 18px}
+.thesis p{color:var(--mute);font-size:16px}
+.thesis .proof{margin-top:24px;font-size:11px;color:var(--red)}
+/* stack */
+.layer{display:grid;grid-template-columns:240px 1fr;gap:48px;padding:56px 0;border-top:1px solid var(--line)}
+.layer:first-of-type{border-top:0}
+.layer .head .mono{font-size:11px;color:var(--gold)}
+.layer .head h3{font-size:30px;font-weight:600;margin:10px 0 12px}
+.layer .head p{font-size:14px;color:var(--mute)}
+.works{display:grid;grid-template-columns:repeat(2,1fr);gap:0 40px}
+.work{display:block;padding:22px 0;border-bottom:1px solid var(--line);position:relative}
+.work .t{display:flex;justify-content:space-between;align-items:baseline;font-size:15px}
+.work .t .mono{font-size:15px;letter-spacing:.02em}
+.work .t .arr{color:var(--mute);transition:transform .35s,color .35s}
+.work p{font-size:14.5px;color:var(--mute);margin-top:6px;line-height:1.75}
+.work::after{content:"";position:absolute;left:0;bottom:-1px;height:1px;width:0;background:var(--red);transition:width .6s cubic-bezier(.2,.7,.2,1)}
+.work:hover::after{width:100%}.work:hover .arr{transform:translate(4px,-4px);color:var(--red)}
+/* loop */
+.loop{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid var(--line)}
+.step{padding:36px 26px 40px;border-right:1px solid var(--line);position:relative}
+.step:last-child{border-right:0}
+.step .mono{font-size:11px;color:var(--gold)}
+.step h4{font-size:22px;font-weight:600;margin:16px 0 10px}
+.step p{font-size:14px;color:var(--mute);line-height:1.75}
+.loopnote{margin-top:28px;font-size:13px;color:var(--mute)}
+/* rules */
+.rules{list-style:none;counter-reset:r;max-width:820px}
+.rules li{counter-increment:r;display:grid;grid-template-columns:72px 1fr;padding:26px 0;border-top:1px solid var(--line);font-size:20px;line-height:1.6}
+.rules li::before{content:counter(r,decimal-leading-zero);font-family:ui-monospace,Consolas,monospace;font-size:12px;color:var(--red);padding-top:8px}
+.rules li small{display:block;font-size:14px;color:var(--mute);margin-top:6px}
+/* coda */
+.coda{min-height:80vh;display:flex;flex-direction:column;justify-content:center}
+.coda blockquote{font-size:clamp(30px,5vw,64px);line-height:1.3;font-weight:600;max-width:960px}
+.coda blockquote span{color:var(--red)}
+.coda .end{margin-top:64px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;font-size:12px;color:var(--mute)}
+.coda .end a{border-bottom:1px solid var(--faint);padding-bottom:3px}.coda .end a:hover{color:var(--ink);border-color:var(--red)}
+.rv{opacity:0;transform:translateY(28px);transition:opacity 1.1s cubic-bezier(.2,.7,.2,1),transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.rv.on{opacity:1;transform:none}
+@media(max-width:860px){.theses,.works{grid-template-columns:1fr}.layer{grid-template-columns:1fr;gap:20px}.loop{grid-template-columns:1fr}.step{border-right:0;border-bottom:1px solid var(--line)}.step:last-child{border-bottom:0}section{padding:96px 0}.wrap{padding:0 22px}nav{padding:18px 22px}nav .links{display:none}.thesis{padding:36px 26px}.rules li{grid-template-columns:48px 1fr;font-size:18px}}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.scroll i{animation:none}#field{display:none}}
 </style>
 </head>
 <body>
-<main>
-  <div class="rule"></div>
-  <h1>高帅<span>ALPHA GAO</span></h1>
-  <p class="role">亚洲基础设施投资银行 · 高级投资官<br>中国科学院大学 · 金融工程博士生</p>
+<canvas id="field" aria-hidden="true"></canvas>
+<nav class="mono"><a href="#top">GREATBEING</a><div class="links"><a href="#theses">命题</a><a href="#stack">作品</a><a href="#loop">方法</a><a href="#rules">戒律</a></div></nav>
+<main id="top">
 
-  <section>
-    <h2>关于我</h2>
-    <p class="bio">在开发性金融一线做灾后恢复重建，也在用代码和写作研究市场与表达。相信结构、证据和长期主义。</p>
-  </section>
+<header class="hero wrap">
+  <div class="kicker mono rv">WORKS AS ARGUMENT · 作品即论证</div>
+  <h1 class="rv">答案变得廉价，<br><em>判断</em>变得昂贵。</h1>
+  <p class="sub rv">大模型让“生成”趋近免费。稀缺的，变成了<b>知道什么值得生成、生成之后敢不敢被检验</b>。这里的每个项目，都是对同一个问题的一次工程化回答：<b>如何把人的判断，做成可运行、可证伪、可进化的系统。</b></p>
+  <div class="scroll mono rv"><i></i>SCROLL</div>
+</header>
 
-  <section>
-    <h2>在做的事</h2>
-    <ul class="work">
-      <li>
-        <a href="https://github.com/Greatbeing/writing-engines">采风 · writing-engines</a>
-        <p>照见你的文风。十七个写作引擎，帮写作者找到自己的文风。</p>
-      </li>
-      <li>
-        <a href="https://github.com/Greatbeing/modellens">modellens</a>
-        <p>多模型质量发现与排序的 MCP 服务器。</p>
-      </li>
-      <li>
-        <a href="https://github.com/Greatbeing/geointel">geointel</a>
-        <p>全球情报与决策分析系统。</p>
-      </li>
-      <li>
-        河南洪涝灾后恢复重建
-        <p>亚洲基础设施投资银行贷款项目，灾后恢复重建。</p>
-      </li>
-    </ul>
-  </section>
+<section id="theses"><div class="wrap">
+  <div class="label mono rv"><span>01</span>THESES · 六个命题</div>
+  <h2 class="rv">我对 AI 时代的六个判断，每一个都有作品作为证据。</h2>
+  <div class="theses">
+    <article class="thesis rv"><div class="n mono">I</div><h3>提示词会过时，结构不会。</h3><p>模型每半年换一代，写在提示词里的聪明随之蒸发。能穿越代际的，是被拆解成原子、可组合、可审查的能力结构——技法 × 指纹 × 红线。</p><div class="proof mono">→ writing-engines · cognitive-engine</div></article>
+    <article class="thesis rv"><div class="n mono">II</div><h3>不会拒绝的系统，没有审美。</h3><p>生成能力过剩的世界里，品味的本质是否决权。审美不是形容词，是一组带红线的判据，和“不看实际成品不许说好看”的纪律。</p><div class="proof mono">→ Aesthetics-OS · font-aesthetics</div></article>
+    <article class="thesis rv"><div class="n mono">III</div><h3>没有到期日的预测，只是修辞。</h3><p>判断必须带概率、带期限、带结算。7 / 30 / 90 天到期对账，用 Brier 分数让系统为自己说过的话付账，并据此校准。</p><div class="proof mono">→ geointel · stockintel</div></article>
+    <article class="thesis rv"><div class="n mono">IV</div><h3>缺失要显示，不要猜。</h3><p>LLM 最大的危险是流畅地填补空白。诚信边界写进架构：确定性信号负责事实，语言模型只负责点评；取不到数，就明明白白写“缺失”。</p><div class="proof mono">→ stockintel · investment-thinking-os</div></article>
+    <article class="thesis rv"><div class="n mono">V</div><h3>最古老的心智理论，是最新的 Agent 架构。</h3><p>唯识的八识与种子熏习，《通鉴》《左传》里的抉择与代价——人类积累了两千年的认知模型，正好给智能体提供记忆、反思与演化的骨架。</p><div class="proof mono">→ Yogacara · wengu · minimal-agency</div></article>
+    <article class="thesis rv"><div class="n mono">VI</div><h3>零成本，是最严格的设计约束。</h3><p>当智能的边际成本趋零，真正的门槛是架构。免费模型、免费算力、会自动休眠与追赶的云主机——约束逼出鲁棒，鲁棒才配长期运行。</p><div class="proof mono">→ free-ai-api-starter-kit · god-workspace · modellens</div></article>
+  </div>
+</div></section>
 
-  <section>
-    <h2>找到我</h2>
-    <div class="links">
-      <a href="https://github.com/Greatbeing">GitHub</a>
-      <a href="https://x.com/pingrmb">X · @pingrmb</a>
-      <a href="https://link.me/greatbeing">greatbeing.link</a>
-      <a href="https://caifeng.traesite.cn">采风</a>
-      <a href="mailto:todobeing@gmail.com">todobeing@gmail.com</a>
-    </div>
-  </section>
+<section id="stack"><div class="wrap">
+  <div class="label mono rv"><span>02</span>THE STACK · 四层作品</div>
+  <h2 class="rv">从算力底座到心智模型，一座自下而上搭起来的判断机器。</h2>
 
-  <footer>本站为个人主页，内容仅代表个人观点，与任职机构无关。</footer>
+  <div class="layer rv"><div class="head"><div class="mono">LAYER 04</div><h3>判断</h3><p>让结论带上概率、证据等级与到期日。</p></div>
+    <div class="works">
+      <a class="work" href="https://github.com/Greatbeing/geointel"><div class="t"><span class="mono">geointel</span><span class="arr">↗</span></div><p>全球宏观判断账本：8 条主线框架推导，10+3 区域透镜，子预测自动结算与到期对账。</p></a>
+      <a class="work" href="https://github.com/Greatbeing/stockintel"><div class="t"><span class="mono">stockintel</span><span class="arr">↗</span></div><p>零付费的 A 股日报：估值分位、股债性价比、行业位置，确定性信号 + LLM 点评。</p></a>
+      <a class="work" href="https://github.com/Greatbeing/investment-thinking-os"><div class="t"><span class="mono">investment-thinking-os</span><span class="arr">↗</span></div><p>150 篇投资思想 + 决策 Skill。不荐股、不预测，只做决策结构。</p></a>
+      <a class="work" href="https://github.com/Greatbeing/wengu"><div class="t"><span class="mono">wengu · 问古</span><span class="arr">↗</span></div><p>带一个现代抉择去问古人，逐字标注原文，显性与隐性代价分层推演。</p></a>
+    </div></div>
+
+  <div class="layer rv"><div class="head"><div class="mono">LAYER 03</div><h3>表达</h3><p>把品味从玄学变成可执行、可审判的规则。</p></div>
+    <div class="works">
+      <a class="work" href="https://github.com/Greatbeing/writing-engines"><div class="t"><span class="mono">writing-engines</span><span class="arr">↗</span></div><p>把优秀写作解构成 agent skill。不是提示词模板，是文体的操作系统。</p></a>
+      <a class="work" href="https://github.com/Greatbeing/Aesthetics-OS"><div class="t"><span class="mono">Aesthetics-OS</span><span class="arr">↗</span></div><p>会拒绝的审美操作系统：三条红线、生成→审判→迭代闭环、欧拉五透镜。</p></a>
+      <a class="work" href="https://github.com/Greatbeing/font-aesthetics"><div class="t"><span class="mono">font-aesthetics</span><span class="arr">↗</span></div><p>字体美学概念图：语义深读 → 文字与隐喻强互动 → 收集反馈，自指迭代。</p></a>
+      <a class="work" href="https://github.com/Greatbeing/wechat-layout"><div class="t"><span class="mono">wechat-layout</span><span class="arr">↗</span></div><p>给 AI Agent 的公众号排版设计器，十种预设风格。</p></a>
+    </div></div>
+
+  <div class="layer rv"><div class="head"><div class="mono">LAYER 02</div><h3>心智</h3><p>认知能力如何被工程化、组合与演化。</p></div>
+    <div class="works">
+      <a class="work" href="https://github.com/Greatbeing/cognitive-engine"><div class="t"><span class="mono">cognitive-engine</span><span class="arr">↗</span></div><p>可复用认知能力的工程、组合、评测与演化架构。</p></a>
+      <a class="work" href="https://github.com/Greatbeing/minimal-agency"><div class="t"><span class="mono">minimal-agency</span><span class="arr">↗</span></div><p>最小智能闭环：主体性涌现的形式化、计算实验与 BreakShell 原型。</p></a>
+      <a class="work" href="https://github.com/Greatbeing/Yogacara"><div class="t"><span class="mono">Yogacara</span><span class="arr">↗</span></div><p>以唯识学为骨架，让智能体真正“熏习”与进化。</p></a>
+      <a class="work" href="https://github.com/Greatbeing/AI-Knowledge-Bank"><div class="t"><span class="mono">AI-Knowledge-Bank</span><span class="arr">↗</span></div><p>AI 时代的知识协作、验证与涌现网络。</p></a>
+      <a class="work" href="https://github.com/Greatbeing/AI-Economics"><div class="t"><span class="mono">AI-Economics</span><span class="arr">↗</span></div><p>以 Token 为计量单位的 AI 经济学理论框架。</p></a>
+    </div></div>
+
+  <div class="layer rv"><div class="head"><div class="mono">LAYER 01</div><h3>底座</h3><p>零付费、自运行、可度量的基础设施。</p></div>
+    <div class="works">
+      <a class="work" href="https://github.com/Greatbeing/modellens"><div class="t"><span class="mono">modellens</span><span class="arr">↗</span></div><p>看清哪个模型真的能用：跨网关探测、排序与推荐的 MCP 服务器。</p></a>
+      <a class="work" href="https://github.com/Greatbeing/free-ai-api-starter-kit"><div class="t"><span class="mono">free-ai-api-starter-kit</span><span class="arr">↗</span></div><p>80+ 实测免费端点，一条命令起一个 OpenAI 兼容代理。</p></a>
+      <a class="work" href="https://github.com/Greatbeing/god-workspace"><div class="t"><span class="mono">god-workspace</span><span class="arr">↗</span></div><p>跑在免费云机上的自治 Agent 工作区，CI 验证。</p></a>
+      <a class="work" href="https://github.com/Greatbeing/awesome-dsh-plugin"><div class="t"><span class="mono">awesome-dsh-plugin</span><span class="arr">↗</span></div><p>DeepSeek Harness 插件精选。</p></a>
+    </div></div>
+</div></section>
+
+<section id="loop"><div class="wrap">
+  <div class="label mono rv"><span>03</span>THE LOOP · 方法</div>
+  <h2 class="rv">所有作品共用同一个闭环。不闭环的智能，只是一次性的灵感。</h2>
+  <div class="loop rv">
+    <div class="step"><div class="mono">01 / DECOMPOSE</div><h4>解构</h4><p>把大师的手艺拆成原子技法与判据。</p></div>
+    <div class="step"><div class="mono">02 / ENCODE</div><h4>编码</h4><p>写成 Skill 与代码，而不是一段祈祷。</p></div>
+    <div class="step"><div class="mono">03 / COMMIT</div><h4>下注</h4><p>给出带概率、带期限的结论。</p></div>
+    <div class="step"><div class="mono">04 / SETTLE</div><h4>结算</h4><p>到期对账，看实际成品，不看自我感觉。</p></div>
+    <div class="step"><div class="mono">05 / EVOLVE</div><h4>进化</h4><p>误差回流成规则，系统自己变好。</p></div>
+  </div>
+  <p class="loopnote mono rv">↺ 05 → 01 · 每一圈，判断都比上一圈更便宜地变得更准。</p>
+</div></section>
+
+<section id="rules"><div class="wrap">
+  <div class="label mono rv"><span>04</span>RULES · 给自己的戒律</div>
+  <h2 class="rv">工具越强，越需要自我约束。</h2>
+  <ol class="rules">
+    <li class="rv">先复用，再创造。<small>已有的知识、代码与模型能力，是最便宜的杠杆。</small></li>
+    <li class="rv">没看到成品，不许说好。<small>评价必须落在产物上，而不是落在意图上。</small></li>
+    <li class="rv">缺失要标出，不要编。<small>可信度比完整度更重要。</small></li>
+    <li class="rv">每个判断都要能被证伪。<small>写下条件，写下期限，写下自己可能错在哪里。</small></li>
+    <li class="rv">免费是默认，付费需理由。<small>约束不是贫穷，是设计。</small></li>
+    <li class="rv">让系统长期运行，而不是让演示好看。<small>CI、定时任务、自动追赶——时间是最终的评审。</small></li>
+  </ol>
+</div></section>
+
+<section class="coda"><div class="wrap">
+  <blockquote class="rv">当所有人都能生成答案，<br>值得被记住的，是那些<span>敢被结算</span>的判断。</blockquote>
+  <div class="end mono rv"><span>WORKS ARE THE RÉSUMÉ</span><a href="https://github.com/Greatbeing">GITHUB / GREATBEING ↗</a></div>
+</div></section>
+
 </main>
+<script>
+(()=>{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+const c=document.getElementById('field'),x=c.getContext('2d');let w,h,p=[],m={x:-999,y:-999};const d=Math.min(devicePixelRatio||1,2);
+function r(){w=c.width=innerWidth*d;h=c.height=innerHeight*d;c.style.width=innerWidth+'px';c.style.height=innerHeight+'px';const n=Math.min(90,Math.floor(innerWidth*innerHeight/16000));p=Array.from({length:n},()=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.25*d,vy:(Math.random()-.5)*.25*d}))}
+addEventListener('resize',r);addEventListener('mousemove',e=>{m.x=e.clientX*d;m.y=e.clientY*d});r();
+const L=130*d;(function f(){x.clearRect(0,0,w,h);for(const a of p){a.x+=a.vx;a.y+=a.vy;if(a.x<0||a.x>w)a.vx*=-1;if(a.y<0||a.y>h)a.vy*=-1}
+for(let i=0;i<p.length;i++){const a=p[i];for(let j=i+1;j<p.length;j++){const b=p[j],dx=a.x-b.x,dy=a.y-b.y,q=Math.hypot(dx,dy);if(q<L){x.strokeStyle='rgba(236,230,218,'+(1-q/L)*.13+')';x.lineWidth=d*.6;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke()}}
+const mq=Math.hypot(a.x-m.x,a.y-m.y);if(mq<L*1.4){x.strokeStyle='rgba(200,67,47,'+(1-mq/(L*1.4))*.5+')';x.beginPath();x.moveTo(a.x,a.y);x.lineTo(m.x,m.y);x.stroke()}
+x.fillStyle=mq<L*1.4?'#c8432f':'rgba(236,230,218,.5)';x.beginPath();x.arc(a.x,a.y,1.2*d,0,7);x.fill()}requestAnimationFrame(f)})()})();
+</script>
 <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "98a4fdc8407e48baa2e85da316bee2a9"}'></script>
 </body>
 </html>
