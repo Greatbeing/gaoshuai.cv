@@ -1,14 +1,12 @@
 <div align="center">
 
-# [gaoshuai.cv](https://gaoshuai.cv)
+# gaoshuai.cv
 
 ### 答案免费了，判断开始计价。
 
 <p>
 <a href="https://gaoshuai.cv"><img alt="打开主页 gaoshuai.cv" src="https://img.shields.io/badge/%E6%89%93%E5%BC%80%E4%B8%BB%E9%A1%B5-gaoshuai.cv-9c3b22?style=for-the-badge"></a>
 </p>
-
-<sub><a href="https://gaoshuai.cv">https://gaoshuai.cv</a></sub>
 
 </div>
 
