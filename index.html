@@ -4,271 +4,309 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>敢被结算的判断 — Greatbeing</title>
-<meta name="description" content="关于 AI 时代的十个判断：产出免费之后，稀缺的是验证、真实、品味、问题、语境、标准、方向、注意力、闭环与意义。">
+<meta name="description" content="关于 AI 时代的十个判断：产出免费之后，稀缺的是验证、真实、品味、问题、语境、标准、方向、记录、闭环与意义。">
 <meta property="og:title" content="敢被结算的判断 — Greatbeing">
 <meta property="og:description" content="答案免费了，判断开始计价。关于 AI 时代的十个判断。">
-<meta name="theme-color" content="#0b0a08">
+<meta name="theme-color" content="#f3efe6">
+<link rel="preconnect" href="https://fonts.googleapis.cn">
+<link rel="preconnect" href="https://fonts.gstatic.cn" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.cn/css2?family=Noto+Serif+SC:wght@400;600;900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
-:root{--bg:#0b0a08;--bg2:#12110e;--ink:#efe9dd;--mute:#8f8778;--dim:#5a544a;--line:#221f1a;--red:#d24a33;--gold:#c2a468;--ease:cubic-bezier(.2,.7,.2,1)}
+:root{
+  --paper:#f3efe6;--paper2:#ebe5d8;--ink:#15130f;--ink2:#3b362e;--mute:#7a7265;--line:#d8d0bf;--red:#b8321d;
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong",serif;
+  --sans:Inter,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,"SF Mono",Consolas,monospace;
+  --ease:cubic-bezier(.2,.7,.2,1);--w:1240px;--g:clamp(20px,4vw,56px)
+}
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font-family:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong","SimSun",serif;line-height:1.85;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:9;opacity:.05;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence baseFrequency='.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
-::selection{background:var(--red);color:#fff}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.8;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;font-feature-settings:"palt"}
+::selection{background:var(--ink);color:var(--paper)}
 a{color:inherit;text-decoration:none}
-.m{font-family:ui-monospace,"SF Mono","JetBrains Mono",Consolas,monospace;letter-spacing:.1em;font-size:11px;text-transform:uppercase}
-.wrap{max-width:1180px;margin:0 auto;padding:0 36px}
-#field{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.6}
-main{position:relative;z-index:1}
-#bar{position:fixed;top:0;left:0;height:2px;width:0;background:var(--red);z-index:11}
-nav{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:20px 36px;color:var(--mute);background:linear-gradient(var(--bg),transparent)}
-nav .links a{margin-left:28px;transition:color .3s}nav a:hover,nav a.act{color:var(--ink)}
-nav .dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--red);margin-right:10px;box-shadow:0 0 12px var(--red);animation:b 2s infinite}
-@keyframes b{50%{opacity:.3}}
-.hero{min-height:100vh;display:grid;grid-template-columns:1.35fr 1fr;gap:64px;align-items:center;padding-top:90px}
-.kick{color:var(--red);margin-bottom:36px}
-.hero h1{font-size:clamp(46px,7.2vw,104px);line-height:1.06;font-weight:700;letter-spacing:-.02em}
-.hero h1 .o{color:transparent;-webkit-text-stroke:1px var(--ink)}
-.hero h1 .r{color:var(--red)}
-.lede{margin-top:40px;max-width:560px;font-size:18px;color:var(--mute)}
-.lede b{color:var(--ink);font-weight:500}
-.cta{margin-top:44px;display:flex;gap:14px;flex-wrap:wrap}
-.btn{padding:13px 22px;border:1px solid var(--line);transition:all .35s var(--ease)}
-.btn.p{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.btn:hover{border-color:var(--red);color:var(--ink);background:transparent}
-.card{border:1px solid var(--line);background:rgba(18,17,14,.82);backdrop-filter:blur(6px);padding:28px 28px 24px}
-.card .top{display:flex;justify-content:space-between;color:var(--dim);margin-bottom:22px}
-.entry{padding:16px 0;border-top:1px dashed var(--line)}
-.entry .q{font-size:15.5px;line-height:1.6}
-.entry .meta{display:flex;justify-content:space-between;margin-top:10px;color:var(--mute)}
-.pb{height:3px;background:var(--line);margin-top:10px;position:relative}
-.pb i{position:absolute;left:0;top:0;bottom:0;background:var(--gold);width:0;transition:width 1.6s var(--ease)}
-.on .pb i{width:var(--p)}
-.st{color:var(--gold)}.st.ok{color:#7fae7a}.st.no{color:var(--red)}
-.card .foot{margin-top:18px;color:var(--dim)}
-section{padding:150px 0;border-top:1px solid var(--line)}
-.lab{display:flex;gap:16px;color:var(--mute);margin-bottom:56px}.lab b{color:var(--red);font-weight:400}
-h2{font-size:clamp(32px,4.6vw,60px);line-height:1.22;font-weight:700;max-width:920px;letter-spacing:-.01em}
-h2 .r{color:var(--red)}
-.intro{margin-top:28px;max-width:660px;color:var(--mute);font-size:17px}
-.shift{margin-top:80px;border-top:1px solid var(--line)}
-.row{display:grid;grid-template-columns:1fr 64px 1fr;align-items:center;padding:28px 0;border-bottom:1px solid var(--line)}
-.row .was{font-size:clamp(20px,2.4vw,30px);color:var(--dim);text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:1px}
-.row .ar{color:var(--red);text-align:center}
-.row .now{font-size:clamp(20px,2.4vw,30px);font-weight:600}
-.row .now small{display:block;font-size:14px;color:var(--mute);font-weight:400;margin-top:4px}
-.shift .hd{display:grid;grid-template-columns:1fr 64px 1fr;padding:0 0 14px;color:var(--dim);border-bottom:1px solid var(--line)}
-.ins{margin-top:80px}
-.i{display:grid;grid-template-columns:120px 1fr 300px;gap:40px;padding:52px 0;border-top:1px solid var(--line)}
-.i .n{font-size:64px;line-height:1;font-weight:700;color:transparent;-webkit-text-stroke:1px var(--dim);transition:-webkit-text-stroke-color .5s}
-.i:hover .n{-webkit-text-stroke-color:var(--red)}
-.i h3{font-size:clamp(22px,2.4vw,30px);line-height:1.4;font-weight:700;margin-bottom:16px}
-.i p{color:var(--mute);font-size:16px;max-width:620px}
-.i .ev{border-left:1px solid var(--line);padding-left:24px;font-size:16px;line-height:1.7;color:var(--ink)}
-.i .ev span{display:block;color:var(--red);margin-bottom:12px}
-.lab2{display:grid;grid-template-columns:1fr 1fr;gap:64px;margin-top:72px;align-items:start}
-.sim{border:1px solid var(--line);background:var(--bg2);padding:36px}
-.sim .q{font-size:20px;line-height:1.5;margin-bottom:30px}
-.sim label{display:flex;justify-content:space-between;color:var(--mute);margin-bottom:12px}
-.sim input[type=range]{width:100%;accent-color:var(--red);margin-bottom:28px}
-.tg{display:flex;gap:10px;margin-bottom:32px}
-.tg button{flex:1;padding:12px;background:transparent;border:1px solid var(--line);color:var(--mute);font:inherit;cursor:pointer;transition:all .3s}
-.tg button.on{border-color:var(--ink);color:var(--ink)}
-.score{display:flex;align-items:baseline;gap:18px;border-top:1px solid var(--line);padding-top:24px}
-.score .v{font-size:56px;font-weight:700;font-family:ui-monospace,Consolas,monospace;letter-spacing:-.02em}
-.score .t{color:var(--mute);font-size:14px}
-.verdict{margin-top:10px;color:var(--gold);font-size:15px;min-height:1.8em}
-.exp p{color:var(--mute);font-size:16px;margin-bottom:22px}
-.exp code{font-family:ui-monospace,Consolas,monospace;color:var(--ink);background:var(--bg2);padding:2px 8px;border:1px solid var(--line)}
-.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:64px 0 8px}
-.tabs button{background:transparent;border:1px solid var(--line);color:var(--mute);padding:10px 18px;cursor:pointer;font:inherit;transition:all .3s}
-.tabs button.on,.tabs button:hover{color:var(--ink);border-color:var(--ink)}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:24px}
-.w{background:var(--bg);padding:30px 28px 32px;display:flex;flex-direction:column;min-height:200px;transition:background .4s}
-.w:hover{background:var(--bg2)}
-.w .ly{color:var(--gold)}
-.w h4{font-family:ui-monospace,Consolas,monospace;font-size:17px;font-weight:500;margin:16px 0 10px}
-.w p{color:var(--mute);font-size:14.5px;line-height:1.75;flex:1}
-.w .go{margin-top:18px;color:var(--dim);transition:color .3s}
-.w:hover .go{color:var(--red)}
+.wrap{max-width:var(--w);margin:0 auto;padding:0 var(--g)}
+.mono{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase}
+.serif{font-family:var(--serif)}
+.red{color:var(--red)}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:rgba(243,239,230,.86);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .3s}
+nav.s{border-bottom-color:var(--line)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;height:60px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-weight:900;font-size:17px;letter-spacing:.02em}
+.brand i{width:9px;height:9px;background:var(--red);display:block}
+nav ul{list-style:none;display:flex;gap:30px;color:var(--mute)}
+nav ul a{transition:color .25s;position:relative}
+nav ul a:hover,nav ul a.act{color:var(--ink)}
+nav ul a.act::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:1px;background:var(--red)}
+#bar{position:fixed;top:0;left:0;height:2px;background:var(--red);width:0;z-index:30}
+
+/* hero */
+.hero{padding:clamp(72px,11vw,150px) 0 0}
+.hero .meta{display:flex;justify-content:space-between;color:var(--mute);padding-bottom:28px;border-bottom:1px solid var(--ink)}
+.hero h1{font-family:var(--serif);font-weight:900;font-size:clamp(56px,10.5vw,152px);line-height:1.02;letter-spacing:-.035em;margin:clamp(40px,6vw,80px) 0 0}
+.hero h1 .l2{display:block;padding-left:clamp(0px,14vw,200px)}
+.hero h1 em{font-style:normal;color:var(--red)}
+.hero .low{display:grid;grid-template-columns:1fr 1fr;gap:var(--g);margin-top:clamp(48px,7vw,96px);padding-top:32px;border-top:1px solid var(--line)}
+.lede{font-family:var(--serif);font-size:clamp(18px,1.6vw,21px);line-height:1.9;color:var(--ink2);max-width:34em}
+.lede b{color:var(--ink);font-weight:600;background:linear-gradient(transparent 62%,rgba(184,50,29,.16) 62%)}
+.era{border-top:1px solid var(--ink)}
+.era div{display:grid;grid-template-columns:90px 1fr 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px;align-items:baseline}
+.era .h{color:var(--mute)}
+.era .c{color:var(--mute);text-decoration:line-through;text-decoration-color:rgba(184,50,29,.6)}
+.era .e{font-family:var(--serif);font-weight:600}
+.era div:last-child .e{color:var(--red)}
+
+/* section scaffold */
+section{padding:clamp(96px,12vw,168px) 0 0}
+.sh{display:grid;grid-template-columns:200px 1fr;gap:var(--g);padding-top:20px;border-top:1px solid var(--ink);margin-bottom:clamp(48px,6vw,88px)}
+.sh .k{color:var(--mute)}
+.sh .k b{display:block;font-family:var(--serif);font-size:15px;color:var(--ink);font-weight:600;letter-spacing:0;text-transform:none;margin-top:6px}
+.sh h2{font-family:var(--serif);font-weight:900;font-size:clamp(34px,4.8vw,66px);line-height:1.16;letter-spacing:-.025em}
+.sh p{margin-top:24px;max-width:36em;color:var(--ink2);font-size:17px}
+.body{margin-left:calc(200px + var(--g))}
+
+/* shift */
+.shift{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:1fr 48px 1.3fr 1.6fr;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--line);transition:background .3s}
+.row:hover{background:var(--paper2)}
+.row .a{font-family:var(--serif);font-size:clamp(22px,2.4vw,32px);color:var(--mute)}
+.row .ar{font-family:var(--mono);color:var(--red)}
+.row .b{font-family:var(--serif);font-weight:900;font-size:clamp(22px,2.4vw,32px)}
+.row .c{color:var(--mute);font-size:15px}
+
+/* judgments */
+.js{border-top:1px solid var(--line)}
+.j{display:grid;grid-template-columns:200px 1fr;gap:var(--g);padding:clamp(40px,5vw,64px) 0;border-bottom:1px solid var(--line)}
+.j .n{font-family:var(--serif);font-weight:900;font-size:clamp(48px,6vw,88px);line-height:.9;color:var(--line);transition:color .5s var(--ease)}
+.j:hover .n{color:var(--red)}
+.j .t{display:grid;grid-template-columns:1.1fr 1fr;gap:var(--g)}
+.j h3{font-family:var(--serif);font-weight:900;font-size:clamp(24px,2.6vw,34px);line-height:1.35;letter-spacing:-.015em}
+.j p{color:var(--ink2);font-size:16px;line-height:1.9}
+.j .co{margin-top:20px;padding-top:16px;border-top:1px solid var(--line);font-family:var(--serif);font-weight:600;font-size:17px;line-height:1.7;display:flex;gap:14px}
+.j .co span{font-family:var(--mono);font-size:11px;color:var(--red);letter-spacing:.1em;padding-top:5px;flex:none}
+
+/* settle */
+.settle{display:grid;grid-template-columns:1.05fr 1fr;gap:var(--g)}
+.sim{background:var(--ink);color:var(--paper);padding:clamp(28px,3.4vw,48px)}
+.sim .q{font-family:var(--serif);font-weight:600;font-size:clamp(20px,2vw,26px);line-height:1.55;margin-bottom:36px}
+.sim .lb{display:flex;justify-content:space-between;color:#a49b8b;margin-bottom:14px}
+.sim .lb b{color:var(--paper);font-weight:500;font-size:13px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:2px;background:#4a443a;outline:none;margin:6px 0 36px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:var(--paper);border:5px solid var(--red);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:var(--paper);border:5px solid var(--red);cursor:pointer}
+.tg{display:grid;grid-template-columns:1fr 1fr;border:1px solid #4a443a;margin-bottom:36px}
+.tg button{background:transparent;border:0;color:#a49b8b;padding:13px;font:500 14px var(--sans);cursor:pointer;transition:all .25s}
+.tg button+button{border-left:1px solid #4a443a}
+.tg button.on{background:var(--paper);color:var(--ink)}
+.score{display:flex;align-items:flex-end;justify-content:space-between;border-top:1px solid #4a443a;padding-top:24px;gap:20px}
+.score .v{font-family:var(--mono);font-size:clamp(48px,5vw,68px);line-height:1;font-weight:500;letter-spacing:-.04em;transition:color .3s}
+.score .t{color:#a49b8b;font-size:13px;text-align:right;line-height:1.7}
+.vd{margin-top:18px;font-family:var(--serif);font-size:16px;min-height:1.8em}
+.exp p{font-size:17px;color:var(--ink2);line-height:1.95;margin-bottom:22px}
+.exp p:first-child{font-family:var(--serif);font-size:clamp(20px,1.9vw,24px);color:var(--ink);line-height:1.7}
+.exp code{font-family:var(--mono);font-size:.85em;background:var(--paper2);padding:2px 8px;border:1px solid var(--line)}
+.exp .last{font-family:var(--serif);font-weight:900;color:var(--ink);font-size:20px}
+
+/* works */
+.tabs{display:flex;gap:0;border:1px solid var(--ink);width:max-content;max-width:100%;overflow-x:auto;margin-bottom:28px}
+.tabs button{background:transparent;border:0;padding:11px 20px;font:500 13.5px var(--sans);color:var(--ink2);cursor:pointer;white-space:nowrap;transition:all .25s}
+.tabs button+button{border-left:1px solid var(--ink)}
+.tabs button.on{background:var(--ink);color:var(--paper)}
+.list{border-top:1px solid var(--ink)}
+.w{display:grid;grid-template-columns:110px minmax(180px,1fr) 2fr 30px;gap:24px;align-items:baseline;padding:20px 0;border-bottom:1px solid var(--line);transition:padding .35s var(--ease),background .35s}
+.w:hover{background:var(--paper2);padding-left:14px;padding-right:14px}
+.w .ly{color:var(--mute)}
+.w h4{font-family:var(--mono);font-size:15.5px;font-weight:500;letter-spacing:-.01em}
+.w p{color:var(--ink2);font-size:15px;line-height:1.7}
+.w .go{color:var(--mute);text-align:right;transition:transform .35s var(--ease),color .3s}
+.w:hover .go{color:var(--red);transform:translate(3px,-3px)}
 .w.hide{display:none}
-.ring{margin-top:80px;display:grid;grid-template-columns:repeat(5,1fr);border:1px solid var(--line)}
-.s{padding:38px 26px 42px;border-right:1px solid var(--line);position:relative;transition:background .4s}
-.s:last-child{border-right:0}.s:hover{background:var(--bg2)}
-.s .m{color:var(--gold)}
-.s h4{font-size:24px;font-weight:700;margin:18px 0 10px}
-.s p{font-size:14.5px;color:var(--mute);line-height:1.75}
-.s:not(:last-child)::after{content:"→";position:absolute;right:-9px;top:40px;color:var(--red);background:var(--bg);font-size:14px;z-index:2}
-.back{margin-top:22px;color:var(--mute)}
-.rules{list-style:none;counter-reset:r;margin-top:72px;display:grid;grid-template-columns:1fr 1fr;gap:0 64px}
-.rules li{counter-increment:r;padding:28px 0;border-top:1px solid var(--line);font-size:21px;font-weight:600;line-height:1.5}
-.rules li::before{content:counter(r,decimal-leading-zero);display:block;font-family:ui-monospace,Consolas,monospace;font-size:11px;color:var(--red);margin-bottom:10px;font-weight:400}
-.rules li small{display:block;font-size:15px;color:var(--mute);font-weight:400;margin-top:6px}
-.coda{min-height:92vh;display:flex;align-items:center}
-.coda blockquote{font-size:clamp(34px,5.6vw,76px);line-height:1.2;font-weight:700;letter-spacing:-.02em}
-.coda blockquote .r{color:var(--red)}
-.end{margin-top:80px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;color:var(--mute);border-top:1px solid var(--line);padding-top:24px}
-.end a{transition:color .3s}.end a:hover{color:var(--red)}
-.rv{opacity:0;transform:translateY(30px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease)}
+
+/* loop */
+.ring{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--ink);position:relative}
+.st{padding:28px 24px 8px 0;position:relative}
+.st::before{content:"";position:absolute;top:-5px;left:0;width:9px;height:9px;background:var(--paper);border:1px solid var(--ink);border-radius:50%}
+.st:last-child::before{background:var(--red);border-color:var(--red)}
+.st .mono{color:var(--mute)}
+.st h4{font-family:var(--serif);font-weight:900;font-size:clamp(26px,2.6vw,34px);margin:10px 0 8px}
+.st p{color:var(--ink2);font-size:15px;line-height:1.75}
+.back{margin-top:36px;color:var(--mute)}
+.back b{color:var(--red);font-weight:500}
+
+/* rules */
+.rules{list-style:none;counter-reset:r;display:grid;grid-template-columns:1fr 1fr;gap:0 var(--g);border-top:1px solid var(--line)}
+.rules li{counter-increment:r;display:grid;grid-template-columns:44px 1fr;padding:26px 0;border-bottom:1px solid var(--line)}
+.rules li::before{content:counter(r,decimal-leading-zero);font-family:var(--mono);font-size:12px;color:var(--red);padding-top:7px}
+.rules strong{font-family:var(--serif);font-weight:900;font-size:21px;line-height:1.5;display:block}
+.rules small{display:block;color:var(--mute);font-size:15px;margin-top:4px}
+
+/* coda */
+.coda{margin-top:clamp(110px,13vw,180px);background:var(--ink);color:var(--paper);padding:clamp(96px,12vw,170px) 0 40px}
+.coda .mono{color:#8f8676}
+.coda blockquote{font-family:var(--serif);font-weight:900;font-size:clamp(40px,6.4vw,96px);line-height:1.12;letter-spacing:-.035em;margin:36px 0 clamp(80px,10vw,140px)}
+.coda blockquote em{font-style:normal;color:#e0583f}
+.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;border-top:1px solid #3a352d;padding-top:24px;color:#8f8676}
+.foot a{color:var(--paper);transition:color .25s}.foot a:hover{color:#e0583f}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
 .rv.on{opacity:1;transform:none}
-@media(max-width:960px){.hero{grid-template-columns:1fr;gap:56px;padding:120px 0 80px}.i{grid-template-columns:1fr;gap:16px}.i .n{font-size:44px}.i .ev{border-left:0;padding-left:0;border-top:1px dashed var(--line);padding-top:16px}.lab2{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}.ring{grid-template-columns:1fr}.s{border-right:0;border-bottom:1px solid var(--line)}.s::after{display:none}.rules{grid-template-columns:1fr}}
-@media(max-width:620px){.wrap{padding:0 22px}nav{padding:16px 22px}nav .links{display:none}section{padding:100px 0}.grid{grid-template-columns:1fr}.row,.shift .hd{grid-template-columns:1fr 36px 1fr}.sim{padding:24px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}#field{display:none}.pb i{width:var(--p)}}
+
+@media(max-width:1000px){
+  .sh,.j{grid-template-columns:1fr;gap:18px}.body{margin-left:0}
+  .j .t{grid-template-columns:1fr;gap:16px}
+  .hero .low,.settle{grid-template-columns:1fr}
+  .ring{grid-template-columns:1fr;border-top:0;border-left:1px solid var(--ink);margin-left:5px}
+  .st{padding:0 0 32px 28px}.st::before{top:8px;left:-5px}
+  .rules{grid-template-columns:1fr}
+  .w{grid-template-columns:1fr 24px;gap:4px 16px}.w .ly{grid-column:1/-1}.w p{grid-column:1/2}.w .go{grid-row:2}
+  .row{grid-template-columns:auto 36px 1fr}.row .c{grid-column:3}
+  nav ul{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
 <div id="bar"></div>
-<canvas id="field" aria-hidden="true"></canvas>
-<nav class="m"><a href="#top"><span class="dot"></span>GREATBEING</a><div class="links"><a href="#shift">迁移</a><a href="#insights">十个判断</a><a href="#settle">结算</a><a href="#works">作品</a><a href="#loop">方法</a><a href="#rules">戒律</a></div></nav>
-<main id="top">
+<nav id="nav"><div class="wrap"><a class="brand" href="#top"><i></i>Greatbeing</a><ul class="mono"><li><a href="#shift">迁移</a></li><li><a href="#judgments">十个判断</a></li><li><a href="#settle">结算</a></li><li><a href="#works">作品</a></li><li><a href="#method">方法</a></li></ul></div></nav>
 
+<main id="top">
 <header class="hero wrap">
-  <div>
-    <div class="kick m rv">Notes on the age of AI · 关于 AI 时代</div>
-    <h1 class="rv">答案<span class="o">免费</span>了。<br>判断，<span class="r">开始计价</span>。</h1>
-    <p class="lede rv">每一次技术革命，都会把一种东西变得廉价，再把另一种东西变得昂贵。印刷让抄写廉价，让<b>思想</b>昂贵；互联网让信息廉价，让<b>注意力</b>昂贵。AI 让产出廉价——于是昂贵的，是<b>敢为结果负责的判断</b>。</p>
-    <div class="cta m rv"><a class="btn p" href="#insights">读十个判断 ↓</a><a class="btn" href="#works">看作品</a></div>
+  <div class="meta mono rv"><span>Notes on the age of AI</span><span>关于 AI 时代 · 十个判断</span></div>
+  <h1 class="rv">答案免费了。<span class="l2">判断，<em>开始计价</em>。</span></h1>
+  <div class="low">
+    <p class="lede rv">每一次技术革命，都会把一种东西变得廉价，再把另一种东西变得昂贵。AI 让产出趋近零成本——于是真正昂贵的，是<b>知道什么值得做</b>，以及<b>敢为结果负责的判断</b>。</p>
+    <div class="era rv">
+      <div class="h mono"><span>Era</span><span>变得廉价</span><span>变得昂贵</span></div>
+      <div><span class="mono">印刷</span><span class="c">抄写</span><span class="e">思想</span></div>
+      <div><span class="mono">互联网</span><span class="c">信息</span><span class="e">注意力</span></div>
+      <div><span class="mono">AI</span><span class="c">产出</span><span class="e">判断</span></div>
+    </div>
   </div>
-  <aside class="card rv" aria-label="判断账本示意">
-    <div class="top m"><span>Judgment ledger</span><span>示意 · illustrative</span></div>
-    <div class="entry"><div class="q">一个命题，必须写下概率。</div><div class="pb" style="--p:72%"><i></i></div><div class="meta m"><span>P = 0.72</span><span class="st">OPEN · T+30D</span></div></div>
-    <div class="entry"><div class="q">一个期限，到期必须对账。</div><div class="pb" style="--p:64%"><i></i></div><div class="meta m"><span>P = 0.64</span><span class="st ok">SETTLED · HIT</span></div></div>
-    <div class="entry"><div class="q">一个误差，必须流回系统。</div><div class="pb" style="--p:81%"><i></i></div><div class="meta m"><span>P = 0.81</span><span class="st no">SETTLED · MISS</span></div></div>
-    <div class="foot m">Brier → calibration → next judgment</div>
-  </aside>
 </header>
 
-<section id="shift"><div class="wrap">
-  <div class="lab m rv"><b>01</b>The shift · 稀缺性迁移</div>
-  <h2 class="rv">廉价的东西会泛滥。<br>价值，会流向<span class="r">它的反面</span>。</h2>
-  <p class="intro rv">当一种能力的边际成本趋近于零，它就不再构成差异。差异会迁移到与它互补、却无法被它批量生产的东西上。</p>
-  <div class="shift">
-    <div class="hd m rv"><span>变得廉价</span><span></span><span>变得昂贵</span></div>
-    <div class="row rv"><span class="was">生成</span><span class="ar m">→</span><span class="now">验证<small>能可靠地说“不”</small></span></div>
-    <div class="row rv"><span class="was">流畅</span><span class="ar m">→</span><span class="now">真实<small>可追溯的来源与责任</small></span></div>
-    <div class="row rv"><span class="was">答案</span><span class="ar m">→</span><span class="now">问题<small>知道什么值得问</small></span></div>
-    <div class="row rv"><span class="was">执行</span><span class="ar m">→</span><span class="now">标准<small>定义什么算好</small></span></div>
-    <div class="row rv"><span class="was">速度</span><span class="ar m">→</span><span class="now">方向<small>错的方向也会被加速</small></span></div>
-    <div class="row rv"><span class="was">智能</span><span class="ar m">→</span><span class="now">意义<small>为什么要做这件事</small></span></div>
+<section id="shift" class="wrap">
+  <div class="sh rv"><div class="k mono">01<b>稀缺性迁移</b></div><div><h2>廉价的东西会泛滥，<br>价值流向<span class="red">它的反面</span>。</h2><p>当一种能力的边际成本趋近于零，它就不再构成差异。差异会迁移到与它互补、却无法被它批量生产的东西上。</p></div></div>
+  <div class="body shift">
+    <div class="row rv"><span class="a">生成</span><span class="ar">→</span><span class="b">验证</span><span class="c">能可靠地说“不”</span></div>
+    <div class="row rv"><span class="a">流畅</span><span class="ar">→</span><span class="b">真实</span><span class="c">可追溯的来源与责任</span></div>
+    <div class="row rv"><span class="a">答案</span><span class="ar">→</span><span class="b">问题</span><span class="c">知道什么值得问</span></div>
+    <div class="row rv"><span class="a">执行</span><span class="ar">→</span><span class="b">标准</span><span class="c">定义什么算好</span></div>
+    <div class="row rv"><span class="a">速度</span><span class="ar">→</span><span class="b">方向</span><span class="c">错的方向也会被加速</span></div>
+    <div class="row rv"><span class="a">智能</span><span class="ar">→</span><span class="b">意义</span><span class="c">为什么要做这件事</span></div>
   </div>
-</div></section>
+</section>
 
-<section id="insights"><div class="wrap">
-  <div class="lab m rv"><b>02</b>Ten judgments · 十个判断</div>
-  <h2 class="rv">关于这个时代，<br>我愿意<span class="r">押上名字</span>的十个判断。</h2>
-  <div class="ins">
-    <article class="i rv"><div class="n">01</div><div><h3>价值从生成，转向验证。</h3><p>过去难在把东西做出来，现在难在判断它对不对、好不好、值不值得要。生成是一场无限供给，验证是一道有限闸门。整个经济的利润，会向闸门聚集。</p></div><div class="ev"><span class="m">推论</span>未来最值钱的工程，是评测；最值钱的职业，是把关。</div></article>
-    <article class="i rv"><div class="n">02</div><div><h3>流畅不等于真实。<br>这是这个时代最大的认知陷阱。</h3><p>模型最危险的不是犯错，而是错得很流畅，把空白自然地补上。人类用了几百万年把“说得通顺”当作“说得对”的信号，这个信号在一夜之间失效了。</p></div><div class="ev"><span class="m">推论</span>信任会成为新的基础设施。来源、证据与责任，比内容本身更贵。</div></article>
-    <article class="i rv"><div class="n">03</div><div><h3>品味的本质，是否决权。</h3><p>当每个人都能一秒生成一百个方案，审美不再是“做出好东西”的能力，而是“拒绝九十九个平庸方案”的能力。不会拒绝的人和系统，没有品味，只有产量。</p></div><div class="ev"><span class="m">推论</span>说“不”的成本，决定了一个人作品的上限。</div></article>
-    <article class="i rv"><div class="n">04</div><div><h3>答案过剩，问题稀缺。</h3><p>模型擅长回答任何被清楚定义的问题。可真实世界里最难的，从来是把一团混沌定义成一个值得回答的问题。提问，是把世界切开的那一刀。</p></div><div class="ev"><span class="m">推论</span>好问题是新的生产资料。会问的人，雇佣全世界的智能。</div></article>
-    <article class="i rv"><div class="n">05</div><div><h3>模型是公共品，<br>语境才是私有财产。</h3><p>最强的模型，几个月后人人可用。不可复制的，是你积累的语境：你的数据、你的记忆、你踩过的坑、你对一个领域的独特切法。智能在商品化，语境在资本化。</p></div><div class="ev"><span class="m">推论</span>真正的护城河，是一本只有你写得出来的笔记。</div></article>
-    <article class="i rv"><div class="n">06</div><div><h3>人的位置是定标准，<br>不是和机器比执行。</h3><p>模型每几个月换一代，提示词里的聪明随之蒸发。能穿越代际的，是标准本身：什么算好、红线在哪、错了怎么回流。人从工匠变成立法者。</p></div><div class="ev"><span class="m">推论</span>把你的手艺写成规则，它才不会被下一代模型冲掉。</div></article>
-    <article class="i rv"><div class="n">07</div><div><h3>执行成本趋零时，<br>方向错误的代价趋向无穷。</h3><p>AI 是一台放大器，放大的不只是能力，也放大偏差。过去走错路，慢慢就会撞墙；现在走错路，会以十倍速度到达错误的终点，还附带一份漂亮的报告。</p></div><div class="ev"><span class="m">推论</span>慢下来想清楚，变成了最快的策略。</div></article>
-    <article class="i rv"><div class="n">08</div><div><h3>不能被追账的判断，只是修辞。</h3><p>没有概率、没有期限、到期不对账的观点，在内容无限的世界里一文不值。能积累信誉的，是一本记着自己说过什么、事后对了多少的账本。</p></div><div class="ev"><span class="m">推论</span>声誉将从“说得好”迁移到“记录好”。</div></article>
-    <article class="i rv"><div class="n">09</div><div><h3>智能便宜了，<br>门槛从资源变成架构。</h3><p>当免费的模型与算力已经够用，差距不再来自谁花得起钱，而来自谁能搭出长期运行、自我纠错、自我演化的闭环。一次惊艳的演示不值钱，跑上一年还在变好的系统才值钱。</p></div><div class="ev"><span class="m">推论</span>闭环胜过天才。时间，是最终的评审。</div></article>
-    <article class="i rv"><div class="n">10</div><div><h3>最古老的问题，<br>成了最紧迫的工程问题。</h3><p>什么是理解？什么是主体？什么是值得过的生活？哲学家争论了两千年的问题，正在变成产品需求文档里的条目。机器替我们回答了“怎么做”，把“为什么”还给了我们。</p></div><div class="ev"><span class="m">推论</span>AI 时代最稀缺的，最终是人自己想要什么。</div></article>
+<section id="judgments" class="wrap">
+  <div class="sh rv"><div class="k mono">02<b>十个判断</b></div><div><h2>关于这个时代，<br>我愿意<span class="red">押上名字</span>的十个判断。</h2></div></div>
+  <div class="js">
+    <article class="j rv"><div class="n">01</div><div class="t"><h3>价值从生成，<br>转向验证。</h3><div><p>过去难在把东西做出来，现在难在判断它对不对、好不好、值不值得要。生成是一场无限供给，验证是一道有限闸门。整个经济的利润，会向闸门聚集。</p><div class="co"><span>推论</span>最值钱的工程是评测，最值钱的职业是把关。</div></div></div></article>
+    <article class="j rv"><div class="n">02</div><div class="t"><h3>流畅不等于真实。<br>这是这个时代最大的认知陷阱。</h3><div><p>模型最危险的不是犯错，而是错得很流畅，把空白自然地补上。人类用了几百万年把“说得通顺”当作“说得对”的信号，这个信号在一夜之间失效了。</p><div class="co"><span>推论</span>信任会成为新的基础设施。来源与责任，比内容本身更贵。</div></div></div></article>
+    <article class="j rv"><div class="n">03</div><div class="t"><h3>品味的本质，<br>是否决权。</h3><div><p>当每个人都能一秒生成一百个方案，审美不再是“做出好东西”的能力，而是“拒绝九十九个平庸方案”的能力。不会拒绝的人和系统，没有品味，只有产量。</p><div class="co"><span>推论</span>说“不”的成本，决定了作品的上限。</div></div></div></article>
+    <article class="j rv"><div class="n">04</div><div class="t"><h3>答案过剩，<br>问题稀缺。</h3><div><p>模型擅长回答任何被清楚定义的问题。可真实世界里最难的，从来是把一团混沌定义成一个值得回答的问题。提问，是把世界切开的那一刀。</p><div class="co"><span>推论</span>好问题是新的生产资料。会问的人，雇佣全世界的智能。</div></div></div></article>
+    <article class="j rv"><div class="n">05</div><div class="t"><h3>模型是公共品，<br>语境才是私有财产。</h3><div><p>最强的模型，几个月后人人可用。不可复制的，是你积累的语境：你的数据、你的记忆、你踩过的坑、你对一个领域的独特切法。智能在商品化，语境在资本化。</p><div class="co"><span>推论</span>真正的护城河，是一本只有你写得出来的笔记。</div></div></div></article>
+    <article class="j rv"><div class="n">06</div><div class="t"><h3>人的位置是定标准，<br>不是和机器比执行。</h3><div><p>模型每几个月换一代，提示词里的聪明随之蒸发。能穿越代际的，是标准本身：什么算好、红线在哪、错了怎么回流。人从工匠变成立法者。</p><div class="co"><span>推论</span>把手艺写成规则，它才不会被下一代模型冲掉。</div></div></div></article>
+    <article class="j rv"><div class="n">07</div><div class="t"><h3>执行成本趋零时，<br>方向错误的代价趋向无穷。</h3><div><p>AI 是一台放大器，放大能力，也放大偏差。过去走错路，慢慢就会撞墙；现在走错路，会以十倍速度到达错误的终点，还附带一份漂亮的报告。</p><div class="co"><span>推论</span>慢下来想清楚，变成了最快的策略。</div></div></div></article>
+    <article class="j rv"><div class="n">08</div><div class="t"><h3>不能被追账的判断，<br>只是修辞。</h3><div><p>没有概率、没有期限、到期不对账的观点，在内容无限的世界里一文不值。能积累信誉的，是一本记着自己说过什么、事后对了多少的账本。</p><div class="co"><span>推论</span>声誉将从“说得好”迁移到“记录好”。</div></div></div></article>
+    <article class="j rv"><div class="n">09</div><div class="t"><h3>智能便宜了，<br>门槛从资源变成架构。</h3><div><p>当免费的模型与算力已经够用，差距不再来自谁花得起钱，而来自谁能搭出长期运行、自我纠错、自我演化的闭环。一次惊艳的演示不值钱，跑上一年还在变好的系统才值钱。</p><div class="co"><span>推论</span>闭环胜过天才。时间是最终的评审。</div></div></div></article>
+    <article class="j rv"><div class="n">10</div><div class="t"><h3>最古老的问题，<br>成了最紧迫的工程问题。</h3><div><p>什么是理解？什么是主体？什么是值得过的生活？争论了两千年的问题，正在变成需求文档里的条目。机器替我们回答了“怎么做”，把“为什么”还给了我们。</p><div class="co"><span>推论</span>AI 时代最稀缺的，最终是人自己想要什么。</div></div></div></article>
   </div>
-</div></section>
+</section>
 
-<section id="settle"><div class="wrap">
-  <div class="lab m rv"><b>03</b>Settle it · 亲手结算一次</div>
-  <h2 class="rv">说“大概率”很便宜。<br>写下数字，<span class="r">才有代价</span>。</h2>
-  <div class="lab2">
+<section id="settle" class="wrap">
+  <div class="sh rv"><div class="k mono">03<b>亲手结算一次</b></div><div><h2>说“大概率”很便宜。<br>写下数字，<span class="red">才有代价</span>。</h2></div></div>
+  <div class="body settle">
     <div class="sim rv">
       <div class="q">“未来 30 天内，这件事会发生。”<br>你愿意押多大概率？</div>
-      <label class="m"><span>你的概率</span><span id="pv">70%</span></label>
+      <div class="lb mono"><span>你的概率</span><b id="pv">70%</b></div>
       <input id="p" type="range" min="0" max="100" value="70" aria-label="概率">
-      <label class="m"><span>到期结果</span><span></span></label>
-      <div class="tg m"><button data-o="1" class="on">发生了</button><button data-o="0">没发生</button></div>
-      <div class="score"><span class="v" id="bs">0.090</span><span class="t">Brier 分数<br>越低越好 · 0 完美 · 0.25 等于抛硬币</span></div>
-      <div class="verdict" id="vd"></div>
+      <div class="lb mono"><span>到期结果</span></div>
+      <div class="tg"><button data-o="1" class="on">发生了</button><button data-o="0">没发生</button></div>
+      <div class="score"><span class="v" id="bs">0.090</span><span class="t">Brier 分数 · 越低越好<br>0 完美 · 0.25 等于抛硬币</span></div>
+      <div class="vd" id="vd"></div>
     </div>
     <div class="exp rv">
-      <p>Brier 分数 <code>(p − o)²</code> 是一把冷酷的尺子：它同时惩罚“说错”和“说得太满”。押 99% 而落空，几乎是满分的错误；永远说 50%，永远平庸。</p>
+      <p>Brier 分数是一把冷酷的尺子：它同时惩罚“说错”和“说得太满”。</p>
+      <p>公式只有一行：<code>(p − o)²</code>。押 99% 而落空，几乎是满分的错误；永远说 50%，永远平庸。</p>
       <p>在一个人人都能生成观点的时代，这把尺子比任何修辞都诚实。它不问你说得多漂亮，只问你事后对了多少。</p>
-      <p>“敢被结算”的意思是：不是更会说，而是愿意被记账。</p>
+      <p class="last">敢被结算，不是更会说，<br>而是愿意被记账。</p>
     </div>
   </div>
-</div></section>
+</section>
 
-<section id="works"><div class="wrap">
-  <div class="lab m rv"><b>04</b>Works · 作品即证据</div>
-  <h2 class="rv">判断要落地，<br>就得写成<span class="r">能运行的东西</span>。</h2>
-  <p class="intro rv">以下是这些判断的工程化尝试，分四层：底座让它免费地跑，心智让它会想，表达让它有品味，判断让它敢下注。</p>
-  <div class="tabs m rv"><button class="on" data-f="all">全部</button><button data-f="j">04 判断</button><button data-f="e">03 表达</button><button data-f="c">02 心智</button><button data-f="b">01 底座</button></div>
-  <div class="grid rv" id="grid">
-    <a class="w" data-l="j" href="https://github.com/Greatbeing/geointel"><span class="ly m">04 · 判断</span><h4>geointel</h4><p>全球宏观判断账本。带概率的判断，7 / 30 / 90 天子预测自动结算与校准。</p><span class="go m">Open ↗</span></a>
-    <a class="w" data-l="j" href="https://github.com/Greatbeing/stockintel"><span class="ly m">04 · 判断</span><h4>stockintel</h4><p>零付费 A 股日报。确定性信号在前，LLM 点评在后，缺数据就标缺失。</p><span class="go m">Open ↗</span></a>
-    <a class="w" data-l="j" href="https://github.com/Greatbeing/investment-thinking-os"><span class="ly m">04 · 判断</span><h4>investment-thinking-os</h4><p>150 篇投资思想 + 决策 Skill。不荐股、不预测，只做决策结构。</p><span class="go m">Open ↗</span></a>
-    <a class="w" data-l="j" href="https://github.com/Greatbeing/wengu"><span class="ly m">04 · 判断</span><h4>wengu · 问古</h4><p>带一个现代抉择去问古人，逐字标注原文，显性与隐性代价分层推演。</p><span class="go m">Open ↗</span></a>
-    <a class="w" data-l="e" href="https://github.com/Greatbeing/writing-engines"><span class="ly m">03 · 表达</span><h4>writing-engines</h4><p>把优秀写作解构成 agent skill：原子技法 × 风格指纹 × 红线审查。</p><span class="go m">Open ↗</span></a>
-    <a class="w" data-l="e" href="https://github.com/Greatbeing/Aesthetics-OS"><span class="ly m">03 · 表达</span><h4>Aesthetics-OS</h4><p>会拒绝的审美操作系统。不看成品，不许说好看。</p><span class="go m">Open ↗</span></a>
-    <a class="w" data-l="e" href="https://github.com/Greatbeing/font-aesthetics"><span class="ly m">03 · 表达</span><h4>font-aesthetics</h4><p>字体美学概念图：语义深读，文字与隐喻强互动，自指迭代。</p><span class="go m">Open ↗</span></a>
-    <a class="w" data-l="e" href="https://github.com/Greatbeing/wechat-layout"><span class="ly m">03 · 表达</span><h4>wechat-layout</h4><p>给 AI Agent 的公众号排版设计器，十种预设风格。</p><span class="go m">Open ↗</span></a>
-    <a class="w" data-l="c" href="https://github.com/Greatbeing/cognitive-engine"><span class="ly m">02 · 心智</span><h4>cognitive-engine</h4><p>可复用认知能力的工程、组合、评测与演化架构。</p><span class="go m">Open ↗</span></a>
-    <a class="w" data-l="c" href="https://github.com/Greatbeing/minimal-agency"><span class="ly m">02 · 心智</span><h4>minimal-agency</h4><p>最小智能闭环：主体性涌现的形式化与计算实验。</p><span class="go m">Open ↗</span></a>
-    <a class="w" data-l="c" href="https://github.com/Greatbeing/Yogacara"><span class="ly m">02 · 心智</span><h4>Yogacara</h4><p>以唯识学为骨架，让智能体记忆、反思与进化。</p><span class="go m">Open ↗</span></a>
-    <a class="w" data-l="c" href="https://github.com/Greatbeing/AI-Knowledge-Bank"><span class="ly m">02 · 心智</span><h4>AI-Knowledge-Bank</h4><p>AI 时代的知识协作、验证与涌现网络。</p><span class="go m">Open ↗</span></a>
-    <a class="w" data-l="c" href="https://github.com/Greatbeing/AI-Economics"><span class="ly m">02 · 心智</span><h4>AI-Economics</h4><p>以 Token 为计量单位的 AI 经济学理论框架。</p><span class="go m">Open ↗</span></a>
-    <a class="w" data-l="b" href="https://github.com/Greatbeing/modellens"><span class="ly m">01 · 底座</span><h4>modellens</h4><p>看清哪个模型真的能用：跨网关探测、排序与推荐。</p><span class="go m">Open ↗</span></a>
-    <a class="w" data-l="b" href="https://github.com/Greatbeing/free-ai-api-starter-kit"><span class="ly m">01 · 底座</span><h4>free-ai-api-starter-kit</h4><p>80+ 实测免费端点，一条命令起一个 OpenAI 兼容代理。</p><span class="go m">Open ↗</span></a>
-    <a class="w" data-l="b" href="https://github.com/Greatbeing/god-workspace"><span class="ly m">01 · 底座</span><h4>god-workspace</h4><p>跑在免费云机上的自治 Agent 工作区，CI 验证。</p><span class="go m">Open ↗</span></a>
-    <a class="w" data-l="b" href="https://github.com/Greatbeing/plugins"><span class="ly m">01 · 底座</span><h4>plugins</h4><p>面向编程订阅的 OpenCode provider 插件。</p><span class="go m">Open ↗</span></a>
-    <a class="w" data-l="b" href="https://github.com/Greatbeing/awesome-dsh-plugin"><span class="ly m">01 · 底座</span><h4>awesome-dsh-plugin</h4><p>DeepSeek Harness 插件精选列表。</p><span class="go m">Open ↗</span></a>
+<section id="works" class="wrap">
+  <div class="sh rv"><div class="k mono">04<b>作品即证据</b></div><div><h2>判断要落地，<br>就得写成<span class="red">能运行的东西</span>。</h2><p>四层结构：底座让它免费地跑，心智让它会想，表达让它有品味，判断让它敢下注。</p></div></div>
+  <div class="body">
+    <div class="tabs rv"><button class="on" data-f="all">全部 · 18</button><button data-f="j">判断</button><button data-f="e">表达</button><button data-f="c">心智</button><button data-f="b">底座</button></div>
+    <div class="list rv">
+      <a class="w" data-l="j" href="https://github.com/Greatbeing/geointel"><span class="ly mono">判断</span><h4>geointel</h4><p>全球宏观判断账本。带概率的判断，7 / 30 / 90 天子预测自动结算与校准。</p><span class="go">↗</span></a>
+      <a class="w" data-l="j" href="https://github.com/Greatbeing/stockintel"><span class="ly mono">判断</span><h4>stockintel</h4><p>零付费 A 股日报。确定性信号在前，LLM 点评在后，缺数据就标缺失。</p><span class="go">↗</span></a>
+      <a class="w" data-l="j" href="https://github.com/Greatbeing/investment-thinking-os"><span class="ly mono">判断</span><h4>investment-thinking-os</h4><p>150 篇投资思想与决策 Skill。不荐股、不预测，只做决策结构。</p><span class="go">↗</span></a>
+      <a class="w" data-l="j" href="https://github.com/Greatbeing/wengu"><span class="ly mono">判断</span><h4>wengu · 问古</h4><p>带一个现代抉择去问古人，逐字标注原文，显性与隐性代价分层推演。</p><span class="go">↗</span></a>
+      <a class="w" data-l="e" href="https://github.com/Greatbeing/writing-engines"><span class="ly mono">表达</span><h4>writing-engines</h4><p>把优秀写作解构成 agent skill：原子技法 × 风格指纹 × 红线审查。</p><span class="go">↗</span></a>
+      <a class="w" data-l="e" href="https://github.com/Greatbeing/Aesthetics-OS"><span class="ly mono">表达</span><h4>Aesthetics-OS</h4><p>会拒绝的审美操作系统。不看成品，不许说好看。</p><span class="go">↗</span></a>
+      <a class="w" data-l="e" href="https://github.com/Greatbeing/font-aesthetics"><span class="ly mono">表达</span><h4>font-aesthetics</h4><p>字体美学概念图：语义深读，文字与隐喻强互动，自指迭代。</p><span class="go">↗</span></a>
+      <a class="w" data-l="e" href="https://github.com/Greatbeing/wechat-layout"><span class="ly mono">表达</span><h4>wechat-layout</h4><p>给 AI Agent 的公众号排版设计器，十种预设风格。</p><span class="go">↗</span></a>
+      <a class="w" data-l="c" href="https://github.com/Greatbeing/cognitive-engine"><span class="ly mono">心智</span><h4>cognitive-engine</h4><p>可复用认知能力的工程、组合、评测与演化架构。</p><span class="go">↗</span></a>
+      <a class="w" data-l="c" href="https://github.com/Greatbeing/minimal-agency"><span class="ly mono">心智</span><h4>minimal-agency</h4><p>最小智能闭环：主体性涌现的形式化与计算实验。</p><span class="go">↗</span></a>
+      <a class="w" data-l="c" href="https://github.com/Greatbeing/Yogacara"><span class="ly mono">心智</span><h4>Yogacara</h4><p>以唯识学为骨架，让智能体记忆、反思与进化。</p><span class="go">↗</span></a>
+      <a class="w" data-l="c" href="https://github.com/Greatbeing/AI-Knowledge-Bank"><span class="ly mono">心智</span><h4>AI-Knowledge-Bank</h4><p>AI 时代的知识协作、验证与涌现网络。</p><span class="go">↗</span></a>
+      <a class="w" data-l="c" href="https://github.com/Greatbeing/AI-Economics"><span class="ly mono">心智</span><h4>AI-Economics</h4><p>以 Token 为计量单位的 AI 经济学理论框架。</p><span class="go">↗</span></a>
+      <a class="w" data-l="b" href="https://github.com/Greatbeing/modellens"><span class="ly mono">底座</span><h4>modellens</h4><p>看清哪个模型真的能用：跨网关探测、排序与推荐。</p><span class="go">↗</span></a>
+      <a class="w" data-l="b" href="https://github.com/Greatbeing/free-ai-api-starter-kit"><span class="ly mono">底座</span><h4>free-ai-api-starter-kit</h4><p>80+ 实测免费端点，一条命令起一个 OpenAI 兼容代理。</p><span class="go">↗</span></a>
+      <a class="w" data-l="b" href="https://github.com/Greatbeing/god-workspace"><span class="ly mono">底座</span><h4>god-workspace</h4><p>跑在免费云机上的自治 Agent 工作区，CI 验证。</p><span class="go">↗</span></a>
+      <a class="w" data-l="b" href="https://github.com/Greatbeing/plugins"><span class="ly mono">底座</span><h4>plugins</h4><p>面向编程订阅的 OpenCode provider 插件。</p><span class="go">↗</span></a>
+      <a class="w" data-l="b" href="https://github.com/Greatbeing/awesome-dsh-plugin"><span class="ly mono">底座</span><h4>awesome-dsh-plugin</h4><p>DeepSeek Harness 插件精选列表。</p><span class="go">↗</span></a>
+    </div>
   </div>
-</div></section>
+</section>
 
-<section id="loop"><div class="wrap">
-  <div class="lab m rv"><b>05</b>The loop · 方法</div>
-  <h2 class="rv">不闭环的智能，<br>只是一次性的<span class="r">灵感</span>。</h2>
-  <div class="ring rv">
-    <div class="s"><div class="m">01 / Decompose</div><h4>解构</h4><p>把大师的手艺拆成原子技法与判据。</p></div>
-    <div class="s"><div class="m">02 / Encode</div><h4>编码</h4><p>写成规则与代码，而不是一段祈祷。</p></div>
-    <div class="s"><div class="m">03 / Commit</div><h4>下注</h4><p>给出带概率、带期限的结论。</p></div>
-    <div class="s"><div class="m">04 / Settle</div><h4>结算</h4><p>到期对账。看结果，不看自我感觉。</p></div>
-    <div class="s"><div class="m">05 / Evolve</div><h4>进化</h4><p>误差回流成规则，系统自己变好。</p></div>
+<section id="method" class="wrap">
+  <div class="sh rv"><div class="k mono">05<b>方法</b></div><div><h2>不闭环的智能，<br>只是一次性的<span class="red">灵感</span>。</h2></div></div>
+  <div class="body">
+    <div class="ring rv">
+      <div class="st"><div class="mono">01 Decompose</div><h4>解构</h4><p>把大师的手艺拆成原子技法与判据。</p></div>
+      <div class="st"><div class="mono">02 Encode</div><h4>编码</h4><p>写成规则与代码，而不是一段祈祷。</p></div>
+      <div class="st"><div class="mono">03 Commit</div><h4>下注</h4><p>给出带概率、带期限的结论。</p></div>
+      <div class="st"><div class="mono">04 Settle</div><h4>结算</h4><p>到期对账。看结果，不看自我感觉。</p></div>
+      <div class="st"><div class="mono">05 Evolve</div><h4>进化</h4><p>误差回流成规则，系统自己变好。</p></div>
+    </div>
+    <p class="back mono rv"><b>↺ 05 → 01</b> · 每转一圈，判断就更便宜地变得更准一点。</p>
   </div>
-  <p class="back m rv">↺ 05 → 01 · 每转一圈，判断就更便宜地变得更准一点。</p>
-</div></section>
 
-<section id="rules"><div class="wrap">
-  <div class="lab m rv"><b>06</b>Rules · 给自己的戒律</div>
-  <h2 class="rv">工具越强，越需要<span class="r">自我约束</span>。</h2>
-  <ol class="rules">
-    <li class="rv">先复用，再创造。<small>已有的知识、代码与模型能力，是最便宜的杠杆。</small></li>
-    <li class="rv">没看到成品，不许说好。<small>评价落在产物上，不落在意图上。</small></li>
-    <li class="rv">缺失要标出，不要编。<small>可信度比完整度更重要。</small></li>
-    <li class="rv">每个判断都要能被证伪。<small>写下条件，写下期限，写下自己可能错在哪。</small></li>
-    <li class="rv">先想清楚方向，再按下加速键。<small>放大器不分对错。</small></li>
-    <li class="rv">让系统长期运行，而不是让演示好看。<small>时间是最终的评审。</small></li>
+  <div class="sh rv" style="margin-top:clamp(96px,11vw,150px)"><div class="k mono">06<b>戒律</b></div><div><h2>工具越强，<br>越需要<span class="red">自我约束</span>。</h2></div></div>
+  <ol class="body rules">
+    <li class="rv"><div><strong>先复用，再创造。</strong><small>已有的知识、代码与模型能力，是最便宜的杠杆。</small></div></li>
+    <li class="rv"><div><strong>没看到成品，不许说好。</strong><small>评价落在产物上，不落在意图上。</small></div></li>
+    <li class="rv"><div><strong>缺失要标出，不要编。</strong><small>可信度比完整度更重要。</small></div></li>
+    <li class="rv"><div><strong>每个判断都要能被证伪。</strong><small>写下条件、期限，和自己可能错在哪。</small></div></li>
+    <li class="rv"><div><strong>先想清楚方向，再加速。</strong><small>放大器不分对错。</small></div></li>
+    <li class="rv"><div><strong>让系统长期运行，而非演示好看。</strong><small>时间是最终的评审。</small></div></li>
   </ol>
-</div></section>
+</section>
 
-<section class="coda"><div class="wrap">
-  <blockquote class="rv">当所有人都能生成答案，<br>值得被记住的，<br>是那些<span class="r">敢被结算</span>的判断。</blockquote>
-  <div class="end m rv"><span>Works are the résumé · 作品即简历</span><a href="https://github.com/Greatbeing">GitHub / Greatbeing ↗</a></div>
-</div></section>
-
+<footer class="coda"><div class="wrap">
+  <div class="mono rv">Coda</div>
+  <blockquote class="rv">当所有人都能生成答案，<br>值得被记住的，<br>是那些<em>敢被结算</em>的判断。</blockquote>
+  <div class="foot mono"><span>Works are the résumé · 作品即简历</span><a href="https://github.com/Greatbeing">GitHub / Greatbeing ↗</a></div>
+</div></footer>
 </main>
+
 <script>
 (()=>{
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.12});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.1,rootMargin:'0px 0px -6% 0px'});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
-const bar=document.getElementById('bar'),navs=[...document.querySelectorAll('nav .links a')];
-addEventListener('scroll',()=>{const h=document.documentElement;bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';let cur='';document.querySelectorAll('section[id]').forEach(s=>{if(s.getBoundingClientRect().top<innerHeight*.4)cur=s.id});navs.forEach(a=>a.classList.toggle('act',a.getAttribute('href')==='#'+cur))},{passive:true});
+const bar=document.getElementById('bar'),nav=document.getElementById('nav'),links=[...document.querySelectorAll('nav ul a')],secs=[...document.querySelectorAll('section[id]')];
+const onS=()=>{const h=document.documentElement,y=h.scrollTop;bar.style.width=(y/(h.scrollHeight-h.clientHeight)*100)+'%';nav.classList.toggle('s',y>10);let cur='';secs.forEach(s=>{if(s.getBoundingClientRect().top<innerHeight*.35)cur=s.id});links.forEach(a=>a.classList.toggle('act',a.getAttribute('href')==='#'+cur))};
+addEventListener('scroll',onS,{passive:true});onS();
 const p=document.getElementById('p'),pv=document.getElementById('pv'),bs=document.getElementById('bs'),vd=document.getElementById('vd');let o=1;
-function calc(){const q=p.value/100,s=(q-o)**2;pv.textContent=p.value+'%';bs.textContent=s.toFixed(3);bs.style.color=s<.1?'#7fae7a':s<.25?'var(--gold)':'var(--red)';vd.textContent=s<.04?'押得准，也押得狠。这是校准良好的判断。':s<.1?'方向对了，账上记一笔好成绩。':s<.25?'比抛硬币好，但不多。':s<.5?'比抛硬币还差。下次，要么更谨慎，要么更懂。':'说得太满，又落空。这是最贵的一种错。'}
-p.addEventListener('input',calc);document.querySelectorAll('.tg button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tg button').forEach(x=>x.classList.remove('on'));b.classList.add('on');o=+b.dataset.o;calc()});calc();
+const fill=()=>{p.style.background='linear-gradient(90deg,#b8321d '+p.value+'%,#4a443a '+p.value+'%)'};
+function calc(){const q=p.value/100,s=(q-o)**2;pv.textContent=p.value+'%';bs.textContent=s.toFixed(3);bs.style.color=s<.1?'#9cc492':s<.25?'#d9bf7f':'#e0583f';fill();
+vd.textContent=s<.04?'押得准，也押得狠。这是校准良好的判断。':s<.1?'方向对了，账上记一笔好成绩。':s<.25?'比抛硬币好，但不多。':s<.5?'比抛硬币还差。下次，要么更谨慎，要么更懂。':'说得太满，又落空。这是最贵的一种错。'}
+p.addEventListener('input',calc);
+document.querySelectorAll('.tg button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tg button').forEach(x=>x.classList.remove('on'));b.classList.add('on');o=+b.dataset.o;calc()});calc();
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');const f=b.dataset.f;document.querySelectorAll('.w').forEach(w=>w.classList.toggle('hide',f!=='all'&&w.dataset.l!==f))});
-if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-const c=document.getElementById('field'),x=c.getContext('2d');let w,h,P=[],M={x:-1e4,y:-1e4};const d=Math.min(devicePixelRatio||1,2);
-function r(){w=c.width=innerWidth*d;h=c.height=innerHeight*d;c.style.width=innerWidth+'px';c.style.height=innerHeight+'px';const n=Math.min(90,Math.floor(innerWidth*innerHeight/15000));P=Array.from({length:n},()=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.22*d,vy:(Math.random()-.5)*.22*d}))}
-addEventListener('resize',r);addEventListener('mousemove',e=>{M.x=e.clientX*d;M.y=e.clientY*d});r();
-const L=130*d;let run=true;document.addEventListener('visibilitychange',()=>{run=!document.hidden;if(run)f()});
-function f(){if(!run)return;x.clearRect(0,0,w,h);for(const a of P){a.x+=a.vx;a.y+=a.vy;if(a.x<0||a.x>w)a.vx*=-1;if(a.y<0||a.y>h)a.vy*=-1}
-for(let i=0;i<P.length;i++){const a=P[i];for(let j=i+1;j<P.length;j++){const b=P[j],q=Math.hypot(a.x-b.x,a.y-b.y);if(q<L){x.strokeStyle='rgba(239,233,221,'+(1-q/L)*.11+')';x.lineWidth=d*.6;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke()}}
-const mq=Math.hypot(a.x-M.x,a.y-M.y),near=mq<L*1.5;if(near){x.strokeStyle='rgba(210,74,51,'+(1-mq/(L*1.5))*.55+')';x.beginPath();x.moveTo(a.x,a.y);x.lineTo(M.x,M.y);x.stroke()}
-x.fillStyle=near?'#d24a33':'rgba(239,233,221,.45)';x.beginPath();x.arc(a.x,a.y,1.2*d,0,7);x.fill()}requestAnimationFrame(f)}f();
 })();
 </script>
 <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "98a4fdc8407e48baa2e85da316bee2a9"}'></script>
