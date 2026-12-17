@@ -25,7 +25,7 @@
 | [ModelLens](https://github.com/Greatbeing/modellens) | 只成功一次，不等于值得排第一 | 真实请求探测；成功率按 Wilson 95% 置信下限计分；支持监测、推荐与路由 |
 | [stockintel](https://github.com/Greatbeing/stockintel) | 哪些数字可以独立复算 | 确定性代码计算市场信号，LLM 只负责文字点评；缺失数据明确标注 |
 | [geointel](https://github.com/Greatbeing/geointel) | 过去的判断到期后还站得住吗 | 宏观判断带概率、证伪条件与期限；7/30/90 天预测自动结算和校准 |
-| [Compute Recycling](https://github.com/Greatbeing/compute-recycling) | 旧代码能否成为下一次智能的起点 | 将代码、接口、不变量、测试与验证配方封装为可继承资产；项目处于 MVP 阶段 |
+| [Compute Recycling](https://github.com/Greatbeing/compute-recycling) | 旧代码能否成为下一次智能的起点 | 将代码、接口、不变量、测试与验证配方封装为可继承资产；已在三个公开仓库跑通，完整回收率尚未宣称 |
 
 ## 十个判断
 
