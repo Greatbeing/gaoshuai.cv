@@ -5,11 +5,8 @@
 ### 答案免费了，判断开始计价。
 
 <a href="https://gaoshuai.cv"><img alt="打开个人主页 gaoshuai.cv" src="https://img.shields.io/badge/打开个人主页-gaoshuai.cv-20231e?style=for-the-badge"></a>
-<a href="https://gaoshuai.cv/en/"><img alt="English version" src="https://img.shields.io/badge/English-gaoshuai.cv%2Fen-6c6d64?style=for-the-badge"></a>
 
 **[https://gaoshuai.cv](https://gaoshuai.cv)**
-
-英文版：**[https://gaoshuai.cv/en/](https://gaoshuai.cv/en/)**
 
 模型实测 × 概率判断 × 可验证系统
 
