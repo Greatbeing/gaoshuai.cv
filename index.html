@@ -1,69 +1,736 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" class="nojs">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gao Shuai — 让判断成为证据</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gao Shuai · 让判断成为证据</title>
 <meta name="description" content="Gao Shuai 构建可验证的智能系统：模型实测、数据可复算、判断能对账，代码可继承。">
-<meta property="og:title" content="Gao Shuai — 让判断成为证据"><meta property="og:description" content="模型实测 × 概率判断 × 可验证系统。作品即简历。">
-<meta name="theme-color" content="#f5f2e9">
-<link rel="preconnect" href="https://fonts.googleapis.cn"><link rel="preconnect" href="https://fonts.gstatic.cn" crossorigin>
-<link href="https://fonts.googleapis.cn/css2?family=Noto+Serif+SC:wght@400;500;600;700;900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="canonical" href="https://gaoshuai.cv/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="gaoshuai.cv">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:url" content="https://gaoshuai.cv/">
+<meta property="og:title" content="Gao Shuai · 让判断成为证据">
+<meta property="og:description" content="答案免费了，判断开始计价。模型实测 × 概率判断 × 可验证系统。作品即简历。">
+<meta property="og:image" content="https://gaoshuai.cv/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Gao Shuai · 让判断成为证据">
+<meta name="twitter:description" content="答案免费了，判断开始计价。">
+<meta name="twitter:image" content="https://gaoshuai.cv/og.jpg">
+<meta name="theme-color" content="#f5f2e9" id="meta-theme">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='2' fill='%23a8392a'/%3E%3Cpath d='M6 24 13 8l4 9 4-6 5 13' fill='none' stroke='%23f5f2e9' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='23' cy='8' r='1.6' fill='%23f5f2e9'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.cn">
+<link rel="preconnect" href="https://fonts.gstatic.cn" crossorigin>
+<link href="https://fonts.googleapis.cn/css2?family=Noto+Serif+SC:wght@300;400;500;700;900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>
+/* 主题在首帧之前定下来，避免闪白；HTML 默认是 nojs（无脚本时内容可读），脚本一运行就换成 js */
+(()=>{var r=document.documentElement;r.className='js';try{var s=localStorage.getItem('gs-theme'),d=window.matchMedia('(prefers-color-scheme: dark)').matches;r.dataset.theme=s==='dark'||s==='light'?s:(d?'dark':'light')}catch(e){r.dataset.theme='light'}})();
+</script>
 <style>
-:root{--paper:#f5f2e9;--sheet:#efebdf;--ink:#20231e;--body:#4e5148;--muted:#797a70;--line:#d7d2c5;--red:#a63c2a;--redwash:#ead9d1;--serif:"Noto Serif SC","Songti SC",serif;--sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;--mono:"DM Mono",ui-monospace,monospace;--max:1240px;--pad:clamp(22px,5vw,72px);--ease:cubic-bezier(.2,.7,.1,1)}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:82px}body{margin:0;background:var(--paper);color:var(--body);font:16px/1.8 var(--sans);-webkit-font-smoothing:antialiased}::selection{background:var(--ink);color:var(--paper)}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}.wrap{width:min(100%,var(--max));margin:auto;padding-inline:var(--pad)}.mono{font:11px var(--mono);letter-spacing:.13em;text-transform:uppercase}.reveal{opacity:0;transform:translateY(14px);transition:opacity .8s var(--ease),transform .8s var(--ease)}.reveal.in{opacity:1;transform:none}:focus-visible{outline:2px solid var(--red);outline-offset:4px}
-#progress{position:fixed;z-index:90;left:0;top:0;width:100%;height:2px;background:var(--red);transform:scaleX(0);transform-origin:left}
-nav{position:sticky;top:0;z-index:80;background:rgba(245,242,233,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}nav .inner{height:68px;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:11px;color:var(--ink)}.brand svg{width:30px;height:30px}.brand strong{font:600 15px var(--serif);letter-spacing:.04em}.brand small{font:10px var(--mono);letter-spacing:.12em;color:var(--muted);margin-left:5px}.navlinks{display:flex;gap:clamp(18px,3vw,38px)}.navlinks a{font-size:13px;transition:color .2s}.navlinks a:hover{color:var(--red)}.navlinks .gh{border-bottom:1px solid var(--ink);color:var(--ink)}
-.hero{min-height:min(780px,calc(100svh - 68px));display:grid;grid-template-columns:1.02fr .98fr;gap:clamp(30px,5vw,78px);align-items:center;padding-block:clamp(70px,10vh,120px)}.eyebrow{display:flex;align-items:center;gap:12px;color:var(--red);margin:0 0 26px}.eyebrow:before{content:"";width:27px;height:1px;background:currentColor}.hero h1{margin:0;color:var(--ink);font:900 clamp(47px,5.3vw,72px)/1.2 var(--serif);letter-spacing:-.03em}.hero h1 span{display:block;color:#73746b;font-weight:400;white-space:nowrap}.hero h1 em{font-style:normal;font-weight:900;color:var(--ink);position:relative}.hero h1 em:after{content:"";position:absolute;left:0;right:0;bottom:.02em;height:.07em;background:var(--red);opacity:.75}.intro{max-width:35em;margin:28px 0 0;font-size:17px;line-height:1.9}.intro strong{color:var(--ink);font-weight:600}.actions{display:flex;gap:24px;align-items:center;margin-top:30px}.button{display:inline-flex;gap:17px;align-items:center;background:var(--ink);color:var(--paper);padding:13px 19px;font-size:14px;transition:background .25s,transform .25s}.button:hover{background:var(--red);transform:translateY(-2px)}.plainlink{font-size:14px;color:var(--ink);border-bottom:1px solid var(--ink);padding:6px 0}.plainlink:hover{color:var(--red);border-color:var(--red)}.signature{margin-top:35px;color:var(--muted);font:10px/1.9 var(--mono);letter-spacing:.07em}.signature b{display:block;color:var(--ink);font:500 12px var(--sans);letter-spacing:.1em}
-.map{height:clamp(320px,39vw,485px);position:relative}.map svg{width:100%;height:100%;overflow:visible}.map .sun{fill:var(--red)}.map .ring{fill:none;stroke:var(--red);stroke-opacity:.25}.map .ridge{fill:none;stroke:#89897f;stroke-width:1;opacity:.56}.map .ridge.major{stroke:var(--ink);stroke-width:1.4;opacity:.82}.map .gridline{stroke:var(--line);stroke-width:1;stroke-dasharray:2 7}.map .node{fill:var(--paper);stroke:var(--red);stroke-width:1.5}.map .micro{font:10px var(--mono);letter-spacing:.12em;fill:var(--muted)}.map .trace{stroke-dasharray:900;stroke-dashoffset:900;animation:draw 2.2s var(--ease) forwards}.map .trace:nth-child(2){animation-delay:.15s}.map .trace:nth-child(3){animation-delay:.3s}.mapcap{position:absolute;right:0;bottom:0;color:var(--muted)}@keyframes draw{to{stroke-dashoffset:0}}
-.thesis{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--ink)}.thesis article{padding:21px 24px 24px 0}.thesis article+article{border-left:1px solid var(--line);padding-left:24px}.thesis .era{display:block;color:var(--muted);margin-bottom:9px}.thesis p{margin:0;color:#929086;font:500 clamp(18px,2vw,24px)/1.5 var(--serif)}.thesis b{color:var(--ink);font-weight:700}.thesis article:last-child b{color:var(--red)}
-.section{padding-top:clamp(110px,14vw,175px)}.sectionhead{display:grid;grid-template-columns:180px 1fr;gap:28px;padding-top:14px;border-top:1px solid var(--ink);margin-bottom:42px}.secno{color:var(--red);padding-top:10px}.sectionhead h2{margin:0;color:var(--ink);font:700 clamp(30px,4vw,48px)/1.32 var(--serif);letter-spacing:-.02em}.sectionhead p{max-width:40em;margin:13px 0 0;color:var(--muted);font-size:14.5px}.sectionhead .subrow{display:flex;justify-content:space-between;align-items:end;gap:20px}.allrepos{white-space:nowrap;font-size:13px;border-bottom:1px solid var(--ink);color:var(--ink)}.allrepos:hover{color:var(--red);border-color:var(--red)}
-.projects{display:grid;grid-template-columns:repeat(2,1fr);border-left:1px solid var(--line);border-top:1px solid var(--line)}.project{min-height:290px;padding:26px 30px 27px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;flex-direction:column;transition:background .35s}.project:hover{background:var(--sheet)}.projecthead{display:flex;justify-content:space-between;gap:15px;color:var(--red)}.projecthead .domain{font-size:10px;color:var(--muted);text-align:right}.project h3{margin:23px 0 7px;color:var(--ink);font:700 clamp(27px,3vw,35px)/1.2 var(--serif)}.project .question{margin:0;color:var(--ink);font:600 16px/1.6 var(--serif)}.project .detail{margin:11px 0 22px;max-width:39em;font-size:14px;line-height:1.85}.projectfoot{margin-top:auto;padding-top:12px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:16px;color:var(--muted);font:9.5px var(--mono);letter-spacing:.06em}.projectfoot a{font:13px var(--sans);color:var(--ink);border-bottom:1px solid var(--ink);white-space:nowrap}.projectfoot a:hover{color:var(--red);border-color:var(--red)}.project.prototype{background:rgba(238,233,220,.42)}.project.prototype .projecthead{color:#8c6d5d}.footnote{margin:13px 0 0;color:var(--muted);font-size:11px}
-.judgment-layout{display:grid;grid-template-columns:215px minmax(0,1fr);gap:48px}.toc{position:sticky;top:95px;align-self:start;display:grid;gap:1px}.toc a{display:grid;grid-template-columns:29px 1fr;gap:7px;padding:7px 4px;color:#929187;font-size:11.5px;line-height:1.45;transition:color .2s}.toc a span:first-child{font:10px var(--mono);padding-top:2px}.toc a:hover,.toc a.active{color:var(--ink)}.toc a.active span:first-child{color:var(--red)}.jlist{border-top:1px solid var(--ink)}.judgment{border-bottom:1px solid var(--line);scroll-margin-top:84px}.jbutton{width:100%;display:grid;grid-template-columns:38px minmax(0,1fr) 24px;gap:14px;align-items:baseline;text-align:left;padding:19px 4px}.jnum{color:var(--red);font:10px var(--mono);letter-spacing:.1em}.jtitle{color:var(--ink);font:600 clamp(17px,1.8vw,21px)/1.5 var(--serif);text-wrap:balance;transition:color .2s}.jbutton:hover .jtitle{color:var(--red)}.jicon{color:var(--muted);font:15px var(--mono);text-align:right;transition:transform .3s}.judgment.open .jicon{transform:rotate(45deg);color:var(--red)}.jpanel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .42s var(--ease)}.judgment.open .jpanel{grid-template-rows:1fr}.jclip{overflow:hidden}.jbody{max-width:51em;padding:0 45px 24px 56px;font-size:14.5px;line-height:1.9}.jbody p{margin:0}.jrefs{display:flex;gap:9px 20px;align-items:center;flex-wrap:wrap;margin-top:14px;color:var(--muted);font:10px var(--mono)}.jrefs a{color:var(--ink);border-bottom:1px solid var(--line);font-size:11.5px}.jrefs a:hover{color:var(--red);border-color:var(--red)}
-.method{position:relative;overflow:hidden;margin-top:clamp(120px,16vw,195px);background:var(--ink);color:var(--paper)}.method:after{content:"∞";position:absolute;right:4vw;bottom:-.54em;color:rgba(255,255,255,.035);font:400 clamp(220px,34vw,450px)/1 var(--serif);pointer-events:none}.methodinner{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:clamp(42px,8vw,115px);padding-block:78px}.methodlabel{color:#d48c77}.method h2{margin:17px 0;color:var(--paper);font:700 clamp(30px,4vw,47px)/1.32 var(--serif)}.methodchain{color:#c5bfb1;font:11px/2 var(--mono);letter-spacing:.07em}.methodchain b{color:#fff;font-weight:500}.methodtext{align-self:center;max-width:40em;color:#c7c2b7;font-size:15px;line-height:1.95}.methodtext .cap{display:block;margin-bottom:14px;color:#d48c77;font:10px var(--mono);letter-spacing:.14em}.methodtext strong{color:#fff;font-weight:600}
-.close{display:grid;grid-template-columns:1fr auto;gap:34px;align-items:end;padding:clamp(110px,16vw,180px) 0 58px}.close blockquote{grid-column:1/-1;max-width:17em;margin:0;color:var(--ink);font:600 clamp(35px,5.4vw,69px)/1.34 var(--serif);letter-spacing:-.025em}.close blockquote em{font-style:normal;color:var(--red)}.domain{font:500 clamp(24px,3.4vw,41px) var(--mono);letter-spacing:-.045em;color:var(--ink)}.domain a{border-bottom:1px solid var(--ink)}.domain a:hover{color:var(--red);border-color:var(--red)}.close-links{display:flex;gap:20px;justify-self:end;color:var(--muted);font-size:12px}.close-links a:hover{color:var(--red)}footer{display:flex;justify-content:space-between;gap:15px;border-top:1px solid var(--line);padding:19px 0 34px;color:var(--muted);font:9px var(--mono);letter-spacing:.08em}
-@media(max-width:900px){.hero{grid-template-columns:1fr;gap:30px;padding-block:76px}.hero-copy{max-width:730px}.map{height:350px;width:min(100%,630px);justify-self:end}.projects{grid-template-columns:1fr 1fr}.judgment-layout{grid-template-columns:1fr}.toc{display:none}.sectionhead{grid-template-columns:130px 1fr}.methodinner{gap:42px}}
-@media(max-width:620px){.wrap{padding-inline:21px}nav .inner{height:58px}.brand svg{width:27px;height:27px}.brand strong{font-size:14px}.navlinks{gap:15px}.navlinks a{font-size:11.5px}.navlinks a:nth-child(2){display:none}.hero{min-height:auto;padding:68px 0 59px;gap:22px}.hero h1{font-size:clamp(42px,12vw,65px)}.intro{font-size:15.5px;margin-top:22px}.actions{margin-top:23px}.signature{margin-top:27px}.map{height:255px}.thesis{grid-template-columns:1fr}.thesis article,.thesis article+article{padding:15px 0;border-left:0;border-bottom:1px solid var(--line)}.thesis article:last-child{border-bottom:0}.thesis p{font-size:19px}.section{padding-top:105px}.sectionhead{display:block;margin-bottom:30px}.secno{margin-bottom:9px}.sectionhead h2{font-size:31px}.subrow{display:block!important}.allrepos{display:inline-block;margin-top:13px}.projects{grid-template-columns:1fr}.project{min-height:250px;padding:22px 20px 24px}.project h3{margin-top:18px}.judgment-layout{display:block}.jbutton{grid-template-columns:31px minmax(0,1fr) 19px;gap:9px;padding:16px 2px}.jtitle{font-size:16px}.jbody{padding:0 7px 23px 40px}.method{margin-top:105px}.methodinner{grid-template-columns:1fr;padding-block:58px;gap:25px}.method:after{font-size:230px}.close{grid-template-columns:1fr;padding:112px 0 45px;gap:27px}.close blockquote{font-size:36px}.close-links{justify-self:start;flex-wrap:wrap}.domain{font-size:29px}footer{font-size:8px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
-@media print{nav,.hero-actions,.map,.toc,.jicon{display:none!important}body{background:#fff}.jpanel{grid-template-rows:1fr!important}.method{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+/* ───────── 令牌：纸、墨、朱砂 ───────── */
+:root{
+  --paper:#f5f2e9;--sheet:#eeeadf;--sheet2:#e7e2d5;
+  --ink:#1f211d;--ink2:#3f413a;--muted:#6c6d64;--line:#d8d3c6;--hair:#e5e0d3;
+  --red:#a8392a;--wash:#ead9d1;
+  --band:#1f211d;--band-ink:#ece8dd;--band-ink2:#c9c5b9;--band-muted:#939188;--band-line:#3a3c34;--band-ring:#5c5e54;--band-red:#d65a41;
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong","SimSun",serif;
+  --mono:"DM Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,"Noto Serif SC","Songti SC",SimSun,monospace;
+  --max:1280px;--pad:clamp(22px,5vw,80px);--nav:64px;--rail:196px;--gap:clamp(28px,4vw,60px);
+  --ease:cubic-bezier(.2,.7,.1,1);
+  --fa:1;--fb:1;
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .1 0 0 0 0 .09 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+[data-theme=dark]{
+  --paper:#141512;--sheet:#1b1c18;--sheet2:#22231e;
+  --ink:#ece8dd;--ink2:#c9c5b9;--muted:#939188;--line:#2c2d27;--hair:#23241f;
+  --red:#d65a41;--wash:#2a1a16;
+  --band:#1b1c18;--band-ink:#ece8dd;--band-ink2:#c9c5b9;--band-muted:#939188;--band-line:#34362f;--band-ring:#5c5e54;--band-red:#d65a41;
+  --fa:1.1;--fb:1.5;
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .98 0 0 0 0 .94 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav) + 18px)}
+body{margin:0;background:var(--paper);color:var(--ink2);font:400 16px/1.85 var(--serif);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;line-break:strict;text-spacing-trim:normal;overflow-x:hidden}
+::selection{background:var(--ink);color:var(--paper)}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+h1,h2,h3,p,figure,blockquote{margin:0}
+.wrap{width:min(100%,var(--max));margin-inline:auto;padding-inline:var(--pad)}
+.mono{font:400 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+:focus-visible{outline:2px solid var(--red);outline-offset:4px}
+.skip{position:absolute;left:var(--pad);top:-100px;z-index:100;background:var(--ink);color:var(--paper);padding:10px 16px;font:500 14px/1 var(--serif)}
+.skip:focus{top:10px}
+
+/* 纸的颗粒：只放在固定层，不随滚动重绘 */
+body::after{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.09;mix-blend-mode:multiply;background-image:var(--grain)}
+[data-theme=dark] body::after{mix-blend-mode:screen;opacity:.055}
+
+/* ───────── 入场 ───────── */
+.js .rv{opacity:0;transform:translateY(18px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0s)}
+.js .rv.in{opacity:1;transform:none}
+
+/* ───────── 导航 ───────── */
+.topnav{position:sticky;top:0;z-index:50;height:var(--nav);background:var(--paper);border-bottom:1px solid var(--hair)}
+@supports (background:color-mix(in srgb,red 50%,blue)){.topnav{background:color-mix(in srgb,var(--paper) 86%,transparent);backdrop-filter:blur(14px) saturate(1.1)}}
+.topnav .inner{height:100%;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:12px;color:var(--ink)}
+.brand svg{width:28px;height:28px;display:block}
+.brand strong{font:700 15px/1 var(--serif);letter-spacing:.03em}
+.brand small{font:400 10px/1 var(--mono);letter-spacing:.14em;color:var(--muted);margin-left:2px}
+.navlinks{display:flex;align-items:center;gap:clamp(18px,2.6vw,36px)}
+.navlinks a{font:500 14px/1 var(--serif);color:var(--ink2);transition:color .2s}
+.navlinks a{padding:10px 0}
+.navlinks a:hover{color:var(--red)}
+.navlinks .gh{color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;transition:color .2s,text-decoration-color .2s}
+.navlinks .gh:hover{text-decoration-color:var(--red)}
+.theme{width:30px;height:30px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;transition:border-color .2s}
+.theme:hover{border-color:var(--ink)}
+.theme i{display:block;width:12px;height:12px;border-radius:50%;background:linear-gradient(90deg,var(--ink) 50%,transparent 50%);box-shadow:inset 0 0 0 1px var(--ink)}
+
+/* ───────── 首屏 ───────── */
+.hero{min-height:calc(100svh - var(--nav));display:grid;grid-template-rows:1fr auto auto;padding-top:clamp(28px,5vh,64px)}
+.eyebrow{display:flex;align-items:center;gap:14px;margin:0 0 clamp(16px,2.6vh,26px)}
+.eyebrow::before{content:"";width:30px;height:1px;background:var(--ink)}
+h1{color:var(--ink);font:900 clamp(44px,min(6.2vw,10.5vh),104px)/1.14 var(--serif);letter-spacing:-.025em}
+h1 .ln{display:block;overflow:hidden;padding-bottom:.09em;margin-bottom:-.09em}
+h1 .ln>span{display:block}
+h1 .free{font-weight:300;color:var(--muted);letter-spacing:-.015em}
+h1 em{font-style:normal;white-space:nowrap}
+.js h1 .ln>span{transform:translateY(112%);transition:transform 1.15s var(--ease) .12s}
+.js h1 .ln:nth-child(2)>span{transition-delay:.26s}
+.js .hero.ready h1 .ln>span{transform:none}
+.intro{max-width:30em;margin:clamp(18px,2.8vh,30px) 0 0;font-size:clamp(16px,1.22vw,18.5px);line-height:1.9;color:var(--ink2);text-wrap:balance}
+.intro strong{color:var(--ink);font-weight:700}
+.actions{display:flex;gap:26px;align-items:center;margin-top:clamp(18px,2.6vh,28px)}
+.button{position:relative;display:inline-flex;gap:16px;align-items:center;background:var(--ink);color:var(--paper);padding:14px 21px 14px 22px;font:500 14.5px/1 var(--serif);letter-spacing:.02em;overflow:hidden;transition:transform .25s var(--ease)}
+.button::before{content:"";position:absolute;inset:0;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease)}
+.button:hover::before,.button:focus-visible::before{transform:none}
+.button:hover{transform:translateY(-1px)}
+.button:active{transform:translateY(1px)}
+.button>*{position:relative}
+.button .arr{transition:transform .3s var(--ease)}
+.button:hover .arr{transform:translateY(3px)}
+.plain{--pv:8px;position:relative;font:500 14.5px/1 var(--serif);color:var(--ink);padding:var(--pv) 0}
+.plain::after{content:"";position:absolute;left:0;right:0;bottom:calc(var(--pv) - 6px);height:1px;background:var(--ink);transition:background .2s}
+.plain:hover{color:var(--red)}
+.plain:hover::after{background:var(--red)}
+
+/* 判断地图：噪声 → 一条线 → 朱砂点 */
+.field{position:relative;margin:clamp(18px,3vh,30px) 0 0;height:clamp(150px,21vh,280px)}
+.field canvas,.field svg.fb{position:absolute;inset:0;width:100%;height:100%;display:block}
+.field .print-field{display:none}
+.field svg.fb{display:none}
+.js .field svg.fb{display:none}
+.nojs .field canvas{display:none}
+.nojs .field svg.fb{display:block}
+.field .axis{position:absolute;left:0;right:0;top:0;height:1px}
+.field .axis span{position:absolute;top:-19px;font:400 10px/1 var(--mono);letter-spacing:.16em;color:var(--muted)}
+.field .axis span:nth-child(1){left:0}
+.field .axis span:nth-child(2){left:58%;transform:translateX(-50%)}
+.field .axis span:nth-child(3){right:10px;color:var(--red)}
+.field .axis i{position:absolute;top:0;width:1px;height:7px;background:var(--line)}
+.field .axis i:nth-of-type(1){left:0}
+.field .axis i:nth-of-type(2){left:58%}
+.field .axis i:nth-of-type(3){right:18px;background:var(--red)}
+.field svg.fb .s{fill:none;stroke:var(--ink);stroke-width:.8;stroke-opacity:.34;vector-effect:non-scaling-stroke}
+.field svg.fb .t{fill:none;stroke:var(--ink);stroke-width:1.5;stroke-opacity:.66;vector-effect:non-scaling-stroke}
+.field svg.fb .r{fill:none;stroke:var(--red);stroke-width:1.7;vector-effect:non-scaling-stroke}
+.field svg.fb .d{fill:var(--red)}
+.field svg.fb .o{fill:none;stroke:var(--red);stroke-opacity:.3;vector-effect:non-scaling-stroke}
+
+/* 三个时代：字重即价格 */
+.eras{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--ink);margin-top:clamp(12px,2vh,22px)}
+.era{padding:12px 0 16px;border-bottom:1px solid var(--line)}
+.era+.era{padding-left:22px;border-left:1px solid var(--line)}
+.era p{margin:9px 0 0;font:300 clamp(18px,1.7vw,23px)/1.45 var(--serif);color:var(--muted)}
+.era p b{font-weight:900;color:var(--ink)}
+
+/* ───────── 区块骨架：左栏眉题 + 正文 ───────── */
+.section{padding-top:clamp(104px,13vw,176px)}
+.sgrid{display:grid;grid-template-columns:var(--rail) minmax(0,1fr);column-gap:var(--gap)}
+.rail{--tp:16px;position:relative}
+.rail-sticky{position:sticky;top:calc(var(--nav) + 30px);padding-top:var(--tp)}
+.rail-title{display:flex;align-items:baseline;gap:10px;font:700 20px/calc(clamp(30px,3.5vw,48px)*1.3) var(--serif);color:var(--ink)}
+.rail-title i{font-style:normal;font-weight:400;color:var(--muted)}
+.rail-title b{margin-left:auto;font:400 11px/1 var(--mono);letter-spacing:.1em;color:var(--muted)}
+.rail .mono{display:block;margin-top:4px}
+.thread{position:absolute;left:-14px;top:calc(var(--tp) + clamp(30px,3.5vw,48px)*1.3 + 40px);bottom:0;width:1px;background:var(--line)}
+.thread i{position:absolute;inset:0;background:var(--ink);transform-origin:top;transform:scaleY(var(--p,0))}
+.thread b{position:absolute;left:-2px;top:calc(var(--p,0)*100% - 2.5px);width:5px;height:5px;border-radius:50%;background:var(--red)}
+.shead{padding-top:16px;border-top:1px solid var(--ink)}
+.shead h2{color:var(--ink);font:900 clamp(30px,3.5vw,48px)/1.3 var(--serif);letter-spacing:-.02em;text-wrap:balance;max-width:14em}
+.subrow{display:flex;justify-content:space-between;align-items:baseline;gap:24px;flex-wrap:wrap;margin-top:18px}
+.lead{max-width:36em;font-size:15.5px;line-height:1.9;color:var(--muted);text-wrap:pretty}
+.more{font:500 14px/1 var(--serif);color:var(--ink);border-bottom:1px solid var(--ink);padding-bottom:4px;white-space:nowrap;transition:color .2s,border-color .2s}
+.more:hover{color:var(--red);border-color:var(--red)}
+
+/* ───────── 作品：每件一行，配一张机制图 ───────── */
+.works{margin-top:clamp(40px,5vw,64px);border-top:1px solid var(--ink)}
+.work{display:grid;grid-template-columns:52px minmax(0,1fr) minmax(300px,370px);column-gap:28px;padding:clamp(30px,3.6vw,46px) 0 clamp(34px,4vw,52px);border-bottom:1px solid var(--line)}
+.work-no{font:300 clamp(28px,2.6vw,38px)/1 var(--serif);color:var(--muted);font-variant-numeric:tabular-nums;transition:color .3s}
+.work:hover .work-no{color:var(--ink)}
+.work-meta{display:flex;justify-content:space-between;gap:16px}
+.work h3{margin-top:16px;color:var(--ink);font:700 clamp(26px,2.5vw,34px)/1.2 var(--serif);letter-spacing:-.01em}
+.work-q{margin-top:10px;color:var(--ink);font:700 clamp(18px,1.55vw,21px)/1.6 var(--serif);text-wrap:balance;word-break:keep-all}
+.work-d{margin-top:14px;max-width:34em;font-size:15.5px;line-height:1.9;text-wrap:pretty}
+.work-foot{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:22px}
+.work-foot .mono{font-size:10px}
+.ext{font:500 14px/1 var(--serif);color:var(--ink);border-bottom:1px solid var(--ink);padding-bottom:3px;white-space:nowrap;transition:color .2s,border-color .2s}
+.ext:hover{color:var(--red);border-color:var(--red)}
+.fig{background:var(--sheet);padding:20px 20px 14px;transition:background .35s}
+.work:hover .fig{background:var(--sheet2)}
+.fig svg{display:block;width:100%;height:auto;color:var(--ink)}
+.fig figcaption{margin-top:10px;font:400 10px/1.6 var(--mono);letter-spacing:.04em;color:var(--muted)}
+.fig .ln{fill:none;stroke:currentColor;stroke-width:1}
+.fig .ln2{fill:none;stroke:currentColor;stroke-width:1.5}
+.fig .ds{fill:none;stroke:currentColor;stroke-width:1;stroke-dasharray:3 3}
+.fig .gd{fill:none;stroke:var(--line);stroke-width:1}
+.fig .fl{fill:currentColor;fill-opacity:.06}
+.fig .pt{fill:var(--sheet);stroke:currentColor;stroke-width:1.2}
+.fig .rd{fill:none;stroke:var(--red);stroke-width:1.5}
+.fig .rf{fill:var(--red)}
+.fig .so{fill:currentColor}
+.fig text{font:400 10px var(--mono);fill:var(--muted);letter-spacing:.03em}
+.fig text.z{font:400 10.5px var(--serif);letter-spacing:.01em}
+.fig text.k{fill:var(--ink)}
+.fig text.r{fill:var(--red)}
+.js .fig .draw{stroke-dasharray:1;stroke-dashoffset:1}
+.js .work.in .fig .draw{stroke-dashoffset:0;transition:stroke-dashoffset 1.7s var(--ease) .3s}
+.footnote{margin-top:16px;font-size:12px;color:var(--muted)}
+
+/* ───────── 十个判断：一本可折叠的账，每一行都带着它的证据 ───────── */
+.jlist{margin-top:clamp(40px,5vw,64px);border-top:1px solid var(--ink)}
+.j{border-bottom:1px solid var(--line);scroll-margin-top:calc(var(--nav) + 18px)}
+.jhead{display:grid;grid-template-columns:52px minmax(0,1fr) minmax(0,auto) 28px;column-gap:24px;align-items:baseline;padding:22px 0 23px;cursor:pointer}
+.jbtn{grid-column:1/3;display:grid;grid-template-columns:52px minmax(0,1fr);column-gap:24px;align-items:baseline;text-align:left}
+.jno{font:300 clamp(26px,2.3vw,32px)/1 var(--serif);color:var(--muted);font-variant-numeric:tabular-nums;transition:color .3s}
+.jtitle{color:var(--ink);font:700 clamp(18px,1.6vw,22px)/1.55 var(--serif);text-wrap:balance}
+.jhook{grid-column:3;margin:0;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px 14px;max-width:244px;font:500 13.5px/1.5 var(--serif)}
+.jhook a{color:var(--ink);border-bottom:1px solid var(--muted);padding-bottom:1px;white-space:nowrap;transition:color .2s,border-color .2s}
+.jhook a:hover{color:var(--red);border-color:var(--red)}
+.j.open .jhook a{color:var(--red);border-color:var(--red)}
+.jicon{grid-column:4;justify-self:end;align-self:center;position:relative;width:15px;height:15px}
+.jicon::before,.jicon::after{content:"";position:absolute;background:var(--muted);transition:transform .35s var(--ease),background .3s}
+.jicon::before{left:0;right:0;top:7px;height:1px}
+.jicon::after{top:0;bottom:0;left:7px;width:1px}
+.j.open .jicon::after{transform:scaleY(0)}
+.j.open .jno{color:var(--red)}
+.j.open .jicon::before,.j.open .jicon::after{background:var(--red)}
+.jpanel{display:grid;grid-template-rows:1fr;transition:grid-template-rows .45s var(--ease)}
+.js .jpanel{grid-template-rows:0fr}
+.js .j.open .jpanel{grid-template-rows:1fr}
+.jclip{overflow:hidden}
+.jbody{max-width:38em;padding:0 28px 28px 80px;font-size:15.5px;line-height:1.95;text-wrap:pretty}
+.js .jbody>*{opacity:0;transform:translateY(6px);transition:opacity .5s var(--ease) .08s,transform .5s var(--ease) .08s}
+.js .j.open .jbody>*{opacity:1;transform:none}
+
+/* ───────── 方法：墨色的一带，线闭合成环 ───────── */
+.method{margin-top:clamp(110px,15vw,190px);background:var(--band);color:var(--band-ink2)}
+.mgrid{display:grid;grid-template-columns:var(--rail) minmax(0,1fr) minmax(280px,380px);column-gap:var(--gap);align-items:start;padding-block:clamp(72px,9vw,116px)}
+.method .rail-sticky{padding-top:0}
+.method .rail{--tp:0px}
+.method .rail{align-self:stretch}
+.method .thread{background:var(--band-line)}
+.method .thread i{background:var(--band-ink2)}
+.method .rail-title{color:var(--band-ink)}
+.method .rail-title i,.method .rail-title b,.method .rail .mono{color:var(--band-muted)}
+.method h2{color:var(--band-ink);font:900 clamp(30px,3.5vw,48px)/1.32 var(--serif);letter-spacing:-.02em}
+.chain{margin-top:20px;font:400 11px/2 var(--mono);letter-spacing:.1em;color:var(--band-muted)}
+.chain b{color:var(--band-muted);font-weight:500;transition:color .3s}
+.chain b.on{color:var(--band-ink)}
+.mnotes{display:grid;gap:22px;margin-top:clamp(30px,4vw,46px);max-width:36em}
+.mnote span{display:block;margin-bottom:8px;color:var(--band-muted);font-size:10px}
+.mnote p{font-size:15px;line-height:1.95;text-wrap:pretty}
+.ring{position:relative;width:min(100%,380px);aspect-ratio:1;justify-self:center;align-self:center}
+.ring svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ring .base{fill:none;stroke:var(--band-ring);stroke-width:1}
+.ring .arc-g{transform:rotate(calc(var(--i,0)*72deg));transform-origin:50% 50%;transition:transform 1.1s var(--ease)}
+.ring.sweep .arc-g{transition-duration:.5s}
+.ring .arc{fill:none;stroke:var(--band-red);stroke-width:1.6;stroke-dasharray:72 288;stroke-dashoffset:-288}
+.ring .nd{fill:var(--band);stroke:var(--band-ink2);stroke-opacity:.75;stroke-width:1;transition:fill .3s,stroke .3s}
+.ring .nd.on{fill:var(--band-red);stroke:var(--band-red)}
+.ring-center{position:absolute;inset:0;display:grid;place-content:center;text-align:center;gap:10px;padding:0 24%;pointer-events:none}
+.ring-center strong{font:900 clamp(30px,3vw,40px)/1.1 var(--serif);color:var(--band-ink)}
+.ring-center .mono{color:var(--band-muted);font-size:10px}
+.ring-center em{font-style:normal;font-size:13.5px;line-height:1.7;color:var(--band-ink2)}
+.ring-center.swap strong,.ring-center.swap em{animation:swap .5s var(--ease)}
+@keyframes swap{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.ring-nodes button{position:absolute;transform:translate(-50%,-50%);font:700 15px/1 var(--serif);color:var(--band-ink2);opacity:.74;padding:9px;white-space:nowrap;transition:color .3s,opacity .3s}
+.ring-nodes button.on{color:var(--band-ink);opacity:1}
+.ring-nodes button:hover{color:var(--band-red)}
+
+/* ───────── 收尾 ───────── */
+.close{padding:clamp(110px,15vw,180px) 0 56px}
+.close blockquote{max-width:16em;color:var(--ink);font:900 clamp(34px,5.2vw,68px)/1.34 var(--serif);letter-spacing:-.025em;text-wrap:balance}
+.close blockquote em{font-style:normal}
+.close blockquote .free{font-weight:300;color:var(--muted)}
+.close-row{display:flex;justify-content:space-between;align-items:end;gap:32px;flex-wrap:wrap;margin-top:clamp(40px,6vw,72px);padding-top:24px;border-top:1px solid var(--ink)}
+.domain{font:500 clamp(24px,3.2vw,40px)/1 var(--mono);letter-spacing:-.045em;color:var(--ink)}
+.domain a{border-bottom:1px solid var(--ink);padding-bottom:4px;transition:color .2s,border-color .2s}
+.domain a:hover{color:var(--red);border-color:var(--red)}
+.close-links{display:flex;gap:22px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.close-links a{border-bottom:1px solid transparent;transition:color .2s,border-color .2s}
+.close-links a:hover{color:var(--red);border-color:var(--red)}
+footer{display:flex;justify-content:space-between;gap:12px 28px;flex-wrap:wrap;border-top:1px solid var(--line);padding:20px 0 36px;color:var(--muted);font:400 10px/1.7 var(--mono);letter-spacing:.08em}
+footer a:hover{color:var(--red)}
+
+/* ───────── 窄屏 ───────── */
+@media(min-width:681px){
+  .jtitle{word-break:keep-all}
+}
+@media(max-width:1080px){
+  .sgrid,.mgrid{grid-template-columns:minmax(0,1fr)}
+  .rail{display:none}
+  .work{grid-template-columns:52px minmax(0,1fr)}
+  .fig{grid-column:1/-1;margin-top:26px;max-width:520px}
+  .ring{margin-top:48px}
+}
+@media(max-width:820px){
+  :root{--nav:56px}
+  .brand small{display:none}
+  .brand{padding:9px 0}
+  .navlinks{gap:16px}
+  .navlinks a{font-size:13px;white-space:nowrap;padding:14px 0}
+  .theme{width:40px;height:40px}
+  .plain{--pv:14px}
+  .hero{min-height:calc(100svh - var(--nav));padding-top:30px}
+  .field{height:clamp(150px,21vh,200px);margin-top:32px}
+  .section{padding-top:96px}
+  .jbody{padding:0 4px 26px 0}
+  .jhead{grid-template-columns:40px minmax(0,1fr) 22px;column-gap:14px}
+  .jbtn{grid-template-columns:40px minmax(0,1fr);column-gap:14px}
+  .jhook{grid-column:2/4;grid-row:2;justify-content:flex-start;max-width:none;margin-top:8px}
+  .jicon{grid-column:3;grid-row:1}
+  .work{grid-template-columns:40px minmax(0,1fr);column-gap:14px}
+  .fig{margin-left:-40px;margin-right:0}
+  .close{padding:96px 0 44px}
+}
+@media(max-width:680px){
+  .brand strong{display:none}
+  .field .axis span:nth-child(2){left:52%}
+  .field .axis i:nth-of-type(2){left:52%}
+  .eras{grid-template-columns:1fr}
+  .era,.era+.era{display:flex;align-items:baseline;gap:14px;padding:12px 0;border-left:0}
+  .era .mono{flex:none;width:78px}
+  .era p{margin:0;font-size:19px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}
+  .js .rv,.js .jbody>*{opacity:1;transform:none}
+  .js h1 .ln>span{transform:none}
+  .js .fig .draw{stroke-dashoffset:0}
+}
+@media print{
+  .topnav,.skip,.actions,.rail,.jicon,.ring,.close-links{display:none!important}
+  .field canvas{display:none!important}
+  .field .print-field{display:block;width:100%;height:100%}
+  body{background:#fff;color:#111}
+  body::after{display:none}
+  .hero{min-height:0;padding-top:0}
+  .js .rv,.js .jbody>*{opacity:1!important;transform:none!important}
+  .js .jpanel{grid-template-rows:1fr!important}
+  .method{background:#fff;color:#111;border-block:1px solid #111}
+  .method h2,.method .rail-title,.chain b,.ring-center strong{color:#111}
+  .method .rail .mono,.chain,.mnote p{color:#333}
+  .work,.j{break-inside:avoid}
+}
 </style>
 </head>
 <body>
-<div id="progress" aria-hidden="true"></div>
-<nav><div class="wrap inner"><a class="brand" href="#top" aria-label="Gao Shuai，回到顶部"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="2" fill="#a63c2a"/><path d="M6 24 13 8l4 9 4-6 5 13" fill="none" stroke="#f5f2e9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="23" cy="8" r="1.6" fill="#f5f2e9"/></svg><span><strong>Gao Shuai</strong><small> / CV</small></span></a><div class="navlinks"><a href="#work">作品</a><a href="#judgments">判断</a><a href="#method">方法</a><a class="gh" href="https://github.com/Greatbeing">GitHub ↗</a></div></div></nav>
-<main id="top"><div class="wrap">
-<header class="hero">
-<div><p class="eyebrow mono reveal">GREATBEING / AI SYSTEMS</p><h1 class="reveal">答案免费了，<span>判断开始<em>计价</em>。</span></h1><p class="intro reveal">我是 <strong>Gao Shuai</strong>。我构建可验证的智能系统：让模型经过实测，让数字能够复算，让判断在未来对账。</p><div class="actions reveal"><a class="button" href="#work">看代表作品 <span>↓</span></a><a class="plainlink" href="#judgments">浏览十个判断</a></div><p class="signature reveal"><b>模型实测 × 概率判断 × 可验证系统</b>Building systems that turn judgment into evidence.</p></div>
-<figure class="map reveal" aria-label="判断地图：从信号到证据再到判断"><svg viewBox="0 0 620 450" role="img" aria-labelledby="map-title map-desc"><title id="map-title">判断地图</title><desc id="map-desc">朱砂日与层叠等高线构成的抽象山水，三个观测点串联信号、证据与判断。</desc><circle class="ring" cx="451" cy="119" r="63" stroke-width="1"/><circle class="sun" cx="451" cy="119" r="49"/><path class="gridline" d="M40 347H582M40 291H582M40 235H582M40 179H582"/><g><path class="ridge faint" d="M36 269C90 255 116 201 171 209S244 275 299 246 363 171 423 187 515 237 586 210"/><path class="ridge faint" d="M36 283C91 269 115 216 170 223S245 289 300 260 364 185 424 201 515 251 586 224"/></g><g><path class="ridge" d="M36 313C98 298 119 246 174 252S245 320 302 289 369 225 427 235 517 280 586 260"/><path class="ridge" d="M36 326C98 311 119 259 174 265S245 333 302 302 369 238 427 248 517 293 586 273"/><path class="ridge" d="M36 339C98 324 119 272 174 278S245 346 302 315 369 251 427 261 517 306 586 286"/></g><g><path class="ridge major" d="M36 382C96 356 121 309 176 311S248 372 305 348 371 291 430 297 519 338 586 323"/><path class="ridge" d="M36 396C96 370 121 323 176 325S248 386 305 362 371 305 430 311 519 352 586 337"/><path class="ridge" d="M36 410C96 384 121 337 176 339S248 400 305 376 371 319 430 325 519 366 586 351"/></g><g><path class="ridge" d="M36 429C102 414 134 389 184 390S252 425 313 411 382 377 442 383 530 408 586 399"/><path class="ridge faint" d="M36 441C102 426 134 401 184 402S252 437 313 423 382 389 442 395 530 420 586 411"/></g><circle class="node" cx="174" cy="252" r="4"/><circle class="node" cx="305" cy="289" r="4"/><circle class="node" cx="430" cy="297" r="4"/><text class="micro" x="38" y="30">SIGNAL</text><text class="micro" x="245" y="30">EVIDENCE</text><text class="micro" x="462" y="30">JUDGMENT</text><path d="M38 44H582" stroke="#d7d2c5" stroke-width="1"/></svg><figcaption class="mapcap mono">A FIELD OF EVIDENCE / 判断地图</figcaption></figure>
+<a class="skip" href="#work">跳到作品</a>
+<nav class="topnav" aria-label="主导航"><div class="wrap inner">
+  <a class="brand" href="#top" aria-label="Gao Shuai，回到顶部"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="2" fill="#a8392a"/><path d="M6 24 13 8l4 9 4-6 5 13" fill="none" stroke="#f5f2e9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="23" cy="8" r="1.6" fill="#f5f2e9"/></svg><span><strong>Gao Shuai</strong><small> / CV</small></span></a>
+  <div class="navlinks"><a href="#work">作品</a><a href="#judgments">判断</a><a href="#method">方法</a><a class="gh" href="https://github.com/Greatbeing">GitHub ↗</a><button class="theme" id="theme" type="button" aria-label="切换深浅色"><i></i></button></div>
+</div></nav>
+
+<main id="top">
+<header class="hero wrap">
+  <div>
+    <p class="eyebrow mono">GREATBEING / AI SYSTEMS</p>
+    <h1><span class="ln free"><span>答案免费了，</span></span><span class="ln"><span>判断开始<em>计价</em>。</span></span></h1>
+    <p class="intro">我是 <strong>Gao Shuai</strong>。我构建可验证的智能系统：让模型经过实测，让数字能够复算，让判断在未来对账。</p>
+    <div class="actions"><a class="button" href="#work"><span>看代表作品</span><span class="arr">↓</span></a><a class="plain" href="#judgments">浏览十个判断</a></div>
+  </div>
+  <figure class="field" id="field" aria-label="判断地图：散乱的信号向右逐根并入一条线，线的尽头是朱砂色的判断">
+    <svg class="fb" viewBox="0 0 1136 200" preserveAspectRatio="none" aria-hidden="true"><path class="s" d="M18.0 66.2L27.0 66.2L36.0 62.5M63.0 65.8L72.0 67.8L81.0 62.1M126.0 50.9L135.0 48.0L144.0 57.7M171.0 52.9L180.0 40.7L189.0 39.8L198.0 31.3L207.0 29.2L216.0 29.9L225.0 29.6L234.0 25.3L243.0 31.5L252.0 26.3L261.0 20.8L270.0 16.8L279.0 15.9L288.0 22.6L297.0 14.5L306.0 21.2L315.0 19.5L324.0 11.7L333.0 18.4L342.0 15.9L351.0 16.2L360.0 18.7L369.0 27.8L378.0 31.6L387.0 29.6L396.0 32.7L405.0 33.3L414.0 36.3L423.0 41.9L432.0 43.8L441.0 47.6L450.0 46.2L459.0 50.0L468.0 52.7L477.0 54.4L486.0 56.5L495.0 55.6L504.0 58.9L513.0 59.6L522.0 59.9L531.0 63.7L540.0 65.7L549.0 68.2L558.0 68.9L567.0 72.6L576.0 75.0L585.0 76.9L594.0 80.1L603.0 82.6L612.0 84.8L621.0 87.8L630.0 90.5L639.0 93.1L648.0 95.9L657.0 98.6L666.0 101.2L675.0 103.7L684.0 106.1L693.0 108.5L702.0 110.7L711.0 112.7L720.0 114.6L729.0 116.2L738.0 117.7L747.0 119.0L756.0 119.9L765.0 120.7L774.0 121.1"/><path class="s" d="M0.0 75.8L9.0 77.3L18.0 79.3L27.0 75.3L36.0 69.9M81.0 72.8L90.0 71.2L99.0 67.2L108.0 62.8L117.0 66.9L126.0 54.2M144.0 52.8M180.0 43.8L189.0 41.4M216.0 29.9L225.0 23.8L234.0 29.5L243.0 25.8L252.0 24.7L261.0 24.7L270.0 23.1L279.0 20.3L288.0 16.5L297.0 15.3L306.0 13.3L315.0 15.6L324.0 19.2L333.0 17.9L342.0 20.4L351.0 22.8L360.0 26.2L369.0 27.2L378.0 28.8L387.0 33.3L396.0 36.4L405.0 38.1L414.0 38.0L423.0 41.9L432.0 46.4L441.0 48.9L450.0 50.9L459.0 52.4L468.0 54.1L477.0 57.1L486.0 60.6L495.0 63.4L504.0 65.2L513.0 69.7L522.0 70.7L531.0 72.9L540.0 75.6L549.0 78.7L558.0 82.0L567.0 84.4L576.0 86.8L585.0 88.8L594.0 91.2L603.0 93.5L612.0 95.7L621.0 98.1L630.0 100.5L639.0 102.6L648.0 104.7L657.0 106.7L666.0 108.6L675.0 110.4L684.0 112.2L693.0 113.8L702.0 115.2L711.0 116.6L720.0 117.7L729.0 118.7L738.0 119.6L747.0 120.2L756.0 120.6"/><path class="s" d="M0.0 57.4L9.0 74.6L18.0 76.8L27.0 72.9M45.0 64.6L54.0 55.9L63.0 56.5L72.0 67.1L81.0 65.6L90.0 63.9L99.0 70.0L108.0 56.4L117.0 53.6M135.0 52.6L144.0 52.4M180.0 54.4L189.0 50.7L198.0 49.3L207.0 39.1L216.0 35.8L225.0 37.9L234.0 41.3L243.0 32.3L252.0 26.7L261.0 28.6L270.0 33.0L279.0 32.3L288.0 27.6L297.0 19.0L306.0 22.4L315.0 27.2L324.0 31.7L333.0 33.6L342.0 31.8L351.0 31.5L360.0 34.2L369.0 35.3L378.0 38.9L387.0 42.3L396.0 42.9L405.0 46.4L414.0 51.6L423.0 56.5L432.0 54.3L441.0 57.7L450.0 61.8L459.0 65.0L468.0 66.5L477.0 67.5L486.0 69.2L495.0 72.8L504.0 74.1L513.0 75.7L522.0 77.8L531.0 79.4L540.0 81.8L549.0 85.1L558.0 89.1L567.0 90.6L576.0 93.0L585.0 95.7L594.0 98.1L603.0 100.9L612.0 103.4L621.0 105.7L630.0 108.0L639.0 110.2L648.0 112.1L657.0 113.9L666.0 115.4L675.0 116.8L684.0 117.8L693.0 118.6L702.0 119.1"/><path class="s" d="M0.0 85.8L9.0 89.4L18.0 89.8L27.0 86.2M45.0 81.1L54.0 80.6M81.0 77.5M135.0 75.8L144.0 74.4L153.0 69.7L162.0 66.6L171.0 63.3M198.0 53.0L207.0 47.5L216.0 44.7L225.0 44.5L234.0 41.5L243.0 39.8L252.0 40.8L261.0 35.4L270.0 30.8L279.0 32.5M306.0 30.0L315.0 31.0L324.0 32.8L333.0 34.4L342.0 36.3L351.0 38.3L360.0 40.5L369.0 42.2L378.0 42.6L387.0 44.6L396.0 47.3L405.0 49.8L414.0 54.1L423.0 59.6L432.0 63.8L441.0 66.9L450.0 68.9L459.0 73.0L468.0 76.8L477.0 79.2L486.0 82.2L495.0 85.4L504.0 88.4L513.0 91.6L522.0 94.7L531.0 97.5L540.0 99.9L549.0 102.0L558.0 104.0L567.0 106.1L576.0 108.4L585.0 110.0L594.0 111.4L603.0 112.9L612.0 114.1L621.0 115.2L630.0 116.0L639.0 116.8L648.0 117.4"/><path class="s" d="M18.0 93.1L27.0 86.2L36.0 83.0M108.0 70.4L117.0 70.4L126.0 70.9M171.0 56.5L180.0 56.7L189.0 57.3L198.0 54.5L207.0 50.7L216.0 44.0L225.0 39.5L234.0 37.8L243.0 38.1L252.0 39.5M270.0 36.3L279.0 34.9L288.0 35.5L297.0 38.6L306.0 36.3L315.0 31.6L324.0 32.7L333.0 35.0L342.0 38.9L351.0 42.2L360.0 44.4L369.0 45.5L378.0 46.2L387.0 51.3L396.0 56.8L405.0 61.3L414.0 64.4L423.0 65.1L432.0 68.8L441.0 74.3L450.0 76.2L459.0 78.1L468.0 83.4L477.0 87.7L486.0 90.6L495.0 93.3L504.0 95.8L513.0 98.8L522.0 101.5L531.0 103.2L540.0 105.1L549.0 107.3L558.0 108.9L567.0 110.0L576.0 111.7L585.0 113.2L594.0 114.3L603.0 115.1L612.0 115.7L621.0 116.3L630.0 116.9"/><path class="s" d="M18.0 83.0L27.0 103.4M63.0 102.9L72.0 86.1L81.0 93.4L90.0 89.4L99.0 84.1L108.0 87.8L117.0 98.9L126.0 81.0L135.0 86.3L144.0 88.5L153.0 82.0L162.0 69.4L171.0 83.6M198.0 75.8L207.0 70.5L216.0 57.5L225.0 61.7L234.0 54.7L243.0 54.6L252.0 49.6L261.0 54.3L270.0 51.2L279.0 56.2L288.0 52.1L297.0 46.6L306.0 48.9L315.0 49.3L324.0 46.8L333.0 54.6L342.0 45.1L351.0 50.8L360.0 49.6L369.0 52.2L378.0 58.1L387.0 60.6L396.0 65.2L405.0 62.5L414.0 67.5L423.0 75.8L432.0 72.3L441.0 79.2L450.0 80.9L459.0 82.6L468.0 89.5L477.0 91.0L486.0 91.8L495.0 97.2L504.0 98.9L513.0 101.2L522.0 102.5L531.0 105.8L540.0 105.9L549.0 108.8L558.0 110.5L567.0 111.5L576.0 112.1L585.0 113.4L594.0 114.4L603.0 114.8L612.0 115.6L621.0 116.4L630.0 116.8"/><path class="s" d="M0.0 118.2L9.0 104.0L18.0 108.6L27.0 109.7M45.0 108.9L54.0 97.8L63.0 103.0L72.0 108.4L81.0 101.5L90.0 94.5L99.0 92.9M126.0 89.6M153.0 78.7L162.0 80.7L171.0 75.6L180.0 74.1L189.0 70.3L198.0 68.1L207.0 67.8L216.0 67.7M243.0 50.8L252.0 49.7L261.0 47.6L270.0 43.1L279.0 43.2L288.0 42.2L297.0 40.9L306.0 42.5L315.0 43.9L324.0 44.2L333.0 45.9L342.0 53.1L351.0 52.5L360.0 56.8L369.0 58.1L378.0 59.6L387.0 65.1L396.0 67.8L405.0 66.9L414.0 71.1L423.0 75.8L432.0 79.5L441.0 83.0L450.0 88.1L459.0 88.7L468.0 93.3L477.0 95.8L486.0 98.2L495.0 100.9L504.0 102.5L513.0 105.5L522.0 106.1L531.0 108.8L540.0 110.3L549.0 111.0L558.0 112.3L567.0 113.7L576.0 114.7L585.0 114.8"/><path class="s" d="M0.0 100.2L9.0 98.6M36.0 103.2M63.0 102.2L72.0 97.6L81.0 93.4M126.0 95.7M153.0 80.2L162.0 75.7L171.0 82.6L180.0 78.5L189.0 70.4M225.0 64.3L234.0 60.2L243.0 63.1L252.0 63.6L261.0 59.1L270.0 49.9L279.0 50.4L288.0 52.6L297.0 49.2L306.0 52.7L315.0 53.7L324.0 52.8L333.0 53.0L342.0 56.2L351.0 60.1L360.0 64.0L369.0 64.7L378.0 67.9L387.0 71.7L396.0 74.2L405.0 76.8L414.0 79.5L423.0 83.1L432.0 90.0L441.0 90.5L450.0 91.0L459.0 94.0L468.0 98.7L477.0 101.9L486.0 104.4L495.0 107.0L504.0 107.9L513.0 109.4L522.0 111.0L531.0 110.5L540.0 111.6"/><path class="s" d="M36.0 118.8M63.0 112.6L72.0 113.2L81.0 113.3L90.0 112.3L99.0 112.8L108.0 115.1L117.0 111.2L126.0 104.6L135.0 100.7L144.0 98.1L153.0 101.2L162.0 100.0L171.0 93.6M198.0 81.2L207.0 78.8L216.0 76.8L225.0 74.6L234.0 71.9L243.0 70.3L252.0 69.2M270.0 66.3L279.0 64.5L288.0 64.2L297.0 65.9L306.0 65.9L315.0 65.3L324.0 66.5L333.0 68.0L342.0 68.9L351.0 70.1L360.0 71.6L369.0 73.6L378.0 75.9L387.0 79.8L396.0 83.6L405.0 85.5L414.0 87.6L423.0 89.6L432.0 92.6L441.0 95.9L450.0 98.3L459.0 100.3L468.0 101.4L477.0 102.7L486.0 104.1L495.0 105.8L504.0 107.6L513.0 108.5L522.0 109.2L531.0 110.2L540.0 111.3L549.0 112.6"/><path class="s" d="M45.0 120.6L54.0 126.0L63.0 119.6L72.0 123.1M90.0 115.9L99.0 117.2M126.0 109.9L135.0 114.4L144.0 113.1L153.0 112.8L162.0 101.7L171.0 104.0L180.0 97.7L189.0 94.0L198.0 95.8L207.0 97.8L216.0 94.3L225.0 89.7L234.0 82.9L243.0 83.2L252.0 81.8L261.0 77.5L270.0 75.3L279.0 76.7L288.0 78.2L297.0 74.3L306.0 80.3L315.0 76.3L324.0 74.9L333.0 76.0L342.0 81.9L351.0 82.7L360.0 82.3L369.0 84.9L378.0 89.3L387.0 90.3L396.0 92.4L405.0 95.4L414.0 94.1L423.0 97.0L432.0 99.4L441.0 102.6L450.0 101.6L459.0 104.7L468.0 105.5L477.0 106.1L486.0 109.2L495.0 108.3L504.0 110.3L513.0 111.4L522.0 110.6L531.0 112.4L540.0 112.1L549.0 113.2L558.0 113.6L567.0 114.2L576.0 114.3"/><path class="s" d="M0.0 147.4L9.0 136.8L18.0 134.2L27.0 142.0L36.0 144.1M81.0 137.9L90.0 142.1L99.0 131.8M126.0 118.9L135.0 126.1L144.0 125.1M180.0 102.4L189.0 110.1M216.0 103.9L225.0 89.0L234.0 91.3L243.0 93.4L252.0 85.7L261.0 78.4L270.0 77.4L279.0 78.2L288.0 86.8L297.0 75.3L306.0 80.4L315.0 82.1L324.0 77.0L333.0 77.2L342.0 77.4L351.0 84.6L360.0 87.1L369.0 86.1L378.0 87.5L387.0 93.4L396.0 94.8L405.0 93.8L414.0 98.2L423.0 100.3L432.0 101.7L441.0 103.9L450.0 104.1L459.0 104.2L468.0 107.1L477.0 108.7L486.0 109.8L495.0 110.0L504.0 109.1L513.0 111.5L522.0 113.2L531.0 113.5L540.0 113.2L549.0 113.5L558.0 114.5L567.0 114.1L576.0 114.2L585.0 114.5L594.0 114.8"/><path class="s" d="M0.0 146.6L9.0 139.2M45.0 134.0L54.0 131.0L63.0 132.2L72.0 120.0L81.0 126.2L90.0 134.3L99.0 133.9M126.0 114.0L135.0 120.4L144.0 114.4L153.0 108.7L162.0 106.1L171.0 102.6L180.0 105.7L189.0 107.2M216.0 96.8L225.0 102.2L234.0 100.3L243.0 95.8L252.0 90.5L261.0 85.5L270.0 88.8L279.0 90.2L288.0 88.4L297.0 81.2L306.0 89.2L315.0 93.9L324.0 93.9L333.0 87.9L342.0 88.2L351.0 90.6L360.0 93.4L369.0 97.0L378.0 99.4L387.0 102.8L396.0 109.4L405.0 111.5L414.0 111.5L423.0 111.7L432.0 119.0L441.0 119.3L450.0 120.6L459.0 125.4L468.0 123.7L477.0 125.4L486.0 127.8L495.0 127.9L504.0 127.1L513.0 126.2L522.0 125.7L531.0 125.8L540.0 124.8L549.0 124.3L558.0 125.0L567.0 123.4L576.0 122.2L585.0 121.4L594.0 120.6L603.0 119.9L612.0 119.2L621.0 118.7L630.0 118.3L639.0 118.0L648.0 117.9L657.0 117.8"/><path class="s" d="M0.0 153.4L9.0 147.2L18.0 143.1L27.0 142.1L36.0 144.0L45.0 146.1L54.0 147.4L63.0 150.1L72.0 152.7M90.0 150.3L99.0 147.0M126.0 136.9M153.0 132.1L162.0 128.8M180.0 126.0L189.0 124.6L198.0 122.0L207.0 118.9L216.0 114.7L225.0 109.4L234.0 106.6L243.0 105.3L252.0 106.4L261.0 101.0L270.0 95.9L279.0 96.4L288.0 98.9L297.0 101.5L306.0 95.2L315.0 94.8L324.0 99.2L333.0 95.5L342.0 94.6L351.0 97.5L360.0 100.7L369.0 103.0L378.0 102.6L387.0 104.9L396.0 108.6L405.0 114.6L414.0 118.0L423.0 119.8L432.0 119.4L441.0 120.9L450.0 124.4L459.0 125.1L468.0 125.9L477.0 127.7L486.0 129.1L495.0 130.1L504.0 129.6L513.0 129.6L522.0 129.9L531.0 130.3L540.0 130.3L549.0 130.0L558.0 128.4L567.0 127.3L576.0 127.2L585.0 126.2L594.0 125.1L603.0 124.0L612.0 123.0L621.0 122.1L630.0 121.3L639.0 120.5L648.0 119.9L657.0 119.4L666.0 119.0L675.0 118.8L684.0 118.7L693.0 118.8"/><path class="s" d="M45.0 167.5L54.0 159.2L63.0 145.9L72.0 154.6M90.0 153.9L99.0 149.1L108.0 146.1L117.0 139.8L126.0 132.1M153.0 132.9L162.0 131.4L171.0 131.1L180.0 125.3L189.0 117.3M216.0 116.4M270.0 95.8L279.0 98.5L288.0 99.4L297.0 97.8L306.0 99.2L315.0 102.4L324.0 100.5L333.0 98.3L342.0 95.5L351.0 95.6L360.0 99.7L369.0 102.3L378.0 104.3L387.0 107.8L396.0 111.4L405.0 114.8L414.0 117.9L423.0 120.5L432.0 122.6L441.0 124.3L450.0 127.7L459.0 130.8L468.0 131.7L477.0 133.0L486.0 135.1L495.0 135.6L504.0 135.2L513.0 137.1L522.0 138.7L531.0 137.1L540.0 135.6L549.0 134.3L558.0 133.4L567.0 132.7L576.0 131.9L585.0 130.9L594.0 129.6L603.0 128.2L612.0 126.7L621.0 125.3L630.0 124.1L639.0 123.0L648.0 122.0L657.0 121.1L666.0 120.4L675.0 119.8L684.0 119.3L693.0 119.1L702.0 119.1"/><path class="s" d="M18.0 157.0L27.0 156.9M45.0 141.2L54.0 147.5L63.0 144.0L72.0 154.6M108.0 134.4L117.0 150.4L126.0 147.4L135.0 140.0L144.0 141.3M171.0 137.2L180.0 121.9L189.0 121.9L198.0 117.2L207.0 113.0L216.0 111.6L225.0 116.3L234.0 114.0L243.0 107.7L252.0 112.4M270.0 108.2L279.0 102.9L288.0 107.4L297.0 100.6L306.0 109.5M324.0 110.0L333.0 108.7L342.0 112.1L351.0 107.0L360.0 112.1L369.0 116.3L378.0 114.9L387.0 124.6L396.0 125.3L405.0 129.7L414.0 134.8L423.0 136.6L432.0 133.5L441.0 137.0L450.0 138.9L459.0 138.0L468.0 138.6L477.0 141.5L486.0 143.4L495.0 141.9L504.0 142.4L513.0 140.9L522.0 141.9L531.0 140.8L540.0 139.6L549.0 140.2L558.0 138.4L567.0 137.0L576.0 134.5L585.0 133.2L594.0 132.7L603.0 131.0L612.0 129.6L621.0 128.0L630.0 126.6L639.0 125.6L648.0 124.3L657.0 123.3L666.0 122.3L675.0 121.5L684.0 120.8L693.0 120.3L702.0 119.9L711.0 119.7L720.0 119.7"/><path class="s" d="M0.0 160.5L9.0 168.0M45.0 174.3L54.0 165.4L63.0 172.5L72.0 163.2L81.0 165.3L90.0 166.4L99.0 162.3M126.0 165.0L135.0 159.9L144.0 160.5L153.0 158.9L162.0 145.8L171.0 143.1M198.0 136.7L207.0 136.0L216.0 132.8L225.0 124.4L234.0 123.6L243.0 120.7L252.0 123.0L261.0 120.7L270.0 114.4L279.0 118.6L288.0 116.7L297.0 109.5L306.0 116.0L315.0 115.7L324.0 110.8L333.0 117.0L342.0 119.6L351.0 123.1L360.0 125.5L369.0 126.8L378.0 127.0L387.0 127.4L396.0 131.8L405.0 132.7L414.0 135.3L423.0 138.6L432.0 142.4L441.0 144.9L450.0 143.9L459.0 149.0L468.0 147.5L477.0 149.6L486.0 153.1L495.0 154.8L504.0 154.1L513.0 155.1L522.0 155.3L531.0 153.4L540.0 151.9L549.0 151.1L558.0 150.0L567.0 149.1L576.0 147.5L585.0 145.8L594.0 143.6L603.0 141.5L612.0 139.5L621.0 137.1L630.0 135.1L639.0 133.0L648.0 130.9L657.0 129.0L666.0 127.2L675.0 125.5L684.0 124.0L693.0 122.7L702.0 121.6L711.0 120.8L720.0 120.2L729.0 120.0"/><path class="t" d="M336.0 66.0L340.0 67.4L344.0 69.9L348.0 72.4L352.0 74.8L356.0 74.8L360.0 74.4L364.0 74.2L368.0 74.1L372.0 74.2L376.0 74.4L380.0 74.7L384.0 76.2L388.0 77.9L392.0 79.6L396.0 80.8L400.0 80.9L404.0 81.0L408.0 81.2L412.0 82.8L416.0 84.6L420.0 86.4L424.0 88.3L428.0 90.6L432.0 92.7L436.0 94.8L440.0 95.5L444.0 95.8L448.0 96.1L452.0 96.7L456.0 98.2L460.0 99.6L464.0 100.9L468.0 101.4L472.0 101.6L476.0 101.8L480.0 102.0L484.0 102.8L488.0 103.5L492.0 104.1L496.0 105.3L500.0 106.7L504.0 108.1L508.0 109.1L512.0 108.7L516.0 108.3L520.0 108.0L524.0 108.3L528.0 109.0L532.0 109.6L536.0 110.3L540.0 111.1L544.0 111.8L548.0 112.5L552.0 112.8L556.0 113.0L560.0 113.1L564.0 113.3L568.0 113.6L572.0 113.8L576.0 114.0L580.0 114.3L584.0 114.5L588.0 114.8L592.0 115.0L596.0 115.1L600.0 115.3L604.0 115.4L608.0 115.7L612.0 115.9L616.0 116.1L620.0 116.3L624.0 116.5L628.0 116.7L632.0 116.9L636.0 117.0L640.0 117.1L644.0 117.3L648.0 117.4L652.0 117.6L656.0 117.7L660.0 117.8L664.0 118.0L668.0 118.1L672.0 118.2L676.0 118.3L680.0 118.4L684.0 118.6L688.0 118.7L692.0 118.8L696.0 118.9L700.0 119.0L704.0 119.1L708.0 119.3L712.0 119.4L716.0 119.5L720.0 119.6L724.0 119.7L728.0 119.8L732.0 119.9L736.0 120.0L740.0 120.2L744.0 120.3L748.0 120.4L752.0 120.5L756.0 120.6L760.0 120.7L764.0 120.8L768.0 120.9L772.0 121.0L776.0 121.1L780.0 121.3L784.0 121.4L788.0 121.5L792.0 121.6L796.0 121.7L800.0 121.8L804.0 121.9L808.0 122.0L812.0 122.1L816.0 122.2L820.0 122.3L824.0 122.4L828.0 122.5L832.0 122.6L836.0 122.7L840.0 122.8L844.0 122.9L848.0 123.0L852.0 123.1L856.0 123.2L860.0 123.3L864.0 123.4L868.0 123.5L872.0 123.6L876.0 123.7L880.0 123.8L884.0 123.9L888.0 124.0L892.0 124.1L896.0 124.2L900.0 124.3L904.0 124.3L908.0 124.4L912.0 124.5L916.0 124.6L920.0 124.7L924.0 124.8L928.0 124.9L932.0 125.0L936.0 125.0L940.0 125.1L944.0 125.2L948.0 125.3L952.0 125.4L956.0 125.4L960.0 125.5L964.0 125.6L968.0 125.7L972.0 125.7L976.0 125.8L980.0 125.9L984.0 126.0L988.0 126.0L992.0 126.1L996.0 126.2L1000.0 126.2L1004.0 126.3L1008.0 126.4L1012.0 126.4L1016.0 126.5L1020.0 126.6L1024.0 126.6L1028.0 126.7L1032.0 126.8L1036.0 126.8L1040.0 126.9L1044.0 126.9L1048.0 127.0L1052.0 127.1L1056.0 127.1L1060.0 127.2L1064.0 127.2L1068.0 127.3L1072.0 127.3L1076.0 127.4L1080.0 127.4L1084.0 127.5L1088.0 127.5L1092.0 127.6L1096.0 127.6L1100.0 127.7L1104.0 127.7L1108.0 127.8L1112.0 127.8L1116.0 127.9"/><path class="r" d="M894.4 124.1L901.4 124.3L908.4 124.4L915.4 124.6L922.4 124.7L929.3 124.9L936.3 125.0L943.3 125.2L950.3 125.3L957.3 125.5L964.3 125.6L971.3 125.7L978.3 125.9L985.2 126.0L992.2 126.1L999.2 126.2L1006.2 126.4L1013.2 126.5L1020.2 126.6L1027.2 126.7L1034.2 126.8L1041.1 126.9L1048.1 127.0L1055.1 127.1L1062.1 127.2L1069.1 127.3L1076.1 127.4L1083.1 127.5L1090.0 127.6L1097.0 127.6L1104.0 127.7L1111.0 127.8L1118.0 127.9"/><circle class="o" cx="1118.0" cy="127.9" r="15.5"/><circle class="d" cx="1118.0" cy="127.9" r="6.4"/></svg>
+    <canvas aria-hidden="true"></canvas>
+    <img class="print-field" alt="">
+    <div class="axis" aria-hidden="true"><span>SIGNAL</span><span>EVIDENCE</span><span>JUDGMENT</span><i></i><i></i><i></i></div>
+  </figure>
+  <div class="eras" aria-label="三个时代">
+    <div class="era"><span class="mono">PRINT</span><p>抄写变廉价，<b>思想</b>变昂贵</p></div>
+    <div class="era"><span class="mono">INTERNET</span><p>信息变廉价，<b>注意力</b>变昂贵</p></div>
+    <div class="era"><span class="mono">AI · NOW</span><p>产出变廉价，<b>判断开始计价</b></p></div>
+  </div>
 </header>
-<div class="thesis reveal"><article><span class="era mono">PRINT</span><p>抄写变廉价，<b>思想</b>变昂贵</p></article><article><span class="era mono">INTERNET</span><p>信息变廉价，<b>注意力</b>变昂贵</p></article><article><span class="era mono">AI · NOW</span><p>产出变廉价，<b>判断</b>开始计价</p></article></div>
 
-<section class="section" id="work"><div class="sectionhead reveal"><span class="secno mono">01 / SELECTED WORK</span><div class="subrow"><div><h2>把判断写进系统，<br>让现实来检验。</h2><p>四个项目，四个可观察的机制。每个作品都把一个抽象问题变成可以运行、复核或追责的东西。</p></div><a class="allrepos" href="https://github.com/Greatbeing?tab=repositories&amp;type=source">全部原创仓库 ↗</a></div></div>
-<div class="projects">
-<article class="project reveal"><div class="projecthead"><span class="mono">01 / MODEL QUALITY</span><span class="domain mono">MCP · ROUTING</span></div><h3>ModelLens</h3><p class="question">只成功一次，不等于值得排第一。</p><p class="detail">真实请求测量成功率、延迟、稳定性与工具调用能力。成功率按 Wilson 95% 置信下限计分；证据不足的模型会标记为 low-evidence，避免一次幸运响应主导排序。</p><div class="projectfoot"><span>MEASURE → RANK → ROUTE</span><a href="https://github.com/Greatbeing/modellens">查看项目 ↗</a></div></article>
-<article class="project reveal"><div class="projecthead"><span class="mono">02 / DATA INTEGRITY</span><span class="domain mono">PYTHON · FINANCE</span></div><h3>stockintel</h3><p class="question">一份日报，哪些数字可以独立复算？</p><p class="detail">市场信号由确定性代码计算，语言模型只负责文字点评。行情缺失就标缺失；模型意见不冒充数据，也不作为交易信号。</p><div class="projectfoot"><span>FACTS ≠ INTERPRETATION</span><a href="https://github.com/Greatbeing/stockintel">查看项目 ↗</a></div></article>
-<article class="project reveal"><div class="projecthead"><span class="mono">03 / FORECASTING</span><span class="domain mono">PROBABILITY · SQLITE</span></div><h3>geointel</h3><p class="question">过去的判断，到期后还站得住吗？</p><p class="detail">全球宏观判断写入账本：框架推导、概率、证伪条件与期限。子预测在 7、30、90 天自动结算，误差留档并进入校准。</p><div class="projectfoot"><span>FORECAST → SETTLE → CALIBRATE</span><a href="https://github.com/Greatbeing/geointel">查看项目 ↗</a></div></article>
-<article class="project prototype reveal"><div class="projecthead"><span class="mono">04 / COMPUTE RECYCLING</span><span class="domain mono">IAS · PROTOTYPE</span></div><h3>Compute Recycling</h3><p class="question">旧代码如果仍通过测试，能否成为下一次智能的起点？</p><p class="detail">将历史代码连同接口、不变量、验证配方与溯源封装为可继承资产。原测试今天通过才算 verified；失败也保留。项目仍在 MVP 阶段，尚未宣称回收率。</p><div class="projectfoot"><span>EXTRACT → VERIFY → INHERIT</span><a href="https://github.com/Greatbeing/compute-recycling-mvp">查看 MVP ↗</a></div></article>
-</div><p class="footnote reveal">以上链接均指向原创仓库；Compute Recycling 明确标注为原型阶段。</p></section>
+<section class="section" id="work" aria-labelledby="work-title">
+  <div class="wrap sgrid">
+    <aside class="rail" aria-hidden="true"><div class="rail-sticky"><p class="rail-title"><i>一</i>作品<b>04</b></p><span class="mono">SELECTED WORK</span></div><div class="thread"><i></i><b></b></div></aside>
+    <div>
+      <header class="shead rv"><h2 id="work-title">把判断写进系统，让现实来检验。</h2><div class="subrow"><p class="lead">四个项目，四个可观察的机制。每个作品都把一个抽象问题变成可以运行、复核或追责的东西。</p><a class="more" href="https://github.com/Greatbeing?tab=repositories&amp;type=source">全部原创仓库 ↗</a></div></header>
+      <div class="works">
 
-<section class="section" id="judgments"><div class="sectionhead reveal"><span class="secno mono">02 / WORLDVIEW</span><div class="subrow"><div><h2>十个关于 AI 时代的判断</h2><p>观点不是装饰性的结论。展开每一条，可以看到它如何落到问题、证据与项目上。</p></div><button class="allrepos" id="toggle-all" aria-expanded="false">全部展开 ＋</button></div></div>
-<div class="judgment-layout"><aside class="toc" id="toc" aria-label="十个判断目录"></aside><div class="jlist">
-<article class="judgment open" id="j1" data-title="价值从生成转向验证"><button class="jbutton" aria-expanded="true"><span class="jnum">01</span><span class="jtitle">价值从生成转向验证。</span><span class="jicon">＋</span></button><div class="jpanel"><div class="jclip"><div class="jbody"><p>过去难在把东西做出来，现在难在判断它对不对、好不好、值不值得要。生成是一场无限供给，验证是一道有限闸门。整个经济的利润，会向闸门聚集。</p><div class="jrefs"><span>对应作品</span><a href="https://github.com/Greatbeing/modellens">ModelLens ↗</a></div></div></div></div></article>
-<article class="judgment" id="j2" data-title="流畅不等于真实"><button class="jbutton" aria-expanded="false"><span class="jnum">02</span><span class="jtitle">流畅不等于真实，这是这个时代最大的认知陷阱。</span><span class="jicon">＋</span></button><div class="jpanel"><div class="jclip"><div class="jbody"><p>模型最危险的不是犯错，而是错得很流畅，把空白自然地补上。人类用了几百万年把“说得通顺”当作“说得对”的信号，这个信号在一夜之间失效了。</p><div class="jrefs"><span>对应作品</span><a href="https://github.com/Greatbeing/stockintel">stockintel ↗</a><a href="https://github.com/Greatbeing/AI-Knowledge-Bank">AI-Knowledge-Bank ↗</a></div></div></div></div></article>
-<article class="judgment" id="j3" data-title="品味的本质，是否决权"><button class="jbutton" aria-expanded="false"><span class="jnum">03</span><span class="jtitle">品味的本质，是否决权。</span><span class="jicon">＋</span></button><div class="jpanel"><div class="jclip"><div class="jbody"><p>当每个人都能一秒生成一百个方案，审美不再是“做出好东西”的能力，而是“拒绝九十九个平庸方案”的能力。不会拒绝的人和系统，没有品味，只有产量。</p><div class="jrefs"><span>对应作品</span><a href="https://github.com/Greatbeing/Aesthetics-OS">Aesthetics-OS ↗</a><a href="https://github.com/Greatbeing/font-aesthetics">font-aesthetics ↗</a></div></div></div></div></article>
-<article class="judgment" id="j4" data-title="答案过剩，问题稀缺"><button class="jbutton" aria-expanded="false"><span class="jnum">04</span><span class="jtitle">答案过剩，问题稀缺。</span><span class="jicon">＋</span></button><div class="jpanel"><div class="jclip"><div class="jbody"><p>模型擅长回答任何被清楚定义的问题。可真实世界里最难的，从来是把一团混沌定义成一个值得回答的问题。提问，是把世界切开的那一刀。</p><div class="jrefs"><span>对应作品</span><a href="https://github.com/Greatbeing/wengu">问古 · wengu ↗</a></div></div></div></div></article>
-<article class="judgment" id="j5" data-title="模型是公共品，语境是私有财产"><button class="jbutton" aria-expanded="false"><span class="jnum">05</span><span class="jtitle">模型是公共品，语境才是私有财产。</span><span class="jicon">＋</span></button><div class="jpanel"><div class="jclip"><div class="jbody"><p>最强的模型，几个月后人人可用。不可复制的，是长期积累的语境：数据、记忆、踩过的坑，以及对一个领域的独特切法。智能在商品化，语境在资本化。</p><div class="jrefs"><span>对应作品</span><a href="https://github.com/Greatbeing/Yogacara">Yogacara ↗</a><a href="https://github.com/Greatbeing/investment-thinking-os">investment-thinking-os ↗</a></div></div></div></div></article>
-<article class="judgment" id="j6" data-title="人的位置是定标准"><button class="jbutton" aria-expanded="false"><span class="jnum">06</span><span class="jtitle">人的位置是定标准，不是和机器比执行。</span><span class="jicon">＋</span></button><div class="jpanel"><div class="jclip"><div class="jbody"><p>模型每几个月换一代，提示词里的聪明随之蒸发。能穿越代际的，是标准本身：什么算好、红线在哪、错了怎么回流。人从工匠变成立法者。</p><div class="jrefs"><span>对应作品</span><a href="https://github.com/Greatbeing/writing-engines">writing-engines ↗</a><a href="https://github.com/Greatbeing/wechat-layout">wechat-layout ↗</a></div></div></div></div></article>
-<article class="judgment" id="j7" data-title="方向错误的代价"><button class="jbutton" aria-expanded="false"><span class="jnum">07</span><span class="jtitle">执行成本趋零时，方向错误的代价趋向无穷。</span><span class="jicon">＋</span></button><div class="jpanel"><div class="jclip"><div class="jbody"><p>AI 是一台放大器，放大能力，也放大偏差。过去走错路，慢慢就会撞墙；现在走错路，会以十倍速度到达错误的终点，还附带一份漂亮的报告。</p><div class="jrefs"><span>对应作品</span><a href="https://github.com/Greatbeing/cognitive-engine">cognitive-engine ↗</a></div></div></div></div></article>
-<article class="judgment" id="j8" data-title="不能被追账的判断"><button class="jbutton" aria-expanded="false"><span class="jnum">08</span><span class="jtitle">不能被追账的判断，只是修辞。</span><span class="jicon">＋</span></button><div class="jpanel"><div class="jclip"><div class="jbody"><p>没有概率、没有期限、到期不对账的观点，在内容无限的世界里一文不值。能积累信誉的，是一本记着自己说过什么、事后对了多少的账本。</p><div class="jrefs"><span>对应作品</span><a href="https://github.com/Greatbeing/geointel">geointel ↗</a></div></div></div></div></article>
-<article class="judgment" id="j9" data-title="门槛从资源变成架构"><button class="jbutton" aria-expanded="false"><span class="jnum">09</span><span class="jtitle">智能便宜了，门槛从资源变成架构。</span><span class="jicon">＋</span></button><div class="jpanel"><div class="jclip"><div class="jbody"><p>当免费的模型与算力已经够用，差距不再来自谁花得起钱，而来自谁能搭出长期运行、自我纠错、自我演化的闭环。一次惊艳的演示不值钱，跑上一年还在变好的系统才值钱。</p><div class="jrefs"><span>对应作品</span><a href="https://github.com/Greatbeing/free-ai-api-starter-kit">free-ai-api-starter-kit ↗</a><a href="https://github.com/Greatbeing/god-workspace">god-workspace ↗</a></div></div></div></div></article>
-<article class="judgment" id="j10" data-title="古老的问题成为工程问题"><button class="jbutton" aria-expanded="false"><span class="jnum">10</span><span class="jtitle">最古老的问题，成了最紧迫的工程问题。</span><span class="jicon">＋</span></button><div class="jpanel"><div class="jclip"><div class="jbody"><p>什么是理解？什么是主体？什么是值得过的生活？争论了两千年的问题，正在变成需求文档里的条目。机器回答了“怎么做”，“为什么”仍然留给人。</p><div class="jrefs"><span>对应作品</span><a href="https://github.com/Greatbeing/minimal-agency">minimal-agency ↗</a><a href="https://github.com/Greatbeing/AI-Economics">AI-Economics ↗</a></div></div></div></div></article>
-</div></div></section>
+        <article class="work rv">
+          <div class="work-no">01</div>
+          <div>
+            <p class="work-meta mono"><span>MODEL QUALITY</span><span>MCP · ROUTING</span></p>
+            <h3>ModelLens</h3>
+            <p class="work-q">只成功一次，不等于值得排第一。</p>
+            <p class="work-d">真实请求测量成功率、延迟、稳定性与工具调用能力。成功率按 Wilson 95% 置信下限计分；证据不足的模型会标记为 low-evidence，避免一次幸运响应主导排序。</p>
+            <p class="work-foot"><span class="mono">MEASURE → RANK → ROUTE</span><a class="ext" href="https://github.com/Greatbeing/modellens">查看项目 ↗</a></p>
+          </div>
+          <figure class="fig">
+            <svg viewBox="0 0 330 200" role="img" aria-labelledby="f1t f1d">
+              <title id="f1t">Wilson 95% 置信下限随样本量的变化</title>
+              <desc id="f1d">观测成功率为 90% 时，样本量 10、100、1000 对应的 Wilson 95% 下限分别约为 0.60、0.83、0.88；只成功一次时下限约为 0.21。</desc>
+              <path class="gd" d="M34 88H318M34 16H318"/>
+              <path class="ln" d="M34 16V160H318M34 160v4M128.7 160v4M223.3 160v4M318 160v4"/>
+              <text x="28" y="163" text-anchor="end">0</text><text x="28" y="91" text-anchor="end">.5</text><text x="28" y="19" text-anchor="end">1</text>
+              <text x="34" y="175" text-anchor="middle">1</text><text x="128.7" y="175" text-anchor="middle">10</text><text x="223.3" y="175" text-anchor="middle">100</text><text x="318" y="175" text-anchor="end">1000</text>
+              <text class="z" x="176" y="192" text-anchor="middle">样本量 n（对数）</text>
+              <path class="ds" d="M34 30.4H318"/>
+              <text class="z k" x="318" y="25" text-anchor="end">观测成功率 90%</text>
+              <path class="ln2 draw" pathLength="1" d="M34.0 135.8 L37.2 134.3 L40.3 132.8 L43.5 131.1 L46.6 129.4 L49.8 127.6 L52.9 125.8 L56.1 123.9 L59.2 121.9 L62.4 119.9 L65.6 117.9 L68.7 115.8 L71.9 113.6 L75.0 111.4 L78.2 109.2 L81.3 107.0 L84.5 104.7 L87.6 102.4 L90.8 100.1 L94.0 97.8 L97.1 95.5 L100.3 93.3 L103.4 91.0 L106.6 88.8 L109.7 86.6 L112.9 84.4 L116.0 82.3 L119.2 80.2 L122.4 78.1 L125.5 76.1 L128.7 74.2 L131.8 72.3 L135.0 70.5 L138.1 68.7 L141.3 67.0 L144.4 65.4 L147.6 63.8 L150.8 62.3 L153.9 60.8 L157.1 59.4 L160.2 58.0 L163.4 56.8 L166.5 55.5 L169.7 54.4 L172.8 53.2 L176.0 52.2 L179.2 51.1 L182.3 50.2 L185.5 49.3 L188.6 48.4 L191.8 47.5 L194.9 46.7 L198.1 46.0 L201.2 45.3 L204.4 44.6 L207.6 43.9 L210.7 43.3 L213.9 42.7 L217.0 42.1 L220.2 41.6 L223.3 41.1 L226.5 40.6 L229.6 40.2 L232.8 39.7 L236.0 39.3 L239.1 38.9 L242.3 38.5 L245.4 38.2 L248.6 37.8 L251.7 37.5 L254.9 37.2 L258.0 36.9 L261.2 36.6 L264.4 36.4 L267.5 36.1 L270.7 35.9 L273.8 35.6 L277.0 35.4 L280.1 35.2 L283.3 35.0 L286.4 34.8 L289.6 34.6 L292.8 34.5 L295.9 34.3 L299.1 34.1 L302.2 34.0 L305.4 33.8 L308.5 33.7 L311.7 33.6 L314.8 33.4 L318.0 33.3"/>
+              <circle class="pt" cx="128.7" cy="74.2" r="2.6"/><circle class="pt" cx="223.3" cy="41.1" r="2.6"/><circle class="pt" cx="318" cy="33.3" r="2.6"/>
+              <text class="k" x="128.7" y="65" text-anchor="middle">0.60</text>
+              <text class="k" x="223.3" y="55" text-anchor="middle">0.83</text>
+              <text class="k" x="312" y="47" text-anchor="end">0.88</text>
+              <circle class="rf" cx="34" cy="130.3" r="2.8"/>
+              <text class="z r" x="43" y="150">只成功一次：0.21</text>
+            </svg>
+            <figcaption>图 1 · 按 Wilson 公式计算：观测 90% 时，下限随样本量上升</figcaption>
+          </figure>
+        </article>
+
+        <article class="work rv">
+          <div class="work-no">02</div>
+          <div>
+            <p class="work-meta mono"><span>DATA INTEGRITY</span><span>PYTHON · FINANCE</span></p>
+            <h3>stockintel</h3>
+            <p class="work-q">一份日报，哪些数字可以独立复算？</p>
+            <p class="work-d">市场信号由确定性代码计算，语言模型只负责文字点评。行情缺失就标缺失；模型意见不冒充数据，也不作为交易信号。</p>
+            <p class="work-foot"><span class="mono">FACTS ≠ INTERPRETATION</span><a class="ext" href="https://github.com/Greatbeing/stockintel">查看项目 ↗</a></p>
+          </div>
+          <figure class="fig">
+            <svg viewBox="0 0 330 200" role="img" aria-labelledby="f2t f2d">
+              <title id="f2t">数字与文字分属两条通道</title>
+              <desc id="f2d">行情经规则由代码算出数字，缺失的格子留空；语言模型只在另一条通道里写文字点评，两条通道不混用。</desc>
+              <text class="z k" x="12" y="18">确定性代码</text>
+              <rect class="ln" x="12" y="28" width="70" height="38"/><text class="z k" x="47" y="51" text-anchor="middle">行情</text>
+              <path class="ln draw" pathLength="1" d="M88 47H104M99 42.5L104 47L99 51.5"/>
+              <rect class="ln" x="110" y="28" width="70" height="38"/><text class="z k" x="145" y="51" text-anchor="middle">规则</text>
+              <path class="ln draw" pathLength="1" d="M186 47H202M197 42.5L202 47L197 51.5"/>
+              <rect class="ln2" x="208" y="28" width="110" height="38"/><text class="z k" x="263" y="51" text-anchor="middle">数字</text>
+              <path class="rd" d="M300 22l4 4 8-9"/>
+              <rect class="so" x="208" y="78" width="11" height="11"/><rect class="so" x="226" y="78" width="11" height="11"/><rect class="so" x="244" y="78" width="11" height="11"/><rect class="so" x="262" y="78" width="11" height="11"/>
+              <rect class="ln" x="280" y="78" width="11" height="11"/><text class="z" x="297" y="87">缺失</text>
+              <path class="ds" d="M12 108H318"/>
+              <text class="z k" x="12" y="132">语言模型</text>
+              <rect class="ds" x="12" y="142" width="306" height="42"/>
+              <text class="z k" x="26" y="160">市场环境 · 今日概览 · 持仓复盘</text>
+              <text class="z k" x="26" y="176">明日待执行 · 风险提示 · 待核对</text>
+              <text class="z" x="304" y="167" text-anchor="end">文字点评</text>
+            </svg>
+            <figcaption>图 2 · 示意：数字由代码算出，文字由模型撰写，缺失就标缺失</figcaption>
+          </figure>
+        </article>
+
+        <article class="work rv">
+          <div class="work-no">03</div>
+          <div>
+            <p class="work-meta mono"><span>FORECASTING</span><span>PROBABILITY · SQLITE</span></p>
+            <h3>geointel</h3>
+            <p class="work-q">过去的判断，到期后还站得住吗？</p>
+            <p class="work-d">全球宏观判断写入账本：框架推导、概率、证伪条件与期限。子预测在 7、30、90 天自动结算，误差留档并进入校准。</p>
+            <p class="work-foot"><span class="mono">FORECAST → SETTLE → CALIBRATE</span><a class="ext" href="https://github.com/Greatbeing/geointel">查看项目 ↗</a></p>
+          </div>
+          <figure class="fig">
+            <svg viewBox="0 0 330 200" role="img" aria-labelledby="f3t f3d">
+              <title id="f3t">判断写入账本，到期自动结算</title>
+              <desc id="f3d">判断带着概率与证伪条件写入，在 7、30、90 天三个期限自动结算，误差留档并进入校准。</desc>
+              <path class="fl" d="M40 56C130 80 220 100 304 110V118H40Z"/>
+              <path class="ln" d="M14 118H316"/>
+              <path class="ln" d="M40 112v12M130 112v12M220 112v12M304 112v12"/>
+              <path class="ln2" d="M40 56V98"/>
+              <circle class="pt" cx="40" cy="77" r="3"/>
+              <text class="z k" x="40" y="46">概率 · 证伪条件</text>
+              <path class="rd draw" pathLength="1" d="M130 83V118M220 101V118M304 110V118"/>
+              <circle class="rf" cx="130" cy="118" r="2.8"/><circle class="rf" cx="220" cy="118" r="2.8"/><circle class="rf" cx="304" cy="118" r="2.8"/>
+              <text class="z r" x="304" y="98" text-anchor="end">到期对账</text>
+              <text class="z k" x="40" y="136" text-anchor="middle">判断</text><text class="z" x="130" y="136" text-anchor="middle">7 天</text><text class="z" x="220" y="136" text-anchor="middle">30 天</text><text class="z" x="304" y="136" text-anchor="middle">90 天</text>
+              <path class="ln" d="M14 154V190H60"/>
+              <path class="ds" d="M14 190L60 154"/>
+              <circle class="pt" cx="24" cy="173" r="2"/><circle class="pt" cx="33" cy="181" r="2"/><circle class="pt" cx="43" cy="166" r="2"/><circle class="pt" cx="52" cy="169" r="2"/>
+              <text class="z" x="72" y="169">误差留档</text><text class="z" x="72" y="185">进入校准</text>
+            </svg>
+            <figcaption>图 3 · 示意：判断带概率与期限写入账本，到期自动结算</figcaption>
+          </figure>
+        </article>
+
+        <article class="work rv">
+          <div class="work-no">04</div>
+          <div>
+            <p class="work-meta mono"><span>COMPUTE RECYCLING</span><span>IAS · PROTOTYPE</span></p>
+            <h3>Compute Recycling</h3>
+            <p class="work-q">旧代码如果仍通过测试，能否成为下一次智能的起点？</p>
+            <p class="work-d">将历史代码连同接口、不变量、验证配方与溯源封装为可继承资产。原测试今天通过才算 verified；失败也保留。项目仍在 MVP 阶段，尚未宣称回收率。</p>
+            <p class="work-foot"><span class="mono">EXTRACT → VERIFY → INHERIT</span><a class="ext" href="https://github.com/Greatbeing/compute-recycling">查看项目 ↗</a></p>
+          </div>
+          <figure class="fig">
+            <svg viewBox="0 0 330 200" role="img" aria-labelledby="f4t f4d">
+              <title id="f4t">原测试今天通过才算可继承</title>
+              <desc id="f4d">以 cognitive-engine 时期的 cog.py 等历史文件为例：经过一道以原测试为闸门的检验，通过的部分连同接口、不变量与验证配方封装为可继承资产；失败的部分保留为证据。</desc>
+              <text class="z k" x="12" y="18">历史代码</text>
+              <rect class="ln" x="12" y="28" width="92" height="18"/><text x="20" y="41">cog.py</text>
+              <rect class="ln" x="12" y="54" width="92" height="18"/><text x="20" y="67">cog_curate.py</text>
+              <rect class="ln" x="12" y="80" width="92" height="18"/><text x="20" y="93">cog_diff.py</text>
+              <rect class="ds" x="12" y="106" width="92" height="18"/>
+              <rect class="ds" x="12" y="132" width="92" height="18"/>
+              <path class="ln draw" pathLength="1" d="M110 90H148M143 85.5L148 90L143 94.5"/>
+              <path class="ln2" d="M158 24V186"/>
+              <text class="z k" x="158" y="14" text-anchor="middle">原测试 · 今天</text>
+              <path class="ln draw" pathLength="1" d="M164 74H172M164 160H172"/>
+              <path class="rd" d="M178 31l4 4 8-9"/>
+              <text class="z k" x="196" y="36">verified · 可继承</text>
+              <rect class="ln" x="178" y="46" width="140" height="20"/><text class="z k" x="188" y="60">接口</text>
+              <rect class="ln" x="178" y="72" width="140" height="20"/><text class="z k" x="188" y="86">不变量</text>
+              <rect class="ln" x="178" y="98" width="140" height="20"/><text class="z k" x="188" y="112">验证配方</text>
+              <text class="z" x="178" y="142">失败 · 保留为证据</text>
+              <rect class="ds" x="178" y="150" width="140" height="16"/><rect class="ds" x="178" y="172" width="140" height="16"/>
+            </svg>
+            <figcaption>图 4 · 以 cog.py 等历史文件为例：原测试今天通过才算 verified，失败也保留</figcaption>
+          </figure>
+        </article>
+
+      </div>
+      <p class="footnote rv">以上链接均指向原创仓库；Compute Recycling 明确标注为原型阶段。</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="judgments" aria-labelledby="judg-title">
+  <div class="wrap sgrid">
+    <aside class="rail" aria-hidden="true"><div class="rail-sticky"><p class="rail-title"><i>二</i>判断<b>10</b></p><span class="mono">WORLDVIEW</span></div><div class="thread"><i></i><b></b></div></aside>
+    <div>
+      <header class="shead rv"><h2 id="judg-title">十个关于 AI 时代的判断</h2><div class="subrow"><p class="lead">观点不是装饰性的结论。展开每一条，可以看到它如何落到问题、证据与项目上。</p><button class="more" id="toggle-all" type="button" aria-expanded="false">全部展开 ＋</button></div></header>
+      <div class="jlist">
+
+        <article class="j open rv" id="j1"><div class="jhead"><button class="jbtn" type="button" aria-expanded="true" aria-controls="j1-panel"><span class="jno">01</span><span class="jtitle">价值从生成转向验证。</span></button><p class="jhook"><a href="https://github.com/Greatbeing/modellens">ModelLens ↗</a></p><span class="jicon" aria-hidden="true"></span></div><div class="jpanel" id="j1-panel"><div class="jclip"><div class="jbody"><p>过去难在把东西做出来，现在难在判断它对不对、好不好、值不值得要。生成是一场无限供给，验证是一道有限闸门。整个经济的利润，会向闸门聚集。</p></div></div></div></article>
+
+        <article class="j rv" id="j2"><div class="jhead"><button class="jbtn" type="button" aria-expanded="false" aria-controls="j2-panel"><span class="jno">02</span><span class="jtitle">流畅不等于真实，这是这个时代最大的认知陷阱。</span></button><p class="jhook"><a href="https://github.com/Greatbeing/stockintel">stockintel ↗</a><a href="https://github.com/Greatbeing/AI-Knowledge-Bank">AI-Knowledge-Bank ↗</a></p><span class="jicon" aria-hidden="true"></span></div><div class="jpanel" id="j2-panel"><div class="jclip"><div class="jbody"><p>模型最危险的不是犯错，而是错得很流畅，把空白自然地补上。人类用了几百万年把“说得通顺”当作“说得对”的信号，这个信号在一夜之间失效了。</p></div></div></div></article>
+
+        <article class="j rv" id="j3"><div class="jhead"><button class="jbtn" type="button" aria-expanded="false" aria-controls="j3-panel"><span class="jno">03</span><span class="jtitle">品味的本质，是否决权。</span></button><p class="jhook"><a href="https://github.com/Greatbeing/Aesthetics-OS">Aesthetics-OS ↗</a><a href="https://github.com/Greatbeing/font-aesthetics">font-aesthetics ↗</a></p><span class="jicon" aria-hidden="true"></span></div><div class="jpanel" id="j3-panel"><div class="jclip"><div class="jbody"><p>当每个人都能一秒生成一百个方案，审美不再是“做出好东西”的能力，而是“拒绝九十九个平庸方案”的能力。不会拒绝的人和系统，没有品味，只有产量。</p></div></div></div></article>
+
+        <article class="j rv" id="j4"><div class="jhead"><button class="jbtn" type="button" aria-expanded="false" aria-controls="j4-panel"><span class="jno">04</span><span class="jtitle">答案过剩，问题稀缺。</span></button><p class="jhook"><a href="https://github.com/Greatbeing/wengu">问古 · wengu ↗</a></p><span class="jicon" aria-hidden="true"></span></div><div class="jpanel" id="j4-panel"><div class="jclip"><div class="jbody"><p>模型擅长回答任何被清楚定义的问题。可真实世界里最难的，从来是把一团混沌定义成一个值得回答的问题。提问，是把世界切开的那一刀。</p></div></div></div></article>
+
+        <article class="j rv" id="j5"><div class="jhead"><button class="jbtn" type="button" aria-expanded="false" aria-controls="j5-panel"><span class="jno">05</span><span class="jtitle">模型是公共品，语境才是私有财产。</span></button><p class="jhook"><a href="https://github.com/Greatbeing/Yogacara">Yogacara ↗</a></p><span class="jicon" aria-hidden="true"></span></div><div class="jpanel" id="j5-panel"><div class="jclip"><div class="jbody"><p>最强的模型，几个月后人人可用。不可复制的，是长期积累的语境：数据、记忆、踩过的坑，以及对一个领域的独特切法。智能在商品化，语境在资本化。</p></div></div></div></article>
+
+        <article class="j rv" id="j6"><div class="jhead"><button class="jbtn" type="button" aria-expanded="false" aria-controls="j6-panel"><span class="jno">06</span><span class="jtitle">人的位置是定标准，不是和机器比执行。</span></button><p class="jhook"><a href="https://github.com/Greatbeing/writing-engines">writing-engines ↗</a><a href="https://github.com/Greatbeing/wechat-layout">wechat-layout ↗</a></p><span class="jicon" aria-hidden="true"></span></div><div class="jpanel" id="j6-panel"><div class="jclip"><div class="jbody"><p>模型每几个月换一代，提示词里的聪明随之蒸发。能穿越代际的，是标准本身：什么算好、红线在哪、错了怎么回流。人从工匠变成立法者。</p></div></div></div></article>
+
+        <article class="j rv" id="j7"><div class="jhead"><button class="jbtn" type="button" aria-expanded="false" aria-controls="j7-panel"><span class="jno">07</span><span class="jtitle">执行成本趋零时，方向错误的代价趋向无穷。</span></button><p class="jhook"><a href="https://github.com/Greatbeing/compute-recycling">compute-recycling ↗</a></p><span class="jicon" aria-hidden="true"></span></div><div class="jpanel" id="j7-panel"><div class="jclip"><div class="jbody"><p>AI 是一台放大器，放大能力，也放大偏差。过去走错路，慢慢就会撞墙；现在走错路，会以十倍速度到达错误的终点，还附带一份漂亮的报告。</p></div></div></div></article>
+
+        <article class="j rv" id="j8"><div class="jhead"><button class="jbtn" type="button" aria-expanded="false" aria-controls="j8-panel"><span class="jno">08</span><span class="jtitle">不能被追账的判断，只是修辞。</span></button><p class="jhook"><a href="https://github.com/Greatbeing/geointel">geointel ↗</a></p><span class="jicon" aria-hidden="true"></span></div><div class="jpanel" id="j8-panel"><div class="jclip"><div class="jbody"><p>没有概率、没有期限、到期不对账的观点，在内容无限的世界里一文不值。能积累信誉的，是一本记着自己说过什么、事后对了多少的账本。</p></div></div></div></article>
+
+        <article class="j rv" id="j9"><div class="jhead"><button class="jbtn" type="button" aria-expanded="false" aria-controls="j9-panel"><span class="jno">09</span><span class="jtitle">智能便宜了，门槛从资源变成架构。</span></button><p class="jhook"><a href="https://github.com/Greatbeing/free-ai-api-starter-kit">free-ai-api-starter-kit ↗</a></p><span class="jicon" aria-hidden="true"></span></div><div class="jpanel" id="j9-panel"><div class="jclip"><div class="jbody"><p>当免费的模型与算力已经够用，差距不再来自谁花得起钱，而来自谁能搭出长期运行、自我纠错、自我演化的闭环。一次惊艳的演示不值钱，跑上一年还在变好的系统才值钱。</p></div></div></div></article>
+
+        <article class="j rv" id="j10"><div class="jhead"><button class="jbtn" type="button" aria-expanded="false" aria-controls="j10-panel"><span class="jno">10</span><span class="jtitle">最古老的问题，成了最紧迫的工程问题。</span></button><p class="jhook"><a href="https://github.com/Greatbeing/minimal-agency">minimal-agency ↗</a><a href="https://github.com/Greatbeing/AI-Economics">AI-Economics ↗</a></p><span class="jicon" aria-hidden="true"></span></div><div class="jpanel" id="j10-panel"><div class="jclip"><div class="jbody"><p>什么是理解？什么是主体？什么是值得过的生活？争论了两千年的问题，正在变成需求文档里的条目。机器回答了“怎么做”，“为什么”仍然留给人。</p></div></div></div></article>
+
+              </div>
+    </div>
+  </div>
+</section>
+
+<section class="method" id="method" aria-labelledby="method-title">
+  <div class="wrap mgrid">
+    <aside class="rail" aria-hidden="true"><div class="rail-sticky"><p class="rail-title"><i>三</i>方法<b>05</b></p><span class="mono">METHOD</span></div><div class="thread"><i></i><b></b></div></aside>
+    <div>
+      <h2 id="method-title" class="rv">从主张到证据，<br>判断必须走完一圈。</h2>
+      <p class="chain rv"><b class="on">解构</b> → <b>编码</b> → <b>预测</b> → <b>对账</b> → <b>修正</b> ↺</p>
+      <div class="mnotes">
+        <div class="mnote rv"><span class="mono">以 geointel 为例</span><p>先把宏观观点拆成可观测事件，写清判定规则，再给概率与期限。到期核对结果时回看：是前提错了，还是对证据太有信心？</p></div>
+        <div class="mnote rv"><span class="mono">在 Compute Recycling 原型里</span><p>代码只有在原测试今天仍能通过时，才被标记为可继承；失败也保留为证据。</p></div>
+      </div>
+    </div>
+    <div class="ring rv" id="ring" role="group" aria-label="方法环：解构、编码、预测、对账、修正，依次循环">
+      <svg viewBox="0 0 380 380" aria-hidden="true">
+        <circle class="base" cx="190" cy="190" r="150"/>
+        <g class="arc-g"><circle class="arc" cx="190" cy="190" r="150" pathLength="360" transform="rotate(-90 190 190)"/></g>
+        <circle class="nd on" cx="190" cy="40" r="4.5"/><circle class="nd" cx="332.7" cy="143.6" r="4.5"/><circle class="nd" cx="278.2" cy="311.4" r="4.5"/><circle class="nd" cx="101.8" cy="311.4" r="4.5"/><circle class="nd" cx="47.3" cy="143.6" r="4.5"/>
+      </svg>
+      <div class="ring-center" id="ring-center" aria-live="polite"><strong id="ring-name">解构</strong><em id="ring-desc">把主张拆成可观测的事件</em></div>
+      <div class="ring-nodes">
+        <button type="button" class="on" aria-pressed="true" style="left:50%;top:3.7%">解构</button>
+        <button type="button" aria-pressed="false" style="left:94%;top:35.7%">编码</button>
+        <button type="button" aria-pressed="false" style="left:77.2%;top:87.5%">预测</button>
+        <button type="button" aria-pressed="false" style="left:22.8%;top:87.5%">对账</button>
+        <button type="button" aria-pressed="false" style="left:6%;top:35.7%">修正</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <section class="close" aria-label="结语">
+    <blockquote class="rv"><span class="free">智能可以生成答案。</span><br>系统要能说明：<em>凭什么相信。</em></blockquote>
+    <div class="close-row rv"><p class="domain"><a href="https://gaoshuai.cv">gaoshuai.cv</a></p><div class="close-links"><a href="https://github.com/Greatbeing">GitHub / Greatbeing ↗</a><a href="https://github.com/Greatbeing?tab=repositories&amp;type=source">原创仓库 ↗</a></div></div>
+  </section>
+  <footer><span>GAO SHUAI / WORKS AS EVIDENCE</span><span>模型实测 × 概率判断 × 可验证系统 · Building systems that turn judgment into evidence.</span><a href="#top">回到顶部 ↑</a></footer>
 </div>
-<section class="method" id="method"><div class="wrap methodinner reveal"><div><span class="methodlabel mono">03 / METHOD</span><h2>从主张到证据，<br>判断必须走完一圈。</h2><p class="methodchain"><b>解构</b> → <b>编码</b> → <b>预测</b> → <b>对账</b> → <b>修正</b> ↺</p></div><div class="methodtext"><span class="cap">A WORKING PRINCIPLE</span>以 <strong>geointel</strong> 为例：先把宏观观点拆成可观测事件，写清判定规则，再给概率与期限。到期核对结果时回看：是前提错了，还是对证据太有信心？<br><br>在 <strong>Compute Recycling</strong> 原型里，代码只有在原测试今天仍能通过时，才被标记为可继承；失败也保留为证据。</div></div></section>
-<div class="wrap"><section class="close reveal"><blockquote>智能可以生成答案。<br>系统要能说明：<em>凭什么相信。</em></blockquote><p class="domain"><a href="https://gaoshuai.cv">gaoshuai.cv</a></p><div class="close-links"><a href="https://github.com/Greatbeing">GitHub / Greatbeing ↗</a><a href="https://github.com/Greatbeing?tab=repositories&amp;type=source">原创仓库 ↗</a></div></section><footer><span>GAO SHUAI / WORKS AS EVIDENCE</span><a href="#top">回到顶部 ↑</a></footer></div>
 </main>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"Person","name":"Gao Shuai","url":"https://gaoshuai.cv/","sameAs":["https://github.com/Greatbeing"],"knowsAbout":["Model evaluation","Probabilistic forecasting","Verifiable AI systems"]},{"@type":"WebSite","name":"gaoshuai.cv","url":"https://gaoshuai.cv/","inLanguage":"zh-CN","description":"答案免费了，判断开始计价。关于 AI 时代的十个判断，以作品为证。"}]}
+</script>
 <script>
-(()=>{const root=document.documentElement;root.classList.add('js');const revealIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');revealIO.unobserve(e.target)}}),{threshold:.06});document.querySelectorAll('.reveal').forEach(x=>revealIO.observe(x));const items=[...document.querySelectorAll('.judgment')],toc=document.getElementById('toc');function setOpen(j,v){j.classList.toggle('open',v);j.querySelector('.jbutton').setAttribute('aria-expanded',String(v))}items.forEach((j,i)=>{const a=document.createElement('a');a.href='#'+j.id;a.innerHTML='<span>'+String(i+1).padStart(2,'0')+'</span><span>'+j.dataset.title+'</span>';toc.appendChild(a);j.querySelector('.jbutton').addEventListener('click',()=>setOpen(j,!j.classList.contains('open')))});const activeIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const i=items.indexOf(e.target);[...toc.children].forEach((a,n)=>a.classList.toggle('active',n===i))}}),{rootMargin:'-42% 0px -50% 0px'});items.forEach(j=>activeIO.observe(j));const all=document.getElementById('toggle-all');all.addEventListener('click',()=>{const open=all.getAttribute('aria-expanded')!=='true';items.forEach(j=>setOpen(j,open));all.setAttribute('aria-expanded',String(open));all.textContent=open?'全部收起 −':'全部展开 ＋'});const bar=document.getElementById('progress');addEventListener('scroll',()=>{const max=root.scrollHeight-innerHeight;bar.style.transform='scaleX('+(max>0?scrollY/max:0)+')'},{passive:true})})();
+(()=>{
+  'use strict';
+  const root=document.documentElement, $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+  const mq=matchMedia('(prefers-reduced-motion: reduce)');
+  const clamp=(v,a,b)=>v<a?a:v>b?b:v, smooth=t=>t*t*(3-2*t), lerp=(a,b,t)=>a+(b-a)*t;
+
+  /* 入场 */
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.06,rootMargin:'0px 0px -5% 0px'});
+  $$('.rv').forEach(el=>io.observe(el));
+  requestAnimationFrame(()=>$('.hero').classList.add('ready'));
+
+  /* 判断地图：噪声 → 一条线 → 朱砂点 */
+  (()=>{
+    const fig=$('#field'); if(!fig) return;
+    const cv=fig.querySelector('canvas'), ctx=cv.getContext('2d');
+    const pf=fig.querySelector('.print-field');
+    const snap=()=>{try{pf.src=cv.toDataURL('image/png')}catch(e){}};
+    addEventListener('beforeprint',snap);
+    const pm=matchMedia('print'); if(pm.addEventListener) pm.addEventListener('change',e=>{if(e.matches) snap()});
+    let W=0,H=0,dpr=1,raf=0,visible=true,t0=performance.now(),P=1,sy=0,fc=0;
+    const hash=(a,b)=>{let h=(Math.imul(a|0,374761393)+Math.imul(b|0,668265263))|0;h=Math.imul(h^(h>>>13),1274126177);return ((h^(h>>>16))>>>0)/4294967296};
+    const N=65,TR=32;
+    const L=Array.from({length:N},(_,i)=>{const off=i/(N-1)-.5,ab=Math.abs(off)*2;return{off,ph:i*2.399963,k:5.5+(i%7)*.7,cw:9+(i%5)*1.7,depth:.25+.75*Math.abs(Math.sin(i*1.7)),amp:.55+.9*hash(i,3),m:i===TR?2:.44+.28*Math.pow(ab,.8)*(.75+.25*hash(i,7)),w:.2+.1*hash(i,9)}});
+    const ptr={x:-9999,y:-9999,tx:-9999,ty:-9999,on:false};
+    const hex=h=>{h=h.replace('#','');if(h.length===3)h=h.split('').map(c=>c+c).join('');return [parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)]};
+    let INK=[31,33,29],RED=[168,57,42],FA=1,FB=1;
+    const tokens=()=>{const cs=getComputedStyle(root);INK=hex(cs.getPropertyValue('--ink').trim()||'#1f211d');RED=hex(cs.getPropertyValue('--red').trim()||'#a8392a');FA=parseFloat(cs.getPropertyValue('--fa'))||1;FB=parseFloat(cs.getPropertyValue('--fb'))||1};
+    const g=(c,w)=>Math.exp(-(((c-.27)/w)**2));
+    const center=u=>H*.64-H*.25*g(u,.13)-H*.14*g(u,.56,.09)+H*.06*g(u,.78,.07);
+    function resize(){const r=fig.getBoundingClientRect();W=r.width;H=r.height;dpr=Math.min(window.devicePixelRatio||1,2);cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);ptr.x=ptr.tx=-9999}
+    function draw(now){
+      const t=(now-t0)/1000, reduce=mq.matches;
+      P=reduce?1:1-Math.pow(1-clamp((t-.5)/2.8,0,1),3);
+      ptr.x+=(ptr.tx-ptr.x)*.12; ptr.y+=(ptr.ty-ptr.y)*.12;
+      ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,W,H); ctx.lineCap='round'; ctx.lineJoin='round';
+      const END=18,x0=0,x1=W-END,span=x1-x0,sh=(1-P)*.55;
+      const rg=a=>`rgba(${INK[0]},${INK[1]},${INK[2]},${Math.min(.9,a*FA).toFixed(3)})`, rb=a=>`rgba(${INK[0]},${INK[1]},${INK[2]},${Math.min(.9,a*FA*FB).toFixed(3)})`;
+      ctx.lineWidth=.8;
+      for(let i=0;i<N;i++){
+        const ln=L[i],gr=ctx.createLinearGradient(x0,0,x1,0);
+        gr.addColorStop(0,rb(0)); gr.addColorStop(.05,rb(.2)); gr.addColorStop(clamp(.42-sh,0,1),rb(.2)); gr.addColorStop(clamp(.66-sh,0,1),rg(.5)); gr.addColorStop(clamp(ln.m-.05-sh,0,1),rg(.5)); gr.addColorStop(clamp(ln.m-sh,0,1),rg(0)); gr.addColorStop(1,rg(0));
+        ctx.strokeStyle=gr; ctx.beginPath(); let down=false;
+        for(let X=x0;X<=x1+.01;X+=3){
+          const u=(X-x0)/span, ue=Math.max(0,u-sh);
+          if(ue>=ln.m) break;
+          const s=1-smooth(clamp((ue-(ln.m-ln.w))/ln.w,0,1)), am=(1-smooth(clamp((ue-.06)/.54,0,1)))*ln.amp;
+          const k=Math.floor(X/ln.cw), f=X/ln.cw-k, v=hash(i,k)*(1-f)+hash(i,k+1)*f-.5;
+          let y=center(u)+ln.off*H*.5*s+(Math.sin(u*ln.k+ln.ph+t*.2)*.42+v*1.2)*H*.075*am+sy*.05*(ln.depth-.5);
+          if(ptr.on){const dx=ptr.x-X,dy=ptr.y-y; y+=dy*.42*Math.exp(-(dx*dx+dy*dy)/(2*150*150))*(1-.6*s)}
+          const cell=Math.floor(X/15), pd=lerp(.46,1,smooth(clamp((ue+.04)/.36,0,1)));
+          if(hash(i+911,cell)<pd||ue>.36){down?ctx.lineTo(X,y):ctx.moveTo(X,y); down=true}else down=false;
+        }
+        ctx.stroke();
+      }
+      {const ln=L[TR],gr=ctx.createLinearGradient(x0,0,x1,0);
+       gr.addColorStop(0,rg(0)); gr.addColorStop(clamp(.34-sh,0,1),rg(0)); gr.addColorStop(clamp(.5-sh,0,1),rg(.66)); gr.addColorStop(1,rg(.66));
+       ctx.strokeStyle=gr; ctx.lineWidth=1.5; ctx.beginPath(); let down=false;
+       for(let X=x0;X<=x1+.01;X+=3){const u=(X-x0)/span,ue=Math.max(0,u-sh); if(ue<.3) continue; const am=(1-smooth(clamp((ue-.06)/.54,0,1)))*ln.amp,k=Math.floor(X/ln.cw),f=X/ln.cw-k,v=hash(TR,k)*(1-f)+hash(TR,k+1)*f-.5,y=center(u)+(Math.sin(u*ln.k+ln.ph+t*.2)*.42+v*1.2)*H*.075*am; down?ctx.lineTo(X,y):ctx.moveTo(X,y); down=true}
+       ctx.stroke()}
+      const pv=clamp((P-.86)/.14,0,1), ps=1-Math.pow(1-pv,3);
+      if(ps>0){
+        ctx.beginPath(); for(let s=0;s<=32;s++){const u=lerp(.8,1,s/32),X=x0+u*span; s?ctx.lineTo(X,center(u)):ctx.moveTo(X,center(u))}
+        ctx.strokeStyle=`rgba(${RED[0]},${RED[1]},${RED[2]},${ps.toFixed(3)})`; ctx.lineWidth=1.7; ctx.stroke();
+        const cy=center(1);
+        ctx.beginPath(); ctx.arc(x1,cy,15.5*ps,0,6.2832); ctx.strokeStyle=`rgba(${RED[0]},${RED[1]},${RED[2]},${(.3*ps).toFixed(3)})`; ctx.lineWidth=1; ctx.stroke();
+        ctx.beginPath(); ctx.arc(x1,cy,6.4*ps,0,6.2832); ctx.fillStyle=`rgba(${RED[0]},${RED[1]},${RED[2]},${ps.toFixed(3)})`; ctx.fill();
+      }
+    }
+    /* 入场结束后噪声只做缓慢漂移，空闲时降到每秒 30 帧；指针在场内时恢复逐帧 */
+    function loop(now){
+      raf=0; if(!visible) return;
+      if(P>=1&&!ptr.on&&(fc++&1)){raf=requestAnimationFrame(loop); return}
+      draw(now);
+      if(!mq.matches) raf=requestAnimationFrame(loop);
+    }
+    const repaint=()=>{tokens(); if(mq.matches) draw(performance.now())};
+    const vis=new IntersectionObserver(es=>{visible=es[0].isIntersecting; if(visible&&!raf&&!mq.matches) raf=requestAnimationFrame(loop)},{threshold:0});
+    new ResizeObserver(()=>{resize(); if(mq.matches) draw(performance.now())}).observe(fig);
+    fig.addEventListener('pointermove',e=>{const r=fig.getBoundingClientRect(); ptr.tx=e.clientX-r.left; ptr.ty=e.clientY-r.top; ptr.on=true});
+    fig.addEventListener('pointerleave',()=>{ptr.tx=-9999; ptr.ty=-9999; ptr.on=false});
+    addEventListener('scroll',()=>{sy=window.scrollY},{passive:true});
+    new MutationObserver(repaint).observe(root,{attributes:true,attributeFilter:['data-theme']});
+    resize(); tokens(); vis.observe(fig);
+    if(mq.matches) draw(performance.now()); else raf=requestAnimationFrame(loop);
+  })();
+
+  /* 左栏阅读线：读到的位置就是朱砂点 */
+  (()=>{
+    const secs=$$('.section,.method').map(sec=>({sec,th:sec.querySelector('.thread')})).filter(x=>x.th);
+    if(!secs.length) return;
+    let raf=0;
+    const tick=()=>{
+      raf=0; const vh=innerHeight;
+      for(const {sec,th} of secs){const r=sec.getBoundingClientRect(), p=clamp((vh*.62-r.top)/(r.height-vh*.24),0,1).toFixed(4); th.style.setProperty('--p',p)}
+    };
+    addEventListener('scroll',()=>{if(!raf) raf=requestAnimationFrame(tick)},{passive:true});
+    addEventListener('resize',()=>{if(!raf) raf=requestAnimationFrame(tick)});
+    tick();
+  })();
+
+  /* 十个判断：折叠、全部展开。整行可点，证据链接照常可点 */
+  (()=>{
+    const items=$$('.j'), all=$('#toggle-all');
+    if(!items.length) return;
+    const setOpen=(j,v)=>{j.classList.toggle('open',v); j.querySelector('.jbtn').setAttribute('aria-expanded',String(v))};
+    items.forEach(j=>j.querySelector('.jhead').addEventListener('click',e=>{if(e.target.closest('a')) return; setOpen(j,!j.classList.contains('open'))}));
+    all.addEventListener('click',()=>{const open=all.getAttribute('aria-expanded')!=='true'; items.forEach(j=>setOpen(j,open)); all.setAttribute('aria-expanded',String(open)); all.textContent=open?'全部收起 －':'全部展开 ＋'});
+  })();
+
+  /* 方法环：不轮播。第一次进入视野时走完一圈，然后停在第一步；悬停、聚焦或点击任一步骤可查看 */
+  (()=>{
+    const ring=$('#ring'); if(!ring) return;
+    const steps=[['解构','把主张拆成可观测的事件'],['编码','写清判定规则'],['预测','给出概率与期限'],['对账','到期核对结果'],['修正','误差回流，成为下一轮的证据']];
+    const nodes=$$('.ring-nodes button',ring), nds=$$('.nd',ring), ctr=$('#ring-center'), chain=$$('.chain b');
+    let cur=0, rot=0, sweeping=false;
+    const set=i=>{
+      rot+=((i-cur)%5+5)%5; cur=i; ring.style.setProperty('--i',rot);
+      nodes.forEach((b,k)=>{b.classList.toggle('on',k===i); b.setAttribute('aria-pressed',String(k===i))}); nds.forEach((n,k)=>n.classList.toggle('on',k===i)); chain.forEach((b,k)=>b.classList.toggle('on',k===i));
+      ctr.classList.remove('swap'); void ctr.offsetWidth; ctr.classList.add('swap');
+      $('#ring-name').textContent=steps[i][0]; $('#ring-desc').textContent=steps[i][1];
+    };
+    const sweep=()=>{
+      if(sweeping||mq.matches) return; sweeping=true; ring.classList.add('sweep'); ctr.setAttribute('aria-live','off');
+      let i=0; const next=()=>{ if(!sweeping) return; set(i%5); i++; if(i<=5) setTimeout(next,520); else {ring.classList.remove('sweep'); ctr.setAttribute('aria-live','polite')} }; next();
+    };
+    nodes.forEach((b,i)=>{const pick=()=>{sweeping=false; ring.classList.remove('sweep'); ctr.setAttribute('aria-live','polite'); set(i)}; b.addEventListener('click',pick); b.addEventListener('pointerenter',pick); b.addEventListener('focus',pick)});
+    new IntersectionObserver((es,ob)=>{if(es[0].isIntersecting){ob.disconnect(); sweep()}},{threshold:.45}).observe(ring);
+  })();
+
+  /* 昼夜切换：从按钮处墨染开 */
+  (()=>{
+    const btn=$('#theme'), meta=$('#meta-theme');
+    const apply=t=>{root.dataset.theme=t; if(meta) meta.setAttribute('content',t==='dark'?'#141512':'#f5f2e9'); try{localStorage.setItem('gs-theme',t)}catch(e){}};
+    btn.addEventListener('click',()=>{
+      const next=root.dataset.theme==='dark'?'light':'dark';
+      if(!document.startViewTransition||mq.matches){apply(next); return}
+      const vt=document.startViewTransition(()=>apply(next));
+      vt.ready.then(()=>{
+        const r=btn.getBoundingClientRect(), x=r.left+r.width/2, y=r.top+r.height/2, R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+        root.animate({clipPath:[`circle(0px at ${x}px ${y}px)`,`circle(${R}px at ${x}px ${y}px)`]},{duration:720,easing:'cubic-bezier(.2,.7,.1,1)',pseudoElement:'::view-transition-new(root)'});
+      }).catch(()=>{});
+    });
+  })();
+})();
 </script>
 <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "98a4fdc8407e48baa2e85da316bee2a9"}'></script>
-</body></html>
+</body>
+</html>
